@@ -14,3 +14,12 @@ https://alifmungil-lab.github.io/bintang-belajar/inggris/ (tambahkan ke Layar Ut
 - Kosakata dan kalimat ada di `inggris/data.js` (19 tema). Tambah kata cukup dengan menambah baris `english|indonesia|emoji`.
 - 18 jenis soal: pilih gambar, pilih kata, dengar & pilih, benar/salah, huruf hilang, terjemahan, lengkapi kalimat, hitung, mana yang berbeda, susun huruf, eja dari suara, susun kalimat, memori, hubungkan garis, kelompokkan, pecahkan balon, cari kata, urutkan.
 - Suara memakai text-to-speech bawaan iPad (tanpa internet).
+
+## Lab Seru (aplikasi ketiga, sains)
+
+Laboratorium sains interaktif di folder `sains/`:
+https://alifmungil-lab.github.io/bintang-belajar/sains/ (tambahkan ke Layar Utama sebagai ikon terpisah).
+
+- 10 eksperimen: terapung/tenggelam, pelontar bola, roket air, gunung meletus, sirkuit listrik, magnet, gelas musik, lomba luncur (gaya gesek), kebun kecambah, siklus air.
+- Tiap eksperimen: Tebak → Coba (lab dengan 3 misi) → Kenapa? (bisa dibacakan) → Kuis 3 soal → Di Rumah (percobaan sungguhan dengan bahan sederhana).
+- Bintang → stiker, lencana per eksperimen, Jurnal Ilmuwan otomatis, halaman orang tua. Musik latar: 5 lagu ciptaan sendiri yang dibuat langsung oleh aplikasi.

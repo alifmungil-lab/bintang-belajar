@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lab Seru">
+<meta name="theme-color" content="#3b2a8f">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Bintang Lab Seru</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#3b2a8f;--bg2:#6a4ee0;--card:#fffdf6;--ink:#23304a;--soft:#66708a;--blue:#2b7de9;--coral:#ff5a5f;--green:#1fa95b;--yellow:#ffc93c;--orange:#ff9f1c;--teal:#12b5a6;--cream:#fff3cf;--line:#e7dcbc}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(circle at 20% 10%,#7a5cff 0,transparent 40%),linear-gradient(180deg,var(--bg),var(--bg2));background-attachment:fixed;color:var(--ink);font:18px/1.4 "Baloo 2",system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button{font:inherit;color:inherit;border:0;cursor:pointer;border-radius:18px;min-height:48px;touch-action:manipulation}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:4px solid var(--yellow);outline-offset:2px}
+header{display:flex;align-items:center;gap:10px;padding:14px 20px;max-width:1100px;margin:auto}
+header h1{font-size:30px;line-height:1.05;margin:0;flex:1;font-weight:800;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.pill{background:var(--card);border-radius:99px;padding:6px 16px;font-weight:800;display:flex;align-items:center;gap:6px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+main{max-width:1100px;margin:auto;padding:0 20px 120px}
+.card{background:var(--card);border-radius:28px;padding:22px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+h2{margin:0 0 8px;font-size:26px;line-height:1.15}
+h3{margin:14px 0 6px;font-size:21px}
+.soft{color:var(--soft)}
+.big{font-size:21px;font-weight:800;padding:10px 24px;background:var(--coral);color:#fff;box-shadow:0 5px 0 #c63b40}
+.big.blue{background:var(--blue);box-shadow:0 5px 0 #1c56a3}
+.big.green{background:var(--green);box-shadow:0 5px 0 #137a40}
+.big.yellow{background:var(--yellow);color:var(--ink);box-shadow:0 5px 0 #c99a1b}
+.big.white{background:#fff;color:var(--ink);box-shadow:0 5px 0 rgba(0,0,0,.15)}
+.big.sm{font-size:18px;padding:6px 16px}
+.big:active:not(:disabled),.opt:active,.tile:active,.itm:active{transform:translateY(3px);box-shadow:none}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.center{justify-content:center}
+.hint{color:var(--soft);margin:8px 0;font-size:17px}
+/* beranda */
+.hero{display:flex;gap:18px;align-items:center;color:#fff;margin:4px 0 16px}
+.hero .lvl{font-size:60px;line-height:1}
+.hero b{font-size:24px;display:block;line-height:1.1}
+.hero small{font-size:16px;opacity:.9}
+.rank{height:14px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden;margin-top:6px;width:min(320px,60vw)}.rank i{display:block;height:100%;background:var(--yellow)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.tile{position:relative;text-align:left;background:var(--card);padding:16px;border-radius:24px;box-shadow:0 6px 0 rgba(0,0,0,.18);display:flex;flex-direction:column;gap:2px;min-height:150px}
+.tile .ic{font-size:48px;line-height:1.1}
+.tile b{font-size:21px;line-height:1.15}
+.tile small{color:var(--soft);font-size:14px;line-height:1.25}
+.tile .badge{position:absolute;top:10px;right:12px;font-size:34px}
+.tile .prog{display:flex;gap:4px;margin-top:auto;padding-top:6px}
+.tile .prog i{flex:1;height:8px;border-radius:9px;background:var(--cream)}.tile .prog i.on{background:var(--green)}
+.fact{margin:16px 0;background:rgba(255,255,255,.14);color:#fff;border-radius:22px;padding:12px 18px;font-size:18px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+/* halaman eksperimen */
+.ehead{display:flex;align-items:center;gap:12px;color:#fff;margin-bottom:10px}
+.ehead .ic{font-size:46px;line-height:1}
+.ehead h2{color:#fff;margin:0;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.ehead small{opacity:.9;font-size:15px}
+.steps{display:flex;gap:8px;margin-bottom:12px;overflow-x:auto;padding-bottom:4px}
+.steps button{flex:1;background:rgba(255,255,255,.18);color:#fff;font-weight:800;font-size:17px;padding:4px 10px;white-space:nowrap;border:3px solid transparent}
+.steps button.on{background:var(--card);color:var(--ink)}
+.steps button.ok::after{content:" ✅"}
+.bigq{background:linear-gradient(90deg,#ffe58a,#ffd0a8);border-radius:22px;padding:14px 18px;font-size:22px;font-weight:800;line-height:1.25;margin-bottom:12px}
+.opts{display:grid;gap:10px;margin-top:10px}
+.opt{text-align:left;background:var(--cream);font-size:20px;font-weight:700;padding:12px 18px;border:4px solid transparent;box-shadow:0 4px 0 var(--line)}
+.opt.sel{border-color:var(--blue);background:#e3efff}
+.opt.ok{border-color:var(--green);background:#dcf7e6}
+.opt.bad{border-color:var(--coral);background:#ffe1e1;animation:shake .4s}
+.missions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.missions span{background:var(--cream);border-radius:14px;padding:4px 12px;font-weight:700;font-size:16px}
+.missions span.done{background:#dcf7e6;color:#126b3a}
+.lab{display:flex;flex-direction:column;gap:10px}
+canvas.cv{display:block;width:100%;border-radius:20px;touch-action:none;background:#dff3ff}
+.ctls{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 18px}
+.ctl{display:flex;align-items:center;gap:10px;background:var(--cream);border-radius:16px;padding:4px 14px;font-weight:700}
+.ctl span{white-space:nowrap}
+.ctl input{flex:1;height:40px;accent-color:var(--blue)}
+.ctl b{min-width:64px;text-align:right}
+.why p{font-size:19px;margin:8px 0}
+.box{border-radius:20px;padding:12px 16px;margin:10px 0}
+.box.blue{background:#e3efff}.box.green{background:#dcf7e6}.box.yellow{background:#fff3cf}.box.red{background:#ffe6e0}
+.box h4{margin:0 0 4px;font-size:19px}
+.box ul,.box ol{margin:4px 0;padding-left:24px}.box li{margin:3px 0;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:#fff;border-radius:12px;padding:2px 10px;font-size:16px;font-weight:700}
+/* lab 1 terapung */
+.tank{position:relative;height:330px;border-radius:22px;background:linear-gradient(#eef8ff,#dff1ff);border:6px solid #b8dcf5;overflow:hidden}
+.water{position:absolute;left:0;right:0;top:24%;bottom:0;background:linear-gradient(rgba(70,170,240,.55),rgba(30,110,200,.7));transition:background .5s}
+.water::before{content:"";position:absolute;left:0;right:0;top:-6px;height:12px;background:radial-gradient(ellipse at center,rgba(255,255,255,.7),transparent 70%)}
+.saltlbl{position:absolute;right:12px;bottom:8px;color:#fff;font-weight:800;font-size:16px}
+.obj{position:absolute;font-size:46px;line-height:1;transition:top 1.4s cubic-bezier(.3,1.4,.5,1);z-index:2;width:54px;text-align:center}
+.obj.sink{transition:top 1.6s cubic-bezier(.5,0,.6,1)}
+.obj.bob{animation:bob 2.2s ease-in-out infinite}
+.tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.itm{background:var(--cream);font-size:36px;line-height:1.05;padding:6px 4px;display:flex;flex-direction:column;align-items:center;box-shadow:0 4px 0 var(--line);border:3px solid transparent}
+.itm small{font-size:13px;font-weight:700;line-height:1.1}
+.itm.used{opacity:.35}
+.itm.sel{border-color:var(--blue)}
+.ask{background:#e3efff;border-radius:20px;padding:12px;text-align:center;font-weight:800;font-size:20px}
+/* magnet */
+.board{position:relative;height:360px;border-radius:22px;background:repeating-linear-gradient(45deg,#f6efe0 0 18px,#efe5cf 18px 36px);overflow:hidden;touch-action:none}
+.mitem{position:absolute;font-size:40px;line-height:1;width:50px;text-align:center;transition:left .18s,top .18s;pointer-events:none}
+.mitem small{display:block;font-size:11px;font-weight:700;line-height:1;background:rgba(255,255,255,.8);border-radius:6px}
+.mitem.wig{animation:shake .4s}
+.magnet{position:absolute;width:84px;height:84px;margin:-42px 0 0 -42px;font-size:70px;line-height:84px;text-align:center;cursor:grab;z-index:3;filter:drop-shadow(0 4px 2px rgba(0,0,0,.3));touch-action:none}
+.poles{display:flex;align-items:center;justify-content:center;gap:0;height:90px;background:#f3f0ff;border-radius:20px;overflow:hidden}
+.bar{display:flex;height:54px;width:180px;border-radius:12px;overflow:hidden;font-weight:800;font-size:24px;color:#fff;transition:transform .5s;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.bar i{flex:1;display:grid;place-items:center;font-style:normal}
+.bar .u{background:#e64545}.bar .s{background:#2b6ee9}
+/* gelas */
+.glasses{display:flex;justify-content:space-around;align-items:flex-end;gap:8px;padding:18px 8px 8px;background:linear-gradient(#fff8e6,#f5e2b8);border-radius:22px;touch-action:none}
+.gl{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;max-width:110px}
+.glass{position:relative;width:100%;height:190px;border:5px solid rgba(120,160,200,.7);border-top:0;border-radius:0 0 22px 22px;background:rgba(255,255,255,.55);overflow:hidden;touch-action:none;cursor:ns-resize}
+.glass .w{position:absolute;left:0;right:0;bottom:0;transition:height .15s}
+.glass.next{box-shadow:0 0 0 6px var(--yellow),0 0 22px 8px var(--yellow);animation:pulse 1s infinite}
+.glass.hit{animation:ring .5s}
+.gl b{font-size:16px}
+/* kecambah */
+.pots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pot{background:var(--cream);border-radius:20px;padding:8px;text-align:center}
+.pot svg{width:100%;height:auto;display:block}
+.pot .seg{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin:4px 0}
+.pot .seg button{min-height:40px;padding:2px 8px;font-size:16px;background:#fff;border:3px solid transparent;border-radius:12px}
+.pot .seg button.on{border-color:var(--blue);background:#e3efff}
+.pot p{margin:4px 0;font-size:15px;line-height:1.2;min-height:36px}
+/* hasil */
+.res{text-align:center}
+.res .bigstar{font-size:90px;animation:pop .6s}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:10px}
+.stk{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:42px;background:var(--cream);border:3px dashed var(--line)}
+.stk.got{border:3px solid var(--blue);background:#e3efff}
+.stk.no{filter:grayscale(1);opacity:.3}
+.pick{display:flex;gap:16px;justify-content:center;margin:16px 0;flex-wrap:wrap}
+.pick button{width:110px;height:110px;border-radius:50%;font-size:64px;background:var(--cream);box-shadow:0 5px 0 var(--line)}
+table.rep{width:100%;border-collapse:collapse;font-size:17px}
+table.rep td,table.rep th{padding:6px 8px;border-bottom:2px solid var(--cream);text-align:left;vertical-align:top}
+.jr{display:flex;gap:10px;padding:8px 0;border-bottom:2px solid var(--cream)}.jr span{font-size:28px}.jr small{color:var(--soft)}
+.overlay{position:fixed;inset:0;background:rgba(20,10,60,.55);display:grid;place-items:center;z-index:40;padding:20px}
+.overlay .card{max-width:560px;width:100%;text-align:center}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(150%);background:var(--ink);color:#fff;padding:10px 22px;border-radius:99px;font-weight:800;font-size:19px;z-index:50;transition:transform .3s;max-width:92vw;text-align:center}
+#toast.on{transform:translateX(-50%) translateY(0)}
+.conf{position:fixed;top:-40px;font-size:34px;z-index:45;pointer-events:none;animation:fall 2.2s linear forwards}
+/* musik */
+.muspop{position:fixed;top:calc(70px + env(safe-area-inset-top));right:16px;z-index:30;background:var(--card);border-radius:22px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.3);width:min(340px,calc(100vw - 32px))}
+.muspop h3{margin:0 0 6px;font-size:20px}
+.muspop button.m{display:flex;width:100%;gap:10px;align-items:center;text-align:left;padding:6px 12px;margin-top:6px;background:var(--cream);font-size:17px;font-weight:600;border:3px solid transparent;line-height:1.2}
+.muspop button.m[aria-pressed=true]{border-color:var(--blue);background:#e3efff}
+.muspop label{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:16px}
+.muspop input{flex:1;accent-color:var(--blue);height:32px}
+@keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(5px) rotate(3deg)}}
+@keyframes pulse{50%{box-shadow:0 0 0 3px var(--yellow),0 0 10px 3px var(--yellow)}}
+@keyframes ring{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(max-width:640px){.pots{grid-template-columns:1fr}header h1{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🔬 Lab Seru</h1>
+  <button class="pill" id="musBtn" aria-label="Musik latar">🎵 <span id="musN">Mati</span></button>
+  <div class="pill" title="Bintang">⭐ <span id="starN">0</span></div>
+  <button class="pill" id="albumBtn" title="Album stiker">📒 <span id="stkN">0</span></button>
+</header>
+<main id="app"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const $=s=>document.querySelector(s), app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const DPR=Math.min(2,window.devicePixelRatio||1);
+const STICKERS=[...'🔬🧪🧲🚀🌋🔭🦠🧬💡🔋🌈🪐🌠🌍🦕🐙🦋🌱🍄🐝🛸🤖🧩🔥💧⛄🦒⚡🌙🌞🦖🐢🐬🦉🌻🧊🎈🪁🐳🦜'.matchAll(/\p{Extended_Pictographic}/gu)].map(m=>m[0]);
+const PER=10;
+const RANKS=[[0,'🧒','Ilmuwan Cilik'],[2,'🧑‍🔬','Asisten Lab'],[4,'🕵️','Penjelajah Sains'],[7,'🦸','Penemu Hebat'],[10,'🎓','Profesor Bintang']];
+
+// ---------- penyimpanan ----------
+const LS='bintang-sains-v1';
+let S={stars:0,spent:0,stickers:[],exp:{},journal:[],mix:0};
+try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v)S={...S,...v}}catch(e){}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){};head()}
+const avail=()=>S.stars-S.spent;
+function head(){$('#starN').textContent=S.stars;$('#stkN').textContent=S.stickers.length+'/'+STICKERS.length}
+function est(id){return S.exp[id]||(S.exp[id]={tebak:null,m:[],why:0,quiz:null,badge:0,rumah:0})}
+function addStars(n){S.stars+=n;save()}
+function rec(id,text){S.journal.unshift({id,t:Date.now(),text});S.journal=S.journal.slice(0,250);save()}
+function badges(){return Object.values(S.exp).filter(e=>e.badge).length}
+function rank(){let r=RANKS[0];for(const x of RANKS)if(badges()>=x[0])r=x;return r}
+
+// ---------- suara efek ----------
+let actx=null;
+function ac(){actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();return actx}
+function beep(f,t0,d,type='sine',v=.18,f2){const c=ac(),o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,c.currentTime+t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,c.currentTime+t0+d);g.gain.setValueAtTime(0,c.currentTime+t0);g.gain.linearRampToValueAtTime(v,c.currentTime+t0+.02);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+t0+d);o.connect(g).connect(c.destination);o.start(c.currentTime+t0);o.stop(c.currentTime+t0+d+.05)}
+let NOISE=null;
+function noise(d,v=.15,freq=1200,type='bandpass',t0=0){const c=ac();if(!NOISE){NOISE=c.createBuffer(1,c.sampleRate,c.sampleRate);const a=NOISE.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}
+  const s=c.createBufferSource();s.buffer=NOISE;s.loop=true;const f=c.createBiquadFilter();f.type=type;f.frequency.value=freq;const g=c.createGain();const t=c.currentTime+t0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f).connect(g).connect(c.destination);s.start(t);s.stop(t+d+.05)}
+function sfx(k){try{
+  if(k==='ok'){beep(660,0,.15);beep(880,.1,.25)}
+  else if(k==='no'){beep(220,0,.25,'square',.06)}
+  else if(k==='tap'){beep(520,0,.06,'triangle',.1)}
+  else if(k==='win'){[523,659,784,1047].forEach((f,i)=>beep(f,i*.11,.3,'triangle',.18))}
+  else if(k==='splash'){noise(.5,.25,900,'lowpass');beep(500,0,.2,'sine',.08,150)}
+  else if(k==='plop'){beep(700,0,.12,'sine',.18,220)}
+  else if(k==='boing'){beep(180,0,.35,'sine',.2,520)}
+  else if(k==='whoosh'){noise(.6,.2,1500,'bandpass')}
+  else if(k==='pump'){noise(.18,.15,500,'lowpass');beep(120,0,.12,'sine',.12,90)}
+  else if(k==='fizz'){noise(1.6,.18,3500,'highpass');for(let i=0;i<8;i++)beep(600+Math.random()*900,i*.15,.06,'sine',.05)}
+  else if(k==='click'){beep(1500,0,.04,'square',.08);beep(800,.02,.05,'square',.06)}
+  else if(k==='clack'){noise(.08,.4,2500,'bandpass');beep(300,0,.06,'triangle',.2)}
+  else if(k==='zap'){beep(900,0,.15,'sawtooth',.05,1800)}
+  else if(k==='grow'){beep(400,0,.25,'sine',.12,800)}
+}catch(e){}}
+
+// ---------- bacakan (suara bahasa Indonesia bawaan iPad) ----------
+let voices=[];
+function loadV(){voices=speechSynthesis.getVoices()}
+if('speechSynthesis' in window){loadV();speechSynthesis.onvoiceschanged=loadV}
+function speak(text){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang='id-ID';u.rate=.95;
+  const L=voices.filter(v=>v.lang.replace('_','-').toLowerCase().startsWith('id'));
+  const v=L.find(v=>/damayanti|google/i.test(v.name))||L[0];if(v)u.voice=v;speechSynthesis.speak(u)}
+const plain=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/\s+/g,' ')};
+
+// ---------- bantuan tampilan ----------
+let toastT=0;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
+function confetti(n=24){const em=['⭐','🎉','✨','🌟','🧪','🔬'];for(let i=0;i<n;i++){const s=document.createElement('div');s.className='conf';s.textContent=pick(em);s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.6+'s';s.style.animationDuration=1.6+Math.random()*1.4+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3800)}}
+function mkcv(host,W,H){const c=document.createElement('canvas');c.width=W*DPR;c.height=H*DPR;c.className='cv';c.style.aspectRatio=W+'/'+H;host.appendChild(c);const x=c.getContext('2d');x.setTransform(DPR,0,0,DPR,0,0);return {c,x,W,H}}
+function ptr(c,e,W){const r=c.getBoundingClientRect();const k=W/r.width;return {x:(e.clientX-r.left)*k,y:(e.clientY-r.top)*k}}
+function ctl(host,{lab,min,max,step=1,val,fmt=v=>v,on}){const d=document.createElement('label');d.className='ctl';d.innerHTML=`<span>${lab}</span><input type="range" min="${min}" max="${max}" step="${step}" value="${val}"><b></b>`;const i=d.querySelector('input'),b=d.querySelector('b');const up=()=>{b.textContent=fmt(+i.value);on&&on(+i.value)};i.oninput=up;b.textContent=fmt(+i.value);host.appendChild(d);return i}
+let RAF=0,CLEAN=[];
+function loop(f){cancelAnimationFrame(RAF);let last=performance.now();const t=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;f(dt,now/1000);RAF=requestAnimationFrame(t)};RAF=requestAnimationFrame(t)}
+function stopLab(){cancelAnimationFrame(RAF);RAF=0;CLEAN.forEach(f=>{try{f()}catch(e){}});CLEAN=[];if('speechSynthesis' in window)speechSynthesis.cancel()}
+function later(f,ms){const t=setTimeout(f,ms);CLEAN.push(()=>clearTimeout(t));return t}
+function rrect(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+function cloud(x,X,Y,s,col){x.fillStyle=col;x.beginPath();[[0,0,1],[-.9,.25,.7],[.9,.25,.75],[-.4,-.4,.75],[.45,-.35,.7]].forEach(([dx,dy,r])=>{x.moveTo(X+dx*40*s+r*36*s,Y+dy*40*s);x.arc(X+dx*40*s,Y+dy*40*s,r*36*s,0,7)});x.fill()}
+
+// =====================================================================
+// LAB 1: Terapung atau tenggelam
+// =====================================================================
+function labApung(el,api){
+  const IT=[['🍎','Apel',.85],['🪨','Batu',2.6],['🔑','Kunci',8],['🦆','Bebek karet',.3],['🥚','Telur',1.03],['🪵','Kayu',.6],['🪙','Koin',7],['🧊','Es batu',.92],['✏️','Pensil',.7],['🥄','Sendok besi',7.8]];
+  let salt=0,inTank={},count=0,right=0,sel=null,seen={};
+  el.innerHTML=`<div class="tank" id="tank"><div class="water" id="water"><div class="saltlbl" id="saltl">Air tawar</div></div></div>
+  <div id="ask" class="ask">Ketuk sebuah benda di bawah ini 👇</div>
+  <div class="tray" id="tray">${IT.map((t,i)=>`<button class="itm" data-i="${i}">${t[0]}<small>${t[1]}</small></button>`).join('')}</div>
+  <div class="row center"><button class="big blue" id="salt">🧂 Tambah 1 sendok garam</button><button class="big white" id="empty">🔄 Kosongkan akuarium</button></div>`;
+  const tank=$('#tank'),ask=$('#ask');
+  const wd=()=>1+salt*.012;
+  const floats=i=>IT[i][2]<wd();
+  function place(i){const o=inTank[i];if(!o)return;const H=tank.clientHeight-12,wt=H*.24;
+    if(floats(i)){const fr=IT[i][2]/wd();o.className='obj bob';o.style.top=(wt-46+40*fr)+'px'}
+    else{o.className='obj sink';o.style.top=(H-50-(i%3)*4)+'px'}}
+  function drop(i,guess){const t=IT[i];const o=document.createElement('div');o.className='obj';o.textContent=t[0];o.style.left=(3+i*9.4)+'%';o.style.top='-60px';tank.appendChild(o);inTank[i]=o;
+    tray.querySelector(`[data-i="${i}"]`).classList.add('used');sfx('splash');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>place(i)));
+    later(()=>{const f=floats(i);const ok=guess===f;
+      ask.innerHTML=`${t[0]} ${t[1]} ternyata <b>${f?'TERAPUNG ⬆️':'TENGGELAM ⬇️'}</b>. ${ok?'Tebakanmu benar! 🎯':'Wah, di luar dugaan! 🤯'}`;
+      if(ok){right++;sfx('ok')}else sfx('boing');
+      count++;if(!seen[i]){seen[i]=1;api.rec(`${t[1]}: ${f?'terapung':'tenggelam'}${salt?` (air + ${salt} sendok garam)`:''}`)}
+      if(count>=6)api.done(0);if(right>=4)api.done(2);checkEgg()},1500)}
+  function checkEgg(){if(inTank[4]&&floats(4)){api.done(1)}}
+  const tray=$('#tray');
+  tray.onclick=e=>{const b=e.target.closest('.itm');if(!b||b.classList.contains('used'))return;sfx('tap');sel=+b.dataset.i;
+    tray.querySelectorAll('.itm').forEach(x=>x.classList.toggle('sel',x===b));
+    ask.innerHTML=`Menurutmu ${IT[sel][0]} <b>${IT[sel][1]}</b> akan…<div class="row center" style="margin-top:8px"><button class="big blue" data-g="1">⬆️ Terapung</button><button class="big" data-g="0">⬇️ Tenggelam</button></div>`};
+  ask.onclick=e=>{const b=e.target.closest('[data-g]');if(!b||sel==null)return;const i=sel;sel=null;tray.querySelectorAll('.itm').forEach(x=>x.classList.remove('sel'));ask.textContent='Lihat… 👀';drop(i,b.dataset.g==='1')};
+  $('#salt').onclick=()=>{if(salt>=6){toast('Airnya sudah sangat asin!');return}salt++;sfx('fizz');
+    $('#saltl').textContent=`Air + ${salt} sendok garam`;$('#water').style.background=`linear-gradient(rgba(${70+salt*20},${170+salt*8},240,.55),rgba(${30+salt*25},${110+salt*15},200,.72))`;
+    Object.keys(inTank).forEach(i=>place(+i));
+    if(inTank[4]){later(()=>{if(floats(4)){ask.innerHTML='🥚 Lihat! Telurnya naik dan <b>terapung</b> di air garam!';checkEgg()}else ask.textContent=`Garam ${salt} sendok… telur masih tenggelam. Tambah lagi?`},900)}
+    else toast(`Garam: ${salt} sendok. Coba masukkan telur!`)};
+  $('#empty').onclick=()=>{Object.values(inTank).forEach(o=>o.remove());inTank={};salt=0;$('#saltl').textContent='Air tawar';$('#water').style.background='';tray.querySelectorAll('.itm').forEach(x=>x.classList.remove('used','sel'));ask.textContent='Ketuk sebuah benda di bawah ini 👇';sfx('tap')};
+}
+
+// =====================================================================
+// LAB 2: Pelontar bola
+// =====================================================================
+function labLontar(el,api){
+  el.innerHTML=`<div id="cw"></div><div class="ctls" id="ct"></div><div class="row center"><button class="big" id="go">🎯 Lontarkan!</button></div><p class="hint" id="info">Atur sudut dan tarikan karet, lalu lontarkan bola ke keranjang.</p>`;
+  const {c,x,W,H}=mkcv($('#cw'),900,450);
+  const GY=410,X0=100,Y0=345,G=600,PX=40;
+  let ang=30,pow=5,ball=null,trails=[],tgt=0,targets=[300,460,840],tx=300,shots=0,flash=0;
+  ctl($('#ct'),{lab:'📐 Sudut',min:15,max:75,val:ang,fmt:v=>v+'°',on:v=>ang=v});
+  ctl($('#ct'),{lab:'💪 Tarikan karet',min:1,max:10,step:.5,val:pow,fmt:v=>v,on:v=>pow=v});
+  function next(){tgt++;tx=tgt<3?targets[tgt]:300+Math.random()*540}
+  $('#go').onclick=()=>{if(ball)return;const v=66*pow,a=ang*Math.PI/180;ball={x:X0,y:Y0,vx:v*Math.cos(a),vy:-v*Math.sin(a),pts:[]};sfx('boing');shots++};
+  function land(hit){const d=((ball.x-X0)/PX).toFixed(1);trails.unshift(ball.pts);trails=trails.slice(0,3);
+    if(hit){sfx('win');flash=1;$('#info').innerHTML=`🎉 Masuk keranjang! Sudut ${ang}°, tarikan ${pow}.`;api.rec(`Sudut ${ang}°, tarikan ${pow} → masuk keranjang (${d} m)`);
+      if(tgt<3)api.done(tgt);next()}
+    else{sfx('plop');$('#info').innerHTML=`Bola jatuh sejauh <b>${d} m</b>. ${ball.x<tx?'Kurang jauh, coba tarik karet lebih kuat atau ubah sudut.':'Terlalu jauh! Kurangi tarikan.'}`}
+    ball=null}
+  loop(dt=>{
+    if(ball){for(let k=0;k<4;k++){const h=dt/4;ball.vy+=G*h;ball.x+=ball.vx*h;ball.y+=ball.vy*h;
+      if(ball.vy>0&&ball.y>=GY-50&&ball.y<GY-22&&Math.abs(ball.x-tx)<36){land(true);break}
+      if(ball.y>=GY-8||ball.x>W+20){land(false);break}}
+      if(ball)ball.pts.push([ball.x,ball.y])}
+    // gambar
+    const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#8fd3ff');g.addColorStop(1,'#e6f7ff');x.fillStyle=g;x.fillRect(0,0,W,H);
+    cloud(x,250,80,.8,'#fff');cloud(x,700,60,.6,'#fff');
+    x.fillStyle='#7bc96f';x.fillRect(0,GY,W,H-GY);x.fillStyle='#5aa84f';x.fillRect(0,GY,W,6);
+    x.fillStyle='#2f5c2a';x.font='bold 13px sans-serif';x.textAlign='center';
+    for(let m=5;m*PX+X0<W;m+=5){const px=X0+m*PX;x.fillRect(px-1,GY,2,10);x.fillText(m+' m',px,GY+26)}
+    trails.forEach((p,j)=>{x.fillStyle=`rgba(255,255,255,${.7-j*.2})`;p.forEach((q,i)=>{if(i%3===0){x.beginPath();x.arc(q[0],q[1],3,0,7);x.fill()}})});
+    // keranjang
+    x.fillStyle=flash>0?'#ffd84a':'#c8742b';flash=Math.max(0,flash-dt);
+    x.beginPath();x.moveTo(tx-32,GY-46);x.lineTo(tx+32,GY-46);x.lineTo(tx+24,GY);x.lineTo(tx-24,GY);x.closePath();x.fill();
+    x.strokeStyle='#8a4a14';x.lineWidth=3;for(let i=-2;i<=2;i++){x.beginPath();x.moveTo(tx+i*12,GY-46);x.lineTo(tx+i*9,GY);x.stroke()}
+    x.fillStyle="#23304a";x.font="bold 15px sans-serif";x.fillText(tgt<3?'🎯 Target '+(tgt+1):'🎯 Bebas',tx,GY-56);
+    // ketapel
+    x.strokeStyle='#7a4a1f';x.lineWidth=12;x.lineCap='round';x.beginPath();x.moveTo(X0,GY);x.lineTo(X0,Y0+30);x.lineTo(X0-22,Y0-10);x.moveTo(X0,Y0+30);x.lineTo(X0+22,Y0-10);x.stroke();
+    const a=ang*Math.PI/180,pull=ball?0:pow*4.5,bx=X0-Math.cos(a)*pull,by=Y0+Math.sin(a)*pull;
+    x.strokeStyle='#d33';x.lineWidth=4;x.beginPath();x.moveTo(X0-22,Y0-10);x.lineTo(bx,by);x.lineTo(X0+22,Y0-10);x.stroke();
+    if(!ball){x.setLineDash([6,8]);x.strokeStyle='rgba(0,0,0,.25)';x.lineWidth=3;x.beginPath();x.moveTo(X0,Y0);x.lineTo(X0+Math.cos(a)*90,Y0-Math.sin(a)*90);x.stroke();x.setLineDash([])}
+    const B=ball||{x:bx,y:by};x.fillStyle='#ff5a5f';x.beginPath();x.arc(B.x,B.y,11,0,7);x.fill();x.fillStyle='rgba(255,255,255,.6)';x.beginPath();x.arc(B.x-3,B.y-4,4,0,7);x.fill();
+  });
+}
+
+// =====================================================================
+// LAB 3: Roket air
+// =====================================================================
+function labRoket(el,api){
+  el.innerHTML=`<div id="cw"></div><div class="ctls" id="ct"></div><div class="row center"><button class="big blue" id="pump">🫸 Pompa udara</button><button class="big" id="go">🚀 Luncurkan!</button></div><p class="hint" id="info">Isi botol dengan air, pompa udara, lalu luncurkan!</p>`;
+  const {c,x,W,H}=mkcv($('#cw'),900,500);
+  const GY=465;let w=50,P=0,R=null,best=0,vm=12,parts=[];
+  const fW=w=>w<=0?.12:Math.sin(Math.PI*Math.min(1,Math.pow(w,.63)));
+  const wi=ctl($('#ct'),{lab:'💧 Air di botol',min:0,max:100,step:5,val:w,fmt:v=>v+'%',on:v=>w=v});
+  $('#pump').onclick=()=>{if(R)return;if(w>=100){toast('Botol penuh air, tak ada ruang untuk udara!');sfx('no');return}if(P>=10){toast('Tekanan sudah maksimal!');return}P++;sfx('pump')};
+  $('#go').onclick=()=>{if(R)return;if(P===0){toast('Pompa udara dulu!');sfx('no');return}
+    const h=P*3.2*fW(w/100);R={y:0,vy:Math.sqrt(2*9.8*h),h,t:0,phase:'up',P,w};wi.disabled=true;sfx('whoosh');
+    if(h<.5)$('#info').textContent='Psst… roketnya hampir tidak bergerak!'};
+  loop(dt=>{
+    if(R){const s=dt*1.6;R.t+=s;
+      if(R.phase==='up'){R.y+=R.vy*s;R.vy-=9.8*s;if(R.t<.4&&R.w>0)for(let i=0;i<6;i++)parts.push({x:450+(Math.random()-.5)*10,y:R.y,vx:(Math.random()-.5)*60,vy:-Math.random()*8-6,l:1});
+        if(R.vy<=0){R.phase='down';const hh=Math.max(0,R.y);if(hh>best)best=hh;
+          const msg=R.w===0?'Tanpa air, udara keluar terlalu cepat.':R.w>=80?'Airnya terlalu banyak, roket jadi berat dan udaranya sedikit.':R.w>=20&&R.w<=50?'Takaran air yang pas!':'';
+          $('#info').innerHTML=`Roket terbang setinggi <b>${hh.toFixed(1)} meter</b>! ${msg}`;api.rec(`Air ${R.w}%, pompa ${R.P}x → ${hh.toFixed(1)} m`);
+          api.done(0);if(hh>=20)api.done(1);if(hh>=30)api.done(2);if(hh>=30){sfx('win');confetti(16)}}}
+      else{R.y-=(R.y>3?4:2)*s;if(R.y<=0){R=null;P=0;wi.disabled=false}}}
+    const target=R?Math.max(12,R.y*1.35,R.phase==='up'?R.y+R.vy*R.vy/19.6*1.2:0):12;vm+=(target-vm)*Math.min(1,dt*3);
+    const ppm=(GY-40)/vm;
+    const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#4aa3e8');g.addColorStop(1,'#cdeeff');x.fillStyle=g;x.fillRect(0,0,W,H);
+    [[8,260,.7],[18,620,.9],[30,320,1.1]].forEach(([m,cx,s])=>{const y=GY-m*ppm;if(y>-60)cloud(x,cx,y,s,'rgba(255,255,255,.9)')});
+    x.fillStyle='#7bc96f';x.fillRect(0,GY,W,H-GY);
+    // skala tinggi
+    x.fillStyle='rgba(255,255,255,.85)';x.fillRect(0,0,70,GY);x.fillStyle='#23304a';x.font='bold 14px sans-serif';x.textAlign='left';
+    const stp=vm>40?10:vm>20?5:2;for(let m=0;m<=vm;m+=stp){const y=GY-m*ppm;x.fillRect(52,y-1,18,2);x.fillText(m+' m',6,y+5)}
+    if(best>0){const y=GY-best*ppm;x.strokeStyle='#ff9f1c';x.setLineDash([8,6]);x.lineWidth=3;x.beginPath();x.moveTo(70,y);x.lineTo(W,y);x.stroke();x.setLineDash([]);x.fillStyle='#c45f00';x.fillText('🏆 Rekor '+best.toFixed(1)+' m',W-170,y-6)}
+    [20,30].forEach(m=>{const y=GY-m*ppm;if(y>10){x.fillStyle='rgba(255,255,255,.7)';x.fillText('⭐ '+m+' m',80,y+5)}});
+    // landasan
+    x.fillStyle='#555';x.fillRect(420,GY-14,60,14);x.fillRect(446,GY-40,8,30);
+    // partikel air
+    parts=parts.filter(p=>(p.l-=dt*1.5)>0);x.fillStyle='rgba(40,120,230,.6)';parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;const y=GY-36-p.y*ppm;x.beginPath();x.arc(p.x,y,3,0,7);x.fill()});
+    // roket
+    const ry=GY-36-(R?R.y:0)*ppm;x.save();x.translate(450,ry);
+    if(R&&R.phase==='down'&&R.y>1){x.strokeStyle='#fff';x.lineWidth=1.5;x.beginPath();x.moveTo(-10,-90);x.lineTo(-40,-150);x.moveTo(10,-90);x.lineTo(40,-150);x.stroke();x.fillStyle='#ff5a5f';x.beginPath();x.arc(0,-150,42,Math.PI,0);x.fill();x.fillStyle='#ffc93c';x.beginPath();x.moveTo(-14,-150);x.arc(0,-150,14,Math.PI,0);x.fill()}
+    x.fillStyle='#ff5a5f';x.beginPath();x.moveTo(-16,-70);x.lineTo(0,-104);x.lineTo(16,-70);x.fill();
+    x.beginPath();x.moveTo(-16,-12);x.lineTo(-30,6);x.lineTo(-16,2);x.moveTo(16,-12);x.lineTo(30,6);x.lineTo(16,2);x.fill();
+    x.fillStyle='rgba(200,235,255,.85)';rrect(x,-16,-72,32,72,10);x.fill();x.strokeStyle='#5aa0d8';x.lineWidth=2;x.stroke();
+    const fillW=R?Math.max(0,R.w*(1-R.t*2.5)):w;if(fillW>0){x.fillStyle='rgba(30,120,230,.75)';const hh=66*fillW/100;rrect(x,-13,-3-hh,26,hh,6);x.fill()}
+    x.fillStyle='#333';x.fillRect(-5,0,10,6);x.restore();
+    // pengukur tekanan
+    x.save();x.translate(800,80);x.fillStyle='#fff';x.beginPath();x.arc(0,0,52,0,7);x.fill();x.strokeStyle='#23304a';x.lineWidth=4;x.stroke();
+    for(let i=0;i<=10;i++){const a=Math.PI*(.8+i*.14);x.strokeStyle=i>7?'#e33':'#23304a';x.lineWidth=2;x.beginPath();x.moveTo(Math.cos(a)*40,Math.sin(a)*40);x.lineTo(Math.cos(a)*48,Math.sin(a)*48);x.stroke()}
+    const pa=Math.PI*(.8+(R?R.P*(R.phase==='up'&&R.t<.4?1-R.t*2.5:0):P)*.14);x.strokeStyle='#e33';x.lineWidth=4;x.beginPath();x.moveTo(0,0);x.lineTo(Math.cos(pa)*38,Math.sin(pa)*38);x.stroke();
+    x.fillStyle='#23304a';x.font='bold 13px sans-serif';x.textAlign='center';x.fillText('Tekanan',0,26);x.font='bold 18px sans-serif';x.fillText(R?'🚀':P+'/10',0,44);x.restore();
+  });
+}
+
+// =====================================================================
+// LAB 4: Gunung meletus
+// =====================================================================
+function labGunung(el,api){
+  el.innerHTML=`<div id="cw"></div>
+  <div class="row center"><button class="big white" id="soda">🥄 + Soda kue <b id="sn">0</b></button><button class="big white" id="cuka">🍶 + Cuka <b id="cn">0</b></button><button class="big white" id="sabun">🫧 Sabun: <b id="bn">Tidak</b></button></div>
+  <div class="row center" id="cols">${[['#ff4d2e','Merah'],['#ff9f1c','Oranye'],['#2ecc71','Hijau'],['#9b59ff','Ungu']].map(([c,n],i)=>`<button class="big sm white" data-c="${c}" style="border:4px solid ${i?'transparent':'#23304a'}"><span style="color:${c}">●</span> ${n}</button>`).join('')}</div>
+  <div class="row center"><button class="big" id="go">💥 Aduk!</button><button class="big white" id="clr">🧽 Bersihkan</button></div><p class="hint" id="info">Masukkan bahan-bahan ke dalam gunung, lalu aduk!</p>`;
+  const {c,x,W,H}=mkcv($('#cw'),900,460);
+  let soda=0,cuka=0,sabun=false,col='#ff4d2e',parts=[],emit=0,amt=0,foamBig=1,lava=[];
+  const surf=X=>X<250||X>690?440:X<450?440-(X-250)*1.2:X<=490?200:200+(X-490)*1.2;
+  const upd=()=>{$('#sn').textContent=soda;$('#cn').textContent=cuka;$('#bn').textContent=sabun?'Ya':'Tidak'};
+  $('#soda').onclick=()=>{if(soda>=5)return toast('Soda kue sudah 5 sendok');soda++;sfx('tap');upd()};
+  $('#cuka').onclick=()=>{if(cuka>=5)return toast('Cuka sudah 5 tuang');cuka++;sfx('plop');upd()};
+  $('#sabun').onclick=()=>{sabun=!sabun;sfx('tap');upd()};
+  $('#cols').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;col=b.dataset.c;$('#cols').querySelectorAll('button').forEach(q=>q.style.borderColor=q===b?'#23304a':'transparent')};
+  $('#clr').onclick=()=>{soda=cuka=0;sabun=false;lava=[];upd();sfx('tap')};
+  $('#go').onclick=()=>{if(emit>0)return;
+    if(!soda&&!cuka){$('#info').textContent='Gunungnya masih kosong. Masukkan bahan dulu!';return}
+    if(!soda){$('#info').innerHTML='Hanya cuka… <b>tidak terjadi apa-apa!</b> Cuka butuh teman: soda kue.';sfx('no');api.rec(`Cuka ${cuka} saja, tanpa soda kue → tidak ada letusan`);api.done(1);return}
+    if(!cuka){$('#info').innerHTML='Hanya soda kue… <b>tidak terjadi apa-apa!</b> Soda kue butuh cuka.';sfx('no');api.rec(`Soda kue ${soda} saja, tanpa cuka → tidak ada letusan`);return}
+    amt=Math.min(soda,cuka);foamBig=sabun?1.5:1;emit=(.5+amt*.45)*foamBig;sfx('fizz');later(()=>sfx('fizz'),900);
+    const sisa=soda>cuka?`Masih sisa ${soda-cuka} sendok soda kue yang tidak bereaksi.`:cuka>soda?`Masih sisa ${cuka-soda} tuang cuka yang tidak bereaksi.`:'Takaran soda kue dan cuka sama, semua bereaksi!';
+    const big=amt>=4&&sabun;$('#info').innerHTML=`${big?'🌋 LETUSAN RAKSASA!':amt>=3?'Letusan besar!':'Letusan kecil.'} ${sisa}`;
+    api.rec(`Soda ${soda}, cuka ${cuka}, sabun ${sabun?'ya':'tidak'} → ${big?'letusan raksasa':amt>=3?'letusan besar':'letusan kecil'}`);
+    api.done(0);if(big){api.done(2);confetti(14)}
+    soda-=amt;cuka-=amt;upd()};
+  loop(dt=>{
+    if(emit>0){emit-=dt;const n=Math.round((70+amt*30)*dt*foamBig);for(let i=0;i<n;i++)parts.push({x:470+(Math.random()-.5)*30,y:205,vx:(Math.random()-.5)*(60+amt*30),vy:-(120+amt*60)*(.5+Math.random()*.6)*Math.sqrt(foamBig),r:(5+Math.random()*6)*foamBig,f:0,l:4+Math.random()*2,c:Math.random()<.35?'#fff':col})}
+    parts=parts.filter(p=>{p.l-=dt;if(p.l<=0){if(lava.length<120&&Math.random()<.15)lava.push({x:p.x,c:p.c});return false}
+      if(!p.f){p.vy+=400*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.vy>0&&p.y>=surf(p.x)-p.r*.5){p.f=1;p.y=surf(p.x)-p.r*.5}}
+      else{const dir=p.x<470?-1:1;p.x+=dir*(40+Math.random()*10)*dt;p.y=surf(p.x)-p.r*.5}return true});
+    const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#ffd8a8');g.addColorStop(1,'#fff4e0');x.fillStyle=g;x.fillRect(0,0,W,H);
+    x.fillStyle='#d9b38c';x.fillRect(0,440,W,20);
+    x.fillStyle='#8d6e4c';x.beginPath();x.moveTo(250,440);x.lineTo(450,200);x.lineTo(490,200);x.lineTo(690,440);x.fill();
+    x.fillStyle='#6b5137';x.beginPath();x.moveTo(330,440);x.lineTo(450,280);x.lineTo(500,300);x.lineTo(600,440);x.fill();
+    // jendela botol
+    x.fillStyle='rgba(255,255,255,.85)';rrect(x,430,250,80,170,14);x.fill();x.strokeStyle='#5a4128';x.lineWidth=3;x.stroke();
+    x.fillStyle='#fff';x.fillRect(452,206,36,46);
+    if(cuka){x.fillStyle='rgba(255,230,150,.8)';x.fillRect(434,416-cuka*26,72,cuka*26)}
+    for(let i=0;i<soda*6;i++){x.fillStyle='#fffefa';x.strokeStyle='#ccc';x.beginPath();x.arc(440+(i*37%60),412-(i/9|0)*5-Math.sin(i)*2,4,0,7);x.fill();x.stroke()}
+    if(sabun){x.fillStyle='rgba(120,200,255,.6)';for(let i=0;i<5;i++){x.beginPath();x.arc(445+i*13,262+(i%2)*6,5,0,7);x.fill()}}
+    x.fillStyle='#5a4128';x.font='bold 13px sans-serif';x.textAlign='center';x.fillText('botol di dalam gunung',470,436);
+    lava.forEach(l=>{x.fillStyle=l.c;x.beginPath();x.ellipse(l.x,440,10,5,0,0,7);x.fill()});
+    parts.forEach(p=>{x.globalAlpha=Math.min(1,p.l);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});x.globalAlpha=1;
+  });
+}
+
+// =====================================================================
+// LAB 5: Sirkuit listrik
+// =====================================================================
+function labListrik(el,api){
+  const OB=[['🥄','Sendok besi',1],['🪙','Koin',1],['📎','Klip kertas',1],['🔑','Kunci',1],['✏️','Isi pensil (grafit)',.55],['🧽','Penghapus',0],['🪵','Kayu',0],['📄','Kertas',0],['🎈','Balon karet',0],['🥤','Sedotan plastik',0],['🍃','Daun kering',0],['🧦','Kaus kaki',0]];
+  let obj=-1,sw=false,bat=1,tested={};
+  el.innerHTML=`<svg viewBox="0 0 800 400" style="width:100%;background:#f3f0ff;border-radius:20px;display:block" id="sv">
+  <defs><radialGradient id="glow"><stop offset="0" stop-color="#fff59a"/><stop offset=".5" stop-color="#ffd84a" stop-opacity=".6"/><stop offset="1" stop-color="#ffd84a" stop-opacity="0"/></radialGradient></defs>
+  <circle id="gl" cx="400" cy="70" r="120" fill="url(#glow)" opacity="0"/>
+  <path d="M90 140 V70 H366 M434 70 H710 V160 M710 240 V340 H432 M368 340 H90 V260" fill="none" stroke="#c0392b" stroke-width="10" stroke-linecap="round"/>
+  <path id="flow" d="M90 140 V70 H710 V160 M710 240 V340 H90 V260" fill="none" stroke="#ffe066" stroke-width="5" stroke-dasharray="6 22" opacity="0"/>
+  <g id="bat"></g>
+  <circle cx="400" cy="70" r="34" fill="#fffbe6" stroke="#999" stroke-width="4" id="bulb"/><path d="M386 80 q7 -22 14 0 q7 -22 14 0" fill="none" stroke="#666" stroke-width="3" id="fil"/><rect x="384" y="100" width="32" height="18" rx="4" fill="#888"/>
+  <circle cx="710" cy="160" r="9" fill="#555"/><circle cx="710" cy="240" r="9" fill="#555"/>
+  <text id="ob" x="710" y="216" font-size="50" text-anchor="middle"></text>
+  <text x="760" y="205" font-size="16" text-anchor="middle" fill="#666" id="gapt">uji</text>
+  <circle cx="432" cy="340" r="9" fill="#555"/><circle cx="368" cy="340" r="9" fill="#555"/>
+  <line id="lev" x1="432" y1="340" x2="372" y2="300" stroke="#333" stroke-width="9" stroke-linecap="round"/>
+  <rect x="340" y="290" width="120" height="90" fill="transparent" id="swh" style="cursor:pointer"/>
+  <text x="400" y="392" font-size="17" text-anchor="middle" fill="#333" id="swt">sakelar: mati</text>
+  </svg>
+  <div class="row center"><button class="big blue" id="swb">🔘 Nyalakan sakelar</button><button class="big white" id="batb">🔋 Pakai 2 baterai</button></div>
+  <p class="hint">Ketuk benda untuk dipasang di tempat uji (sebelah kanan rangkaian):</p>
+  <div class="tray" id="tray">${OB.map((t,i)=>`<button class="itm" data-i="${i}">${t[0]}<small>${t[1]}</small></button>`).join('')}</div>
+  <div class="row" style="align-items:flex-start"><div class="box green" style="flex:1"><h4>✅ Menghantar listrik</h4><div class="chips" id="yes"></div></div><div class="box red" style="flex:1"><h4>❌ Tidak menghantar</h4><div class="chips" id="no"></div></div></div>
+  <p class="hint" id="info">Pasang benda, lalu nyalakan sakelar.</p>`;
+  const style=document.createElement('style');style.textContent='#flow.on{animation:flow .7s linear infinite}@keyframes flow{to{stroke-dashoffset:-28}}';el.appendChild(style);
+  function draw(){const b=$('#bat');b.innerHTML='';for(let i=0;i<bat;i++){const y=bat===1?165:140+i*62;b.innerHTML+=`<rect x="66" y="${y}" width="48" height="${bat===1?70:58}" rx="8" fill="#2d2d2d"/><rect x="66" y="${y}" width="48" height="16" rx="6" fill="#e3a21a"/><rect x="82" y="${y-8}" width="16" height="8" fill="#aaa"/><text x="90" y="${y+44}" fill="#fff" font-size="22" text-anchor="middle" font-weight="bold">+</text>`}
+    $('#ob').textContent=obj>=0?OB[obj][0]:'';$('#gapt').textContent=obj>=0?'':'uji';
+    $('#lev').setAttribute('x2',sw?368:372);$('#lev').setAttribute('y2',sw?340:300);$('#swt').textContent='sakelar: '+(sw?'nyala':'mati');$('#swb').textContent=sw?'🔘 Matikan sakelar':'🔘 Nyalakan sakelar';$('#batb').textContent=bat===1?'🔋 Pakai 2 baterai':'🔋 Pakai 1 baterai';
+    const k=obj>=0?OB[obj][2]:0,on=sw&&k>0,br=on?(bat===2?1:.55)*k:0;
+    $('#gl').setAttribute('opacity',br);$('#gl').setAttribute('r',60+br*90);$('#bulb').setAttribute('fill',on?`rgb(255,${235+br*20|0},${120-br*60|0})`:'#fffbe6');$('#fil').setAttribute('stroke',on?'#ff8c00':'#666');
+    $('#flow').setAttribute('opacity',on?1:0);$('#flow').classList.toggle('on',on);
+    return {on,br,k}}
+  function check(){const r=draw();if(sw&&obj>=0){const t=OB[obj];
+      if(!tested[obj]){tested[obj]=1;api.rec(`${t[1]}: ${t[2]?'menghantar listrik (lampu menyala)':'tidak menghantar (lampu mati)'}`);(t[2]?$('#yes'):$('#no')).innerHTML+=`<span>${t[0]} ${t[1]}</span>`}
+      $('#info').innerHTML=r.on?`💡 Lampu menyala! ${t[0]} ${t[1]} adalah <b>konduktor</b>.${t[2]<1?' (Nyalanya redup karena grafit menghantar listrik tidak sebaik logam.)':''}`:`🌑 Lampu mati. ${t[0]} ${t[1]} adalah <b>isolator</b>, listrik tidak bisa lewat.`;
+      if(r.on){sfx('zap');api.done(0)}if(Object.keys(tested).length>=8)api.done(1);if(r.on&&bat===2&&t[2]===1)api.done(2)}
+    else if(sw&&obj<0)$('#info').textContent='Rangkaiannya masih terputus di tempat uji. Pasang sebuah benda!';
+    else if(!sw&&obj>=0)$('#info').textContent='Sakelar mati, jalur listrik terputus. Nyalakan sakelar!'}
+  const toggle=()=>{sw=!sw;sfx('click');check()};
+  $('#swb').onclick=toggle;$('#swh').onclick=toggle;
+  $('#batb').onclick=()=>{bat=bat===1?2:1;sfx('tap');check()};
+  $('#tray').onclick=e=>{const b=e.target.closest('.itm');if(!b)return;obj=+b.dataset.i;sfx('clack');$('#tray').querySelectorAll('.itm').forEach(q=>q.classList.toggle('sel',q===b));check()};
+  draw();
+}
+
+// =====================================================================
+// LAB 6: Magnet ajaib
+// =====================================================================
+function labMagnet(el,api){
+  const IT=[['📎','Klip',1],['🧷','Peniti',1],['🔩','Baut',1],['📌','Paku pines',1],['⚙️','Roda besi',1],['✏️','Pensil',0],['🧽','Penghapus',0],['📄','Kertas',0],['🥤','Gelas plastik',0],['🍃','Daun',0],['🧸','Boneka',0],['🥫','Kaleng aluminium',0]];
+  el.innerHTML=`<div class="board" id="bd"><div class="magnet" id="mg">🧲</div></div>
+  <div class="row center"><button class="big white" id="rel">👐 Lepaskan semua</button></div>
+  <p class="hint" id="info">Seret magnet 🧲 mendekati benda-benda. Mana yang ikut menempel?</p>
+  <h3>🧲🧲 Kutub magnet</h3>
+  <div class="poles"><div class="bar" id="b1"><i class="s">S</i><i class="u">U</i></div><div style="width:120px" id="gap"></div><div class="bar" id="b2"><i class="u">U</i><i class="s">S</i></div></div>
+  <div class="row center" style="margin-top:8px"><button class="big white" id="flip">🔄 Balik magnet kanan</button><button class="big blue" id="near">↔️ Dekatkan</button></div>
+  <p class="hint" id="pinfo">U = kutub utara, S = kutub selatan.</p>`;
+  const bd=$('#bd'),mg=$('#mg');let M={x:80,y:180},items=[],stuck=0,found={},flipped=false,seenA=0,seenR=0,busy=false;
+  function layout(){const w=bd.clientWidth,h=bd.clientHeight;const sp=shuffle(IT.map((_,i)=>i));items.forEach(o=>o.el.remove());items=[];
+    sp.forEach((k,j)=>{const col=j%4,row=j/4|0;const o={k,x:w*.32+col*(w*.62/4)+(Math.random()-.5)*20,y:50+row*105+(Math.random()-.5)*20,att:false,el:document.createElement('div')};
+      o.el.className='mitem';o.el.innerHTML=`${IT[k][0]}<small>${IT[k][1]}</small>`;bd.appendChild(o.el);items.push(o);pos(o)})}
+  function pos(o){o.el.style.left=(o.x-25)+'px';o.el.style.top=(o.y-25)+'px'}
+  function mpos(){mg.style.left=M.x+'px';mg.style.top=M.y+'px';let n=0;items.forEach(o=>{if(o.att){const a=n++*1.1;o.x=M.x+Math.cos(a)*44;o.y=M.y+Math.sin(a)*44+10;pos(o)}})}
+  function near(){items.forEach(o=>{if(o.att)return;const d=Math.hypot(o.x-M.x,o.y-M.y);
+    if(IT[o.k][2]&&d<95){o.att=true;stuck++;sfx('clack');if(!found[o.k]){found[o.k]=1;api.rec(`${IT[o.k][1]}: ditarik magnet`)}
+      const nf=Object.keys(found).length;$('#info').innerHTML=`${IT[o.k][0]} ${IT[o.k][1]} <b>menempel</b>! (${nf} dari 5 benda magnetis ditemukan)`;if(stuck>=3)api.done(0);if(nf>=5)api.done(1)}
+    else if(!IT[o.k][2]&&d<55&&!o.w){o.w=1;o.el.classList.add('wig');setTimeout(()=>o.el.classList.remove('wig'),400);$('#info').innerHTML=`${IT[o.k][0]} ${IT[o.k][1]} <b>tidak tertarik</b> magnet.`;if(!o.r){o.r=1;api.rec(`${IT[o.k][1]}: tidak ditarik magnet`)}}
+    else if(d>80)o.w=0})}
+  let drag=false;
+  mg.addEventListener('pointerdown',e=>{drag=true;mg.setPointerCapture(e.pointerId);mg.style.cursor='grabbing'});
+  mg.addEventListener('pointermove',e=>{if(!drag)return;const r=bd.getBoundingClientRect();M.x=clamp(e.clientX-r.left,30,r.width-30);M.y=clamp(e.clientY-r.top,30,r.height-30);mpos();near()});
+  const up=()=>{drag=false;mg.style.cursor='grab'};mg.addEventListener('pointerup',up);mg.addEventListener('pointercancel',up);
+  $('#rel').onclick=()=>{stuck=0;items.forEach(o=>o.att=false);layout();M={x:80,y:180};mpos();sfx('tap')};
+  $('#flip').onclick=()=>{if(busy)return;flipped=!flipped;$('#b2').innerHTML=flipped?'<i class="s">S</i><i class="u">U</i>':'<i class="u">U</i><i class="s">S</i>';sfx('tap');$('#pinfo').textContent=flipped?'Sekarang kutub S (kanan) menghadap kutub U (kiri).':'Sekarang kutub U menghadap kutub U.'};
+  $('#near').onclick=()=>{if(busy)return;busy=true;const b2=$('#b2');
+    if(flipped){b2.style.transform='translateX(-120px)';later(()=>sfx('clack'),450);$('#pinfo').innerHTML='🤝 <b>Saling tarik!</b> Kutub yang berbeda (U dan S) saling menarik.';seenA=1;api.rec('Kutub U bertemu S → saling tarik')}
+    else{b2.style.transform='translateX(-60px)';later(()=>{b2.style.transform='translateX(30px)';sfx('boing')},350);$('#pinfo').innerHTML='🙅 <b>Saling tolak!</b> Kutub yang sama (U dan U) saling mendorong.';seenR=1;api.rec('Kutub U bertemu U → saling tolak')}
+    later(()=>{b2.style.transform='';busy=false},1700);if(seenA&&seenR)api.done(2)};
+  requestAnimationFrame(()=>{layout();mpos()});
+}
+
+// =====================================================================
+// LAB 7: Gelas musik
+// =====================================================================
+function labGelas(el,api){
+  const N=6,NM=['Do','Re','Mi','Fa','Sol','La'],RAT=[1,9/8,5/4,4/3,3/2,5/3],C=700;
+  const TUNE=RAT.map(r=>(1-C*r/1200)/.5);
+  const COLS=['#ff5a5f','#ff9f1c','#ffc93c','#1fa95b','#2b7de9','#8e44c9'];
+  let L=[.3,.75,.5,.15,.6,.4],hit={},tuned=false,song=null,pos=0;
+  const SONG=[0,0,4,4,5,5,4,3,3,2,2,1,1,0];
+  el.innerHTML=`<div class="glasses" id="gs">${L.map((_,i)=>`<div class="gl"><div class="glass" data-i="${i}"><div class="w" style="background:${COLS[i]}88"></div></div><b id="nm${i}">gelas ${i+1}</b></div>`).join('')}</div>
+  <div class="row center"><button class="big yellow" id="tune">🎼 Setel ke Do-Re-Mi</button><button class="big blue" id="play">🎵 Main lagu</button><button class="big white" id="mix">🔀 Acak air</button></div>
+  <p class="hint" id="info">Ketuk gelas untuk membunyikannya. Geser jari ke atas/bawah di gelas untuk menambah atau mengurangi air.</p>`;
+  const G=[...el.querySelectorAll('.glass')];
+  const freq=i=>1200*(1-.5*L[i]);
+  function draw(){G.forEach((g,i)=>{g.querySelector('.w').style.height=(L[i]*92)+'%';$('#nm'+i).textContent=tuned?NM[i]:'gelas '+(i+1)})}
+  function tone(i){try{const c=ac(),t=c.currentTime,f=freq(i);[[1,.22],[2.76,.05],[5.4,.02]].forEach(([m,v])=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.005);g.gain.exponentialRampToValueAtTime(.0008,t+(m===1?1.8:.6));o.connect(g).connect(c.destination);o.start(t);o.stop(t+1.9)})}catch(e){}
+    const g=G[i];g.classList.remove('hit');void g.offsetWidth;g.classList.add('hit')}
+  function sorted(){for(let i=1;i<N;i++)if(L[i]>L[i-1]-.03)return false;return true}
+  function tap(i){tone(i);hit[i]=1;if(Object.keys(hit).length>=N)api.done(0);
+    if(song){if(i===SONG[pos]){pos++;if(pos>=SONG.length){song=null;G.forEach(g=>g.classList.remove('next'));$('#info').innerHTML='🎉 Hebat! Kamu memainkan lagu dengan gelas berisi air!';api.rec('Memainkan lagu dengan 6 gelas berisi air');api.done(2);later(()=>{sfx('win');confetti(14)},700);return}hl()}}}
+  function hl(){G.forEach((g,j)=>g.classList.toggle('next',j===SONG[pos]))}
+  G.forEach((g,i)=>{let sy=0,moved=false,l0=0;
+    g.addEventListener('pointerdown',e=>{g.setPointerCapture(e.pointerId);sy=e.clientY;l0=L[i];moved=false});
+    g.addEventListener('pointermove',e=>{if(!g.hasPointerCapture(e.pointerId))return;const dy=sy-e.clientY;if(Math.abs(dy)>8)moved=true;if(moved){L[i]=clamp(l0+dy/g.clientHeight,0,.95);tuned=false;draw()}});
+    g.addEventListener('pointerup',e=>{if(!moved)tap(i);else{tone(i);if(sorted()){api.done(1);$('#info').innerHTML='🎶 Nadanya naik dari rendah ke tinggi! Air banyak = nada rendah.';api.rec('Menyusun gelas: air paling banyak di kiri (nada rendah) → paling sedikit di kanan (nada tinggi)')}}})});
+  $('#tune').onclick=()=>{L=TUNE.slice();tuned=true;draw();[0,1,2,3,4,5].forEach((i,k)=>later(()=>tone(i),k*260));$('#info').textContent='Gelas disetel: Do Re Mi Fa Sol La. Semakin banyak air, semakin rendah nadanya.'};
+  $('#mix').onclick=()=>{L=L.map(()=>Math.random()*.9);tuned=false;draw();sfx('splash')};
+  $('#play').onclick=()=>{song=1;pos=0;hl();$('#info').innerHTML=tuned?'Ketuk gelas yang <b>bercahaya</b> satu per satu! 🌟':'Ketuk gelas yang bercahaya. Tips: setel ke Do-Re-Mi dulu supaya lagunya pas!'};
+  draw();
+}
+
+// =====================================================================
+// LAB 8: Lomba luncur (gaya gesek)
+// =====================================================================
+function labLuncur(el,api){
+  const SF={es:['🧊 Es','#cdefff',.03],kayu:['🪵 Kayu','#c98b4f',.12],karpet:['🟥 Karpet','#d64545',.35],pasir:['🏖️ Pasir','#ecd29b',.6]};
+  el.innerHTML=`<div id="cw"></div><div class="ctls" id="ct"></div>
+  <div class="row center" id="sfs">${Object.entries(SF).map(([k,s])=>`<button class="big sm white" data-s="${k}" style="border:4px solid ${k==='kayu'?'#23304a':'transparent'}">${s[0]}</button>`).join('')}</div>
+  <div class="row center"><button class="big" id="go">🏁 Luncurkan mobil!</button></div>
+  <div class="box yellow"><h4>📊 Hasil terjauh tiap permukaan</h4><div id="res"></div></div><p class="hint" id="info">Pilih kemiringan dan permukaan lantai, lalu luncurkan!</p>`;
+  const {c,x,W,H}=mkcv($('#cw'),900,400);
+  const FY=330,F0=260,PM=52,LR=2;let ang=25,sf='kayu',car=null,best={},rest=null;
+  ctl($('#ct'),{lab:'📐 Kemiringan',min:10,max:40,val:ang,fmt:v=>v+'°',on:v=>{if(!car)ang=v}});
+  $('#sfs').onclick=e=>{const b=e.target.closest('[data-s]');if(!b||car)return;sf=b.dataset.s;sfx('tap');$('#sfs').querySelectorAll('button').forEach(q=>q.style.borderColor=q===b?'#23304a':'transparent')};
+  function showRes(){$('#res').innerHTML=Object.entries(SF).map(([k,s])=>{const d=best[k];return `<div class="row" style="gap:8px;margin:3px 0"><span style="width:110px">${s[0]}</span><div style="flex:1;height:18px;background:#fff;border-radius:9px;overflow:hidden"><i style="display:block;height:100%;width:${d==null?0:Math.min(100,d/12*100)}%;background:${s[1]};border-right:3px solid #23304a"></i></div><b style="width:90px;text-align:right">${d==null?'–':d>12?'>12 m':d.toFixed(1)+' m'}</b></div>`}).join('')}
+  $('#go').onclick=()=>{if(car)return;car={s:0,v:0,d:0,ph:'ramp',sf,ang};rest=null;sfx('whoosh')};
+  function done(){const d=car.d;best[car.sf]=Math.max(best[car.sf]||0,d);showRes();
+    $('#info').innerHTML=`Mobil meluncur <b>${d>12?'lebih dari 12':d.toFixed(1)} meter</b> di lantai ${SF[car.sf][0]} dengan kemiringan ${car.ang}°.`;
+    api.rec(`${SF[car.sf][0]}, kemiringan ${car.ang}° → ${d>12?'lebih dari 12':d.toFixed(1)} m`);api.done(0);if(Object.keys(best).length>=4)api.done(1);if(car.sf==='kayu'&&d>=8){api.done(2);sfx('win')}else sfx('plop');
+    rest=car;car=null}
+  showRes();
+  loop(dt=>{
+    if(car){const s=dt*1.8,a=car.ang*Math.PI/180;
+      if(car.ph==='ramp'){car.v+=9.8*(Math.sin(a)-.05*Math.cos(a))*s;car.s+=car.v*s;if(car.s>=LR){car.ph='floor'}}
+      else{car.v-=SF[car.sf][2]*9.8*s;if(car.v<=0){car.v=0;done()}else{car.d+=car.v*s;if(car.d>12.6)done()}}}
+    const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#bfe6ff');g.addColorStop(1,'#f4fbff');x.fillStyle=g;x.fillRect(0,0,W,H);
+    const a=(car||rest||{ang}).ang*Math.PI/180,rh=200*Math.tan(car?car.ang*Math.PI/180:ang*Math.PI/180),A=car?car.ang:ang,ar=A*Math.PI/180;
+    // lantai
+    const S=SF[car?car.sf:sf];x.fillStyle=S[1];x.fillRect(F0,FY,W-F0,22);x.fillStyle='rgba(0,0,0,.12)';for(let i=F0;i<W;i+=sf==='kayu'?40:14){x.fillRect(i,FY+(sf==='pasir'||sf==='karpet'?(i*7%15):0),sf==='kayu'?2:4,sf==='kayu'?22:4)}
+    x.fillStyle='#8a99a8';x.fillRect(0,FY+22,W,H-FY-22);
+    x.fillStyle='#23304a';x.font='bold 13px sans-serif';x.textAlign='center';for(let m=0;m<=12;m+=2){x.fillRect(F0+m*PM-1,FY+22,2,8);x.fillText(m+' m',F0+m*PM,FY+46)}
+    // bendera 8 m
+    const fx=F0+8*PM;x.fillStyle='#333';x.fillRect(fx-2,FY-70,4,70);x.fillStyle='#ff5a5f';x.beginPath();x.moveTo(fx+2,FY-70);x.lineTo(fx+40,FY-58);x.lineTo(fx+2,FY-46);x.fill();x.fillText('8 m',fx+20,FY-76);
+    // tanjakan
+    x.fillStyle='#9b6b3c';x.beginPath();x.moveTo(F0-200,FY+22);x.lineTo(F0-200,FY-rh);x.lineTo(F0,FY);x.lineTo(F0,FY+22);x.fill();
+    x.fillStyle='#fff';x.fillText(A+'°',F0-40,FY-8);
+    // mobil
+    let cx,cy,rot;const C=car||rest;
+    if(!C||C.ph==='ramp'&&car){const s=C?C.s:0,f=s/LR;cx=F0-200+200*f;cy=FY-rh*(1-f);rot=ar}else{cx=F0+Math.min(C.d,13)*PM;cy=FY;rot=0}
+    x.save();x.translate(cx,cy);x.rotate(rot);x.fillStyle='#2b7de9';rrect(x,-26,-26,52,18,6);x.fill();x.fillStyle='#ffc93c';rrect(x,-14,-38,26,14,5);x.fill();
+    x.fillStyle='#222';[-15,15].forEach(w=>{x.beginPath();x.arc(w,-6,7,0,7);x.fill()});x.restore();
+  });
+}
+
+// =====================================================================
+// LAB 9: Kebun kecambah
+// =====================================================================
+function labKecambah(el,api){
+  const WN=['🚫 Tidak','💧 Sedikit','💧💧 Cukup','🌊 Banjir'];
+  let pots=[{w:2,l:1},{w:2,l:1},{w:2,l:1}],day=0;
+  el.innerHTML=`<div class="row center"><div class="pill" style="font-size:22px">📅 Hari ke-<span id="day">0</span></div><button class="big green" id="next">⏭️ Lewati 1 hari</button><button class="big white" id="reset">🔄 Tanam ulang</button></div>
+  <p class="hint">Atur air dan cahaya untuk tiap pot <b>sebelum</b> hari pertama. Ilmuwan mengubah satu hal saja supaya percobaannya adil!</p>
+  <div class="pots" id="pots"></div><p class="hint" id="info">Tiap pot berisi biji kacang hijau.</p>`;
+  function grow(p){if(p.w===0)return {h:0,st:day>=3?'kering':'biji'};const rate=[0,.5,1,.45][p.w];const h=Math.max(0,day-1)*rate*(p.l?1.25:2);let st=day<2?'biji':'tumbuh';if(p.w===3&&day>=5)st='busuk';return {h,st}}
+  function svg(p,i){const g=grow(p),hp=Math.min(130,g.h*13),col=g.st==='busuk'?'#8a6d3b':p.l?'#3cb44b':'#e3d16a',lc=g.st==='busuk'?'#7a5c2e':p.l?'#2e9e3e':'#efe08a';
+    let s=`<svg viewBox="0 0 160 210"><rect width="160" height="210" fill="${p.l?'#e8f7ff':'#2c2a40'}" rx="14"/>${p.l?'<circle cx="138" cy="22" r="14" fill="#ffd84a"/>':'<text x="130" y="30" font-size="20">🌑</text>'}`;
+    s+=`<path d="M30 160 L130 160 L118 205 L42 205 Z" fill="#d9774b"/><rect x="26" y="152" width="108" height="12" rx="4" fill="#c4643a"/><ellipse cx="80" cy="156" rx="50" ry="5" fill="#6b4a2f"/>`;
+    if(p.w===3)s+=`<ellipse cx="80" cy="155" rx="46" ry="4" fill="#5aa0e8" opacity=".8"/>`;
+    if(g.st==='biji'||g.st==='kering'||hp<2)s+=`<ellipse cx="80" cy="153" rx="7" ry="5" fill="${g.st==='kering'?'#a58b5a':'#6c9a3b'}"/>`;
+    else{const tx=80+(g.st==='busuk'?18:p.l?4:-6),ty=154-hp;const w=p.l?4:2.4;
+      s+=`<path d="M80 154 Q${80+(p.l?-8:10)} ${154-hp/2} ${tx} ${ty}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+      const ls=p.l?Math.min(18,4+day*2.2):6,open=p.l&&day>=4;
+      s+=`<ellipse cx="${tx-ls*.7}" cy="${ty-(open?2:4)}" rx="${ls*.8}" ry="${ls*.42}" fill="${lc}" transform="rotate(${open?-25:-60} ${tx} ${ty})"/><ellipse cx="${tx+ls*.7}" cy="${ty-(open?2:4)}" rx="${ls*.8}" ry="${ls*.42}" fill="${lc}" transform="rotate(${open?25:60} ${tx} ${ty})"/>`}
+    return s+`</svg>`}
+  function obs(p){const g=grow(p);if(day===0)return 'Biji baru ditanam.';if(g.st==='kering')return 'Tidak ada air: biji tidak tumbuh.';if(g.st==='biji')return 'Biji mulai menyerap air…';
+    if(g.st==='busuk')return `Terlalu banyak air, akarnya membusuk. ${g.h.toFixed(1)} cm`;return `${g.h.toFixed(1)} cm, ${p.l?'hijau segar 🌿':'pucat kekuningan dan kurus'}${p.w===1?', tumbuh lambat':''}`}
+  function draw(){$('#day').textContent=day;$('#pots').innerHTML=pots.map((p,i)=>`<div class="pot"><b>Pot ${'ABC'[i]}</b>${svg(p,i)}
+    <div class="seg">${WN.map((n,k)=>`<button data-p="${i}" data-w="${k}" class="${p.w===k?'on':''}" ${day?'disabled':''}>${n}</button>`).join('')}</div>
+    <div class="seg"><button data-p="${i}" data-l="1" class="${p.l?'on':''}" ${day?'disabled':''}>☀️ Terang</button><button data-p="${i}" data-l="0" class="${p.l?'':'on'}" ${day?'disabled':''}>🌑 Gelap</button></div><p>${obs(p)}</p></div>`).join('');$('#next').disabled=day>=7}
+  $('#pots').onclick=e=>{const b=e.target.closest('button');if(!b||day)return;const p=pots[+b.dataset.p];if(b.dataset.w!=null)p.w=+b.dataset.w;if(b.dataset.l!=null)p.l=+b.dataset.l;sfx('tap');draw()};
+  $('#next').onclick=()=>{if(day>=7)return;day++;sfx('grow');draw();
+    if(day===7){api.done(0);const lb=['Pot A','Pot B','Pot C'];pots.forEach((p,i)=>api.rec(`${lb[i]} (air ${WN[p.w].replace(/^\S+ /,'')}, ${p.l?'terang':'gelap'}): ${obs(p)}`));
+      if(pots.some(p=>p.w===2&&p.l))api.done(1);
+      let fair=false;for(let i=0;i<3;i++)for(let j=i+1;j<3;j++)if(pots[i].w===pots[j].w&&pots[i].w>0&&pots[i].l!==pots[j].l)fair=true;
+      if(fair){api.done(2);$('#info').innerHTML='🔍 Bandingkan pot terang dan gelap: yang di gelap tumbuh <b>lebih tinggi tapi pucat</b>, karena sedang "mencari" cahaya!'}
+      else $('#info').textContent='Hari ke-7! Coba percobaan adil: dua pot dengan air yang sama, tapi cahayanya berbeda.'}};
+  $('#reset').onclick=()=>{day=0;sfx('tap');draw()};
+  draw();
+}
+
+// =====================================================================
+// LAB 10: Siklus air
+// =====================================================================
+function labHujan(el,api){
+  el.innerHTML=`<div id="cw"></div><div class="ctls" id="ct"></div><div class="row center"><button class="big white" id="rs">🔄 Mulai ulang</button></div><p class="hint" id="info">Naikkan panas matahari untuk menguapkan air laut, lalu tiup awannya dengan angin.</p>`;
+  const {c,x,W,H}=mkcv($('#cw'),900,460);
+  let heat=0,wind=0,cl,vap,rain,flow,riverW,mtRain,labels;
+  const RIV=[[690,190],[650,240],[610,250],[580,290],[520,300],[470,340],[400,365]];
+  function reset(){cl={x:200,s:0,rain:false};vap=[];rain=[];flow=[];riverW=0;mtRain=false;labels=[]}reset();
+  ctl($('#ct'),{lab:'☀️ Panas matahari',min:0,max:10,val:0,on:v=>heat=v});
+  ctl($('#ct'),{lab:'🌬️ Angin',min:0,max:10,val:0,on:v=>wind=v});
+  $('#rs').onclick=()=>{reset();sfx('tap')};
+  function label(t,X,Y){if(labels.some(l=>l.t===t&&l.a>0))return;labels.push({t,x:X,y:Y,a:3})}
+  const land=X=>X<380?360:X<700?360-(X-380)*.65:150+(X-700)*.9;
+  let ft=0;
+  loop(dt=>{
+    if(heat>0){if(Math.random()<heat*dt*2.2)vap.push({x:30+Math.random()*340,y:360,l:1});cl.s=Math.min(1.25,cl.s+heat*.007*dt);if(cl.s>.15)label('Penguapan 💨',200,300)}
+    if(cl.s>.4){label('Pengembunan ☁️',cl.x,40);api.done(0)}
+    cl.x=clamp(cl.x+(wind?wind*9:-6)*dt,180,780);
+    const overM=cl.x>560;
+    if(!cl.rain&&(cl.s>=1.2||(overM&&cl.s>.5))){cl.rain=true}
+    if(cl.rain){cl.s-=.16*dt;for(let i=0;i<5;i++)if(Math.random()<.9)rain.push({x:cl.x+(Math.random()-.5)*110*Math.max(.4,cl.s),y:110,vy:260});
+      if(overM){mtRain=true;riverW+=.25*dt;label('Hujan 🌧️',cl.x,170);api.done(1)}else label('Hujan di laut 🌧️',cl.x,170);if(cl.s<.12)cl.rain=false}
+    if(riverW>0){ft-=dt;if(ft<=0){ft=.07;flow.push({i:0,t:0});riverW=Math.max(0,riverW-.008)}}
+    // gambar
+    const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,heat>5?'#7cc6ff':'#a5d6f7');g.addColorStop(1,'#eaf7ff');x.fillStyle=g;x.fillRect(0,0,W,H);
+    const sr=30+heat*3;x.fillStyle='rgba(255,216,74,.35)';x.beginPath();x.arc(70,60,sr+18,0,7);x.fill();x.fillStyle='#ffd84a';x.beginPath();x.arc(70,60,sr,0,7);x.fill();
+    // daratan & gunung
+    x.fillStyle='#7bbf62';x.beginPath();x.moveTo(380,H);x.lineTo(380,360);x.lineTo(700,150);x.lineTo(W,420);x.lineTo(W,H);x.fill();
+    x.fillStyle='#fff';x.beginPath();x.moveTo(650,183);x.lineTo(700,150);x.lineTo(745,190);x.lineTo(715,185);x.lineTo(700,195);x.lineTo(680,182);x.fill();
+    x.strokeStyle=mtRain?'#3a8ee6':'#9fc9e8';x.lineWidth=mtRain?8:4;x.lineCap='round';x.lineJoin='round';x.beginPath();RIV.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();
+    x.fillStyle='#2f7fd6';x.fillRect(0,360,390,H-360);x.fillStyle='rgba(255,255,255,.35)';for(let i=0;i<8;i++){x.fillRect((i*53+performance.now()/40)%390,375+(i%3)*22,24,3)}
+    x.font='bold 16px sans-serif';x.textAlign='center';x.fillStyle='#fff';x.fillText('LAUT',190,440);x.fillStyle='#2f5c2a';x.fillText('GUNUNG',700,130);
+    // uap
+    vap=vap.filter(v=>(v.l-=dt*.45)>0);x.strokeStyle='rgba(255,255,255,.8)';x.lineWidth=2;vap.forEach(v=>{v.y-=60*dt;v.x+=Math.sin(v.y/12)*.6+(wind*6*dt);x.beginPath();x.moveTo(v.x,v.y);x.quadraticCurveTo(v.x+5,v.y-6,v.x,v.y-12);x.stroke()});
+    // hujan
+    rain=rain.filter(r=>{r.y+=r.vy*dt;return r.y<land(r.x)});x.strokeStyle='#2a6fd1';x.lineWidth=2;rain.forEach(r=>{x.beginPath();x.moveTo(r.x,r.y);x.lineTo(r.x-1,r.y+9);x.stroke()});
+    // aliran sungai
+    flow=flow.filter(f=>{f.t+=dt*1.6;while(f.t>=1&&f.i<RIV.length-1){f.t-=1;f.i++}if(f.i>=RIV.length-1){label('Kembali ke laut 🌊',380,330);if(mtRain)api.done(2);return false}
+      const a=RIV[f.i],b=RIV[f.i+1];x.fillStyle='#bfe3ff';x.beginPath();x.arc(a[0]+(b[0]-a[0])*f.t,a[1]+(b[1]-a[1])*f.t,4,0,7);x.fill();return true});
+    if(cl.s>.03){const s=.4+cl.s*.7,gr=255-Math.min(1,cl.s)*90|0;cloud(x,cl.x,80,s,`rgb(${gr},${gr},${gr+8})`)}
+    labels=labels.filter(l=>(l.a-=dt)>0);labels.forEach(l=>{x.globalAlpha=Math.min(1,l.a);x.font='bold 20px sans-serif';const tw=x.measureText(l.t).width+20;x.fillStyle='rgba(255,255,255,.9)';rrect(x,l.x-tw/2,l.y-20,tw,30,12);x.fill();x.fillStyle='#23304a';x.fillText(l.t,l.x,l.y+2);x.globalAlpha=1});
+  });
+}
+
+// =====================================================================
+// DATA EKSPERIMEN
+// =====================================================================
+const EXP=[
+{id:'apung',ic:'🥚',n:'Terapung atau Tenggelam?',tag:'Sifat benda · massa jenis',lab:labApung,
+ q:'Kenapa ada benda yang mengapung, tapi ada juga yang tenggelam?',
+ tebak:{q:'Sebutir telur tenggelam di air biasa. Kalau airnya diberi banyak garam, telurnya akan…',o:['Tetap tenggelam','Naik dan terapung','Pecah sendiri'],a:1},
+ m:['Masukkan 6 benda ke air','Buat telur terapung','Tebak benar 4 kali'],
+ why:`<p>Setiap benda punya <b>berat untuk ukurannya</b>. Ilmuwan menyebutnya <b>massa jenis</b>. Benda yang lebih "padat" daripada air akan <b>tenggelam</b>, seperti batu, koin, dan kunci.</p>
+ <p>Benda yang lebih ringan untuk ukurannya akan <b>terapung</b>, karena air mendorongnya ke atas. Dorongan air ini disebut <b>gaya angkat</b>.</p>
+ <p>Garam membuat air menjadi lebih padat dan lebih kuat mendorong ke atas. Karena itu telur bisa naik dan terapung di air garam!</p>`,
+ life:'Kapal laut dari besi tetap terapung karena badannya berongga dan berisi banyak udara. Orang juga lebih mudah mengapung di laut yang asin daripada di kolam.',
+ quiz:[{q:'Benda manakah yang biasanya tenggelam di air?',o:['Koin','Bebek karet','Daun kering'],a:0},{q:'Mengapa telur bisa terapung di air garam?',o:['Air garam lebih padat dan mendorong lebih kuat','Telur menjadi lebih ringan','Garam menempel dan mengangkat telur'],a:0},{q:'Kapal besi yang besar bisa terapung karena…',o:['Badannya berongga berisi udara','Besi itu ringan','Ikan-ikan mendorong kapal'],a:0}],
+ rumah:{alat:['Baskom atau gelas besar berisi air','1 butir telur mentah','Garam dapur dan sendok','Benda kecil: koin, tutup botol, sendok, pensil, apel'],langkah:['Masukkan benda satu per satu. Tebak dulu sebelum memasukkan!','Masukkan telur ke air biasa. Lihat, telur tenggelam.','Angkat telur, tambahkan 6–8 sendok garam, lalu aduk sampai larut.','Masukkan lagi telurnya. Apa yang terjadi?'],aman:'Cuci tangan setelah memegang telur mentah.'}},
+{id:'lontar',ic:'🎯',n:'Pelontar Bola',tag:'IPAS Bab 4 · Energi',lab:labLontar,
+ q:'Bagaimana karet yang ditarik bisa membuat bola terbang jauh?',
+ tebak:{q:'Kalau karet ketapel ditarik lebih jauh, bola akan terbang…',o:['Lebih jauh','Lebih dekat','Sama saja'],a:0},
+ m:['Masukkan bola ke target 1','Masukkan bola ke target 2','Masukkan bola ke target 3 (paling jauh!)'],
+ why:`<p>Saat karet ditarik, karet <b>menyimpan energi</b>. Makin jauh ditarik, makin banyak energi yang tersimpan.</p>
+ <p>Saat dilepas, energi itu berubah menjadi <b>energi gerak</b> pada bola. Energi lebih besar membuat bola melesat lebih cepat dan lebih jauh.</p>
+ <p>Bola selalu jatuh kembali ke tanah karena ditarik oleh <b>gaya gravitasi</b> bumi. Sudut juga penting: sudut di tengah-tengah (sekitar 45°) membuat bola terbang paling jauh. Terlalu datar, bola cepat jatuh. Terlalu tegak, bola hanya naik ke atas.</p>`,
+ life:'Busur panah, ketapel, dan pegas pada mainan menyimpan energi lalu melepaskannya. Pemain basket juga mengatur sudut lemparannya supaya bola masuk ring.',
+ quiz:[{q:'Saat karet ketapel ditarik, karet itu…',o:['Menyimpan energi','Kehilangan energi','Menjadi lebih ringan'],a:0},{q:'Mengapa bola yang dilempar ke atas selalu jatuh lagi?',o:['Karena gravitasi bumi menariknya','Karena bolanya lelah','Karena angin meniupnya ke bawah'],a:0},{q:'Sudut manakah yang biasanya membuat lemparan paling jauh?',o:['Sudut di tengah, sekitar 45°','Sangat datar','Lurus ke atas'],a:0}],
+ rumah:{alat:['7 stik es krim','Karet gelang','Tutup botol plastik','Lem atau selotip','Bola kertas kecil atau kapas'],langkah:['Ikat 5 stik menjadi satu tumpukan dengan karet di kedua ujungnya.','Ikat 2 stik lain di satu ujung saja, lalu selipkan tumpukan 5 stik di antara keduanya (seperti huruf V).','Tempel tutup botol di ujung stik atas.','Taruh bola kertas, tekan, lalu lepaskan! Ukur jaraknya dengan langkah kaki.'],aman:'Jangan arahkan pelontar ke wajah orang atau hewan.'}},
+{id:'roket',ic:'🚀',n:'Roket Air',tag:'Gaya dorong · energi',lab:labRoket,
+ q:'Bagaimana air dan udara bisa membuat roket meluncur ke langit?',
+ tebak:{q:'Roket air terbang paling tinggi kalau botolnya diisi air…',o:['Kosong, tanpa air','Sedikit, kira-kira sepertiga botol','Penuh sampai atas'],a:1},
+ m:['Luncurkan roket','Terbang lebih dari 20 meter','Terbang lebih dari 30 meter!'],
+ why:`<p>Saat kita memompa, udara di dalam botol <b>terdesak dan menekan</b> dengan kuat. Udara itu menyimpan energi.</p>
+ <p>Saat dilepas, udara mendorong air keluar ke <b>bawah</b> dengan sangat cepat. Sebagai balasannya, botol terdorong ke <b>atas</b>! Ini disebut <b>aksi dan reaksi</b>.</p>
+ <p>Tanpa air, udara keluar terlalu cepat dan dorongannya kecil. Air yang terlalu banyak membuat roket berat dan ruang udaranya sedikit. Sekitar sepertiga botol adalah takaran yang paling pas.</p>`,
+ life:'Roket sungguhan juga menyemburkan gas panas ke bawah supaya terdorong ke atas. Balon yang dilepas dan terbang ke mana-mana juga bekerja dengan cara yang sama.',
+ quiz:[{q:'Air menyembur ke bawah, maka roket bergerak…',o:['Ke atas','Ke bawah','Diam saja'],a:0},{q:'Apa gunanya memompa udara ke dalam botol?',o:['Menyimpan tekanan dan energi','Membuat air jadi dingin','Membuat botol jadi ringan'],a:0},{q:'Botol yang terisi air sampai penuh akan…',o:['Hampir tidak terbang','Terbang paling tinggi','Meledak'],a:0}],
+ rumah:{alat:['Balon','Sedotan','Benang panjang (3–5 meter)','Selotip','2 kursi'],langkah:['Masukkan benang ke dalam sedotan, lalu ikat ujung benang ke dua kursi yang berjauhan sampai tegang.','Tiup balon, pegang ujungnya (jangan diikat).','Tempelkan balon ke sedotan dengan selotip.','Lepaskan! Balon akan meluncur di sepanjang benang seperti roket.'],aman:'Jauhkan balon kempis dari adik kecil, bisa tertelan.'}},
+{id:'gunung',ic:'🌋',n:'Gunung Meletus',tag:'IPAS Bab 8 · Bentang alam',lab:labGunung,
+ q:'Bagaimana dua bahan dapur bisa membuat letusan berbusa?',
+ tebak:{q:'Kalau gunung hanya diisi cuka, tanpa soda kue, apa yang terjadi?',o:['Meletus sangat besar','Tidak terjadi apa-apa','Meletus kecil'],a:1},
+ m:['Buat letusan pertama','Coba cuka saja tanpa soda kue','Letusan raksasa (4 soda + 4 cuka + sabun)'],
+ why:`<p>Soda kue dan cuka adalah dua bahan yang berbeda sifat. Saat bertemu, keduanya <b>bereaksi</b> dan menghasilkan <b>gas</b> (karbon dioksida). Gas inilah yang membuat banyak gelembung dan busa menyembur keluar.</p>
+ <p>Reaksi butuh <b>keduanya</b>. Cuka saja atau soda kue saja tidak akan meletus. Kalau salah satu bahan lebih banyak, sisanya tidak ikut bereaksi.</p>
+ <p>Sabun membuat gelembung gas terperangkap menjadi busa yang lebih banyak, jadi letusannya tampak lebih besar.</p>`,
+ life:'Gunung api sungguhan meletus karena batuan cair yang sangat panas (magma) dan gas dari dalam bumi mendorong keluar. Indonesia punya sangat banyak gunung api, contohnya Gunung Merapi dan Krakatau.',
+ quiz:[{q:'Gelembung pada letusan berasal dari…',o:['Gas yang terbentuk saat soda kue bertemu cuka','Udara dari tiupan','Air yang mendidih'],a:0},{q:'Apa yang terjadi jika hanya ada soda kue tanpa cuka?',o:['Tidak terjadi letusan','Letusan raksasa','Soda kue berubah warna'],a:0},{q:'Gunung api sungguhan meletus karena…',o:['Magma panas dan gas dari dalam bumi','Hujan yang deras','Ada yang memasukkan cuka'],a:0}],
+ rumah:{alat:['Botol plastik kecil','Nampan atau baskom','Tanah liat, plastisin, atau kertas untuk membentuk gunung','2 sendok soda kue','Setengah gelas cuka','Sedikit sabun cuci piring dan pewarna makanan'],langkah:['Taruh botol di atas nampan, lalu bentuk gunung di sekelilingnya.','Masukkan soda kue, sabun, dan pewarna ke dalam botol.','Tuang cuka ke dalam botol dengan cepat.','Mundur sedikit dan lihat gunungmu meletus!'],aman:'Lakukan bersama orang dewasa. Jangan sampai cuka atau busa kena mata, dan jangan diminum.'}},
+{id:'listrik',ic:'💡',n:'Sirkuit Listrik',tag:'IPAS Bab 4 · Energi listrik',lab:labListrik,
+ q:'Benda apa saja yang bisa dilewati listrik?',
+ tebak:{q:'Benda apa yang bisa membuat lampu menyala jika dipasang di rangkaian?',o:['Benda dari logam','Benda dari plastik','Benda dari kertas'],a:0},
+ m:['Nyalakan lampu','Uji 8 benda berbeda','Buat lampu paling terang dengan 2 baterai'],
+ why:`<p>Listrik dari baterai mengalir lewat kabel dalam <b>jalur yang melingkar dan tidak terputus</b>. Jalur ini disebut <b>rangkaian tertutup</b>. Kalau ada yang terputus, misalnya sakelar mati, lampu langsung padam.</p>
+ <p>Benda yang bisa dilewati listrik disebut <b>konduktor</b>, misalnya logam seperti besi dan tembaga. Benda yang tidak bisa dilewati listrik disebut <b>isolator</b>, misalnya plastik, karet, kayu, dan kertas.</p>
+ <p>Dua baterai memberi dorongan listrik lebih besar, jadi lampu menyala lebih terang.</p>`,
+ life:'Kabel listrik di rumah terbuat dari tembaga (konduktor) yang dibungkus plastik (isolator) supaya aman disentuh. Ingat: jangan pernah memainkan stopkontak, listrik rumah sangat berbahaya!',
+ quiz:[{q:'Benda yang bisa dilewati listrik disebut…',o:['Konduktor','Isolator','Baterai'],a:0},{q:'Mengapa kabel listrik dibungkus plastik?',o:['Karena plastik isolator, supaya aman','Supaya kabel lebih cantik','Supaya listrik lebih cepat'],a:0},{q:'Apa yang terjadi jika sakelar dimatikan?',o:['Rangkaian terputus dan lampu mati','Lampu makin terang','Baterai menjadi penuh'],a:0}],
+ rumah:{alat:['Senter yang memakai baterai','Orang dewasa untuk membantu'],langkah:['Buka tutup baterai senter bersama orang dewasa.','Lihat bagaimana baterai, pegas logam, dan lampu tersambung.','Coba nyalakan senter dengan baterai terbalik. Apakah menyala?','Pasang lagi dengan benar dan nyalakan sakelar. Jalurnya tertutup, lampu menyala!'],aman:'Hanya bermain dengan baterai kecil. Jangan pernah menyentuh stopkontak atau kabel listrik rumah.'}},
+{id:'magnet',ic:'🧲',n:'Magnet Ajaib',tag:'Gaya tak sentuh',lab:labMagnet,
+ q:'Kenapa magnet bisa menarik benda tanpa menyentuhnya?',
+ tebak:{q:'Apakah magnet bisa menarik semua jenis logam?',o:['Bisa, semua logam','Tidak, hanya besi dan yang sejenisnya','Magnet tidak bisa menarik logam'],a:1},
+ m:['Tarik 3 benda dengan magnet','Temukan semua 5 benda magnetis','Buat magnet saling tolak dan saling tarik'],
+ why:`<p>Magnet punya <b>gaya magnet</b> yang tidak terlihat. Gaya ini bisa menarik benda dari <b>besi</b> atau baja, bahkan tanpa menyentuhnya!</p>
+ <p>Tidak semua logam ditarik magnet. Kaleng minuman dari <b>aluminium</b> tidak ikut menempel. Plastik, kayu, kertas, dan kain juga tidak.</p>
+ <p>Setiap magnet punya dua kutub: <b>utara (U)</b> dan <b>selatan (S)</b>. Kutub yang berbeda saling <b>menarik</b>. Kutub yang sama saling <b>menolak</b>.</p>`,
+ life:'Magnet dipakai pada pintu kulkas, tempat pensil, kompas penunjuk arah, dan alat pengeras suara. Kereta cepat maglev bahkan melayang di atas rel memakai magnet raksasa!',
+ quiz:[{q:'Benda manakah yang ditarik magnet?',o:['Paku besi','Penghapus karet','Gelas plastik'],a:0},{q:'Kutub U didekatkan ke kutub U. Yang terjadi adalah…',o:['Saling menolak','Saling menarik','Tidak terjadi apa-apa'],a:0},{q:'Kaleng minuman aluminium jika didekatkan magnet akan…',o:['Tidak tertarik','Menempel kuat','Berubah warna'],a:0}],
+ rumah:{alat:['Magnet kulkas atau magnet mainan','Benda-benda di rumah: klip, sendok, koin, pensil, kertas, tutup botol'],langkah:['Tebak dulu: benda mana yang akan ditarik magnet?','Dekatkan magnet ke setiap benda satu per satu.','Pisahkan menjadi dua kelompok: ditarik dan tidak ditarik.','Bonus: taruh klip di atas kertas, gerakkan magnet di bawah kertas. Klipnya ikut bergerak!'],aman:'Jauhkan magnet dari HP, laptop, dan kartu ATM. Magnet kecil jangan sampai tertelan.'}},
+{id:'gelas',ic:'🎶',n:'Gelas Musik',tag:'Bunyi dan getaran',lab:labGelas,
+ q:'Bagaimana gelas berisi air bisa menghasilkan nada yang berbeda?',
+ tebak:{q:'Gelas mana yang nadanya paling rendah saat dipukul pelan?',o:['Gelas yang airnya paling banyak','Gelas yang airnya paling sedikit','Semuanya sama'],a:0},
+ m:['Ketuk semua 6 gelas','Susun nada dari rendah ke tinggi','Mainkan lagu dengan gelas'],
+ why:`<p>Bunyi terjadi karena ada benda yang <b>bergetar</b>. Saat gelas dipukul, gelas dan air di dalamnya ikut bergetar, lalu getaran itu sampai ke telinga kita.</p>
+ <p>Gelas yang berisi <b>banyak air</b> lebih berat, jadi getarannya <b>lebih lambat</b> dan nadanya <b>lebih rendah</b>. Gelas yang airnya sedikit bergetar lebih cepat, nadanya lebih tinggi.</p>
+ <p>Dengan mengatur air, kita bisa membuat tangga nada Do Re Mi dan memainkan lagu!</p>`,
+ life:'Alat musik seperti gamelan, angklung, dan gitar juga menghasilkan nada berbeda dari getaran yang cepat atau lambat. Senar gitar yang tebal bunyinya lebih rendah.',
+ quiz:[{q:'Bunyi terjadi karena benda…',o:['Bergetar','Diam','Berwarna'],a:0},{q:'Gelas berisi air paling sedikit, nadanya…',o:['Paling tinggi','Paling rendah','Tidak berbunyi'],a:0},{q:'Alat musik manakah yang bunyinya juga berasal dari getaran?',o:['Semua alat musik','Hanya gitar','Hanya drum'],a:0}],
+ rumah:{alat:['5–6 gelas kaca yang sama bentuknya','Air dan pewarna makanan (boleh)','Sendok logam'],langkah:['Isi gelas dengan air yang berbeda-beda, dari sedikit sampai banyak.','Pukul pelan bagian atas gelas dengan sendok.','Dengarkan: gelas mana yang nadanya paling tinggi? Paling rendah?','Atur airnya sampai kamu bisa memainkan Do Re Mi.'],aman:'Pukul dengan pelan supaya gelas tidak pecah. Minta orang dewasa menemani.'}},
+{id:'luncur',ic:'🏎️',n:'Lomba Luncur',tag:'Gaya gesek',lab:labLuncur,
+ q:'Kenapa mobil mainan meluncur jauh di lantai licin, tapi cepat berhenti di karpet?',
+ tebak:{q:'Di permukaan manakah mobil akan meluncur paling jauh?',o:['Karpet','Es yang licin','Pasir'],a:1},
+ m:['Luncurkan mobil','Coba keempat permukaan','Lewati bendera 8 m di lantai kayu'],
+ why:`<p>Saat dua permukaan bergesekan, ada <b>gaya gesek</b> yang memperlambat gerakan. Permukaan yang <b>kasar</b>, seperti pasir dan karpet, gaya geseknya <b>besar</b>, jadi mobil cepat berhenti.</p>
+ <p>Permukaan yang <b>halus dan licin</b>, seperti es, gaya geseknya <b>kecil</b>, jadi mobil meluncur sangat jauh.</p>
+ <p>Tanjakan yang lebih miring memberi mobil kecepatan lebih besar di bawah, sehingga mobil bisa melaju lebih jauh.</p>`,
+ life:'Gaya gesek itu berguna! Sol sepatu dibuat bergerigi supaya kita tidak terpeleset, dan rem sepeda memakai gesekan untuk berhenti. Lantai basah licin karena gesekannya jadi kecil.',
+ quiz:[{q:'Gaya yang memperlambat benda saat bergesekan disebut…',o:['Gaya gesek','Gaya magnet','Gaya pegas'],a:0},{q:'Mobil mainan paling cepat berhenti di permukaan…',o:['Pasir yang kasar','Es yang licin','Lantai keramik'],a:0},{q:'Mengapa sol sepatu dibuat bergerigi?',o:['Supaya gesekan besar dan tidak terpeleset','Supaya sepatu lebih ringan','Supaya lari lebih licin'],a:0}],
+ rumah:{alat:['Mobil mainan','Papan atau buku besar untuk tanjakan','Tumpukan buku','Handuk, karpet, atau kertas pasir','Meteran atau penggaris'],langkah:['Buat tanjakan dari papan yang disandarkan pada tumpukan buku.','Luncurkan mobil di lantai biasa, ukur jaraknya.','Ganti lantai di depan tanjakan dengan handuk atau karpet, luncurkan lagi.','Tambah tumpukan buku agar lebih miring. Bandingkan hasilnya!'],aman:'Rapikan mainan setelah selesai supaya tidak ada yang terinjak.'}},
+{id:'kecambah',ic:'🌱',n:'Kebun Kecambah',tag:'IPAS Bab 2–3 · Makhluk hidup',lab:labKecambah,
+ q:'Apa saja yang dibutuhkan biji untuk tumbuh?',
+ tebak:{q:'Kecambah yang disimpan di tempat gelap akan…',o:['Tidak tumbuh sama sekali','Tumbuh tinggi tapi pucat kekuningan','Tumbuh hijau dan gemuk'],a:1},
+ m:['Tumbuhkan kecambah sampai hari ke-7','Dapatkan kecambah hijau segar','Percobaan adil: air sama, cahaya beda'],
+ why:`<p>Biji butuh <b>air</b> untuk mulai tumbuh. Tanpa air, biji tetap tidur. Tapi air yang <b>terlalu banyak</b> juga tidak baik, akarnya bisa membusuk.</p>
+ <p>Tumbuhan butuh <b>cahaya matahari</b> untuk membuat makanannya sendiri dan menjadi hijau. Di tempat gelap, kecambah tumbuh <b>tinggi, kurus, dan pucat</b> karena berusaha mencari cahaya.</p>
+ <p>Ilmuwan membuat <b>percobaan adil</b>: hanya mengubah satu hal (misalnya cahaya), sementara yang lain dibuat sama. Dengan begitu kita tahu apa penyebab perbedaannya.</p>`,
+ life:'Itulah sebabnya tanaman di rumah perlu disiram secukupnya dan diletakkan dekat jendela. Tauge yang kita makan adalah kecambah kacang hijau yang ditumbuhkan di tempat gelap!',
+ quiz:[{q:'Apa yang terjadi pada biji yang tidak diberi air?',o:['Tidak tumbuh','Tumbuh sangat cepat','Berubah jadi bunga'],a:0},{q:'Kecambah di tempat gelap warnanya…',o:['Pucat kekuningan','Hijau tua','Merah'],a:0},{q:'Dalam percobaan adil, kita mengubah…',o:['Satu hal saja','Semua hal sekaligus','Tidak ada yang diubah'],a:0}],
+ rumah:{alat:['Kacang hijau','Kapas','2 gelas plastik atau tutup botol','Air','Kotak kardus untuk tempat gelap'],langkah:['Letakkan kapas basah di dalam kedua gelas, lalu taruh 5 butir kacang hijau di atasnya.','Simpan satu gelas di dekat jendela, dan satu lagi di dalam kotak kardus yang gelap.','Beri air yang sama banyak setiap hari supaya kapas tetap lembap.','Gambar atau foto kecambahmu setiap hari selama 7 hari. Bandingkan!'],aman:'Cuci tangan setelah memegang kapas dan biji.'}},
+{id:'hujan',ic:'🌧️',n:'Pembuat Hujan',tag:'IPAS Bab 3 & 8 · Alam',lab:labHujan,
+ q:'Dari mana datangnya air hujan?',
+ tebak:{q:'Air hujan sebenarnya berasal dari…',o:['Air laut, sungai, dan danau yang menguap','Awan yang membuat air sendiri','Langit yang bocor'],a:0},
+ m:['Buat awan terbentuk','Turunkan hujan di gunung','Alirkan air kembali ke laut'],
+ why:`<p>Panas matahari membuat air laut, sungai, dan danau <b>menguap</b> menjadi uap air yang tidak terlihat dan naik ke langit. Ini disebut <b>penguapan</b>.</p>
+ <p>Di atas, udara dingin membuat uap air berubah menjadi titik-titik air kecil yang berkumpul menjadi <b>awan</b>. Ini disebut <b>pengembunan</b>.</p>
+ <p>Angin meniup awan ke gunung. Di sana udaranya lebih dingin, titik air makin besar dan berat, lalu jatuh sebagai <b>hujan</b>. Air hujan mengalir di sungai kembali ke laut. Begitu terus berputar, disebut <b>siklus air</b>.</p>`,
+ life:'Air yang kamu minum hari ini mungkin dulu pernah menjadi awan, hujan, dan sungai! Daerah pegunungan biasanya lebih sering hujan daripada daerah pantai.',
+ quiz:[{q:'Air berubah menjadi uap karena panas matahari disebut…',o:['Penguapan','Pengembunan','Pembekuan'],a:0},{q:'Awan terbentuk dari…',o:['Titik-titik air kecil','Asap pabrik','Kapas'],a:0},{q:'Setelah hujan turun di gunung, air mengalir lewat sungai menuju…',o:['Laut','Matahari','Awan langsung'],a:0}],
+ rumah:{alat:['Mangkuk kaca bening','Air hangat (dituang orang dewasa)','Plastik pembungkus makanan','Beberapa es batu'],langkah:['Minta orang dewasa menuang air hangat ke dalam mangkuk.','Tutup mangkuk rapat dengan plastik pembungkus.','Letakkan es batu di atas plastik.','Tunggu 10 menit. Lihat titik-titik air di bawah plastik yang menetes seperti hujan!'],aman:'Air panas hanya boleh dituang oleh orang dewasa.'}}
+];
+const EXPM={};EXP.forEach(e=>EXPM[e.id]=e);
+const FACTS=['Petir lebih panas daripada permukaan matahari! ⚡','Gurita punya tiga jantung. 🐙','Lebah mengepakkan sayapnya sekitar 200 kali setiap detik. 🐝','Matahari begitu besar, sekitar satu juta bumi bisa masuk ke dalamnya. ☀️','Siput bisa tidur sampai tiga tahun! 🐌','Tubuhmu sebagian besar terbuat dari air. 💧','Bunyi merambat di air lebih cepat daripada di udara. 🐳','Tauge adalah kecambah kacang hijau yang tumbuh di tempat gelap. 🌱','Indonesia punya lebih dari 120 gunung api aktif. 🌋','Bumi seperti magnet raksasa, itulah sebabnya kompas bisa menunjuk arah utara. 🧭','Kupu-kupu merasakan rasa makanan dengan kakinya. 🦋','Pelangi muncul saat cahaya matahari melewati titik-titik air hujan. 🌈'];
+
+// =====================================================================
+// LAYAR
+// =====================================================================
+function go(v){stopLab();window.scrollTo(0,0);if(v.s==='home')home();else if(v.s==='exp')openExp(v.id,v.step);else if(v.s==='album')album();else if(v.s==='jurnal')jurnal();else if(v.s==='ortu')ortu();else if(v.s==='mix')mix()}
+
+function home(){const [_,ic,nm]=rank(),b=badges();const nx=RANKS.find(r=>r[0]>b);
+  app.innerHTML=`<div class="hero"><div class="lvl">${ic}</div><div><b>${nm}</b><small>🏅 ${b} dari ${EXP.length} lencana${nx?` · ${nx[0]-b} lagi menuju ${nx[2]}`:' · Semua lencana terkumpul!'}</small><div class="rank"><i style="width:${b/EXP.length*100}%"></i></div></div></div>
+  <div class="grid">${EXP.map(e=>{const s=S.exp[e.id]||{m:[]};const n=(s.m||[]).filter(Boolean).length;return `<button class="tile" data-id="${e.id}">${s.badge?'<span class="badge">🏅</span>':''}<span class="ic">${e.ic}</span><b>${e.n}</b><small>${e.tag}</small><span class="prog">${[0,1,2].map(i=>`<i class="${s.m&&s.m[i]?'on':''}"></i>`).join('')}<i class="${s.quiz!=null?'on':''}"></i><i class="${s.rumah?'on':''}"></i></span></button>`}).join('')}</div>
+  <div class="fact">🤓 <b>Tahukah kamu?</b> ${pick(FACTS)}</div>
+  <div class="links"><button class="big yellow" id="mixb">🧠 Tantangan Ilmuwan</button><button class="big white" id="jb">📓 Jurnal Ilmuwan</button><button class="big white" id="ab">📒 Album Stiker</button><button class="big white" id="ob">👨‍👩‍👧 Untuk Orang Tua</button></div>`;
+  app.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{sfx('tap');go({s:'exp',id:t.dataset.id})});
+  $('#mixb').onclick=()=>go({s:'mix'});$('#jb').onclick=()=>go({s:'jurnal'});$('#ab').onclick=()=>go({s:'album'});$('#ob').onclick=()=>go({s:'ortu'});
+  stickerCheck()}
+
+const STEPS=[['tebak','🤔','Tebak'],['coba','🔬','Coba'],['why','💡','Kenapa?'],['kuis','📝','Kuis'],['rumah','🏠','Di Rumah']];
+function nDone(s){return (s.m||[]).filter(Boolean).length}
+function unlocked(id,k){const s=est(id);return k==='tebak'||(k==='coba'&&s.tebak!=null)||(k==='why'&&nDone(s)>=2)||(k==='kuis'&&s.why)||(k==='rumah'&&s.quiz!=null)}
+function stepOk(id,k){const s=est(id);return k==='tebak'?s.tebak!=null:k==='coba'?nDone(s)>=3:k==='why'?!!s.why:k==='kuis'?s.quiz!=null:!!s.rumah}
+function openExp(id,step){const E=EXPM[id],s=est(id);if(!step)step=s.tebak==null?'tebak':'coba';
+  app.innerHTML=`<div class="ehead"><button class="big white sm" id="back" aria-label="Kembali">⬅️</button><span class="ic">${E.ic}</span><div><h2>${E.n}</h2><small>${E.tag}</small></div></div>
+  <nav class="steps">${STEPS.map(([k,ic,n])=>`<button data-k="${k}" class="${k===step?'on':''} ${stepOk(id,k)?'ok':''}" ${unlocked(id,k)?'':'disabled'}>${ic} ${n}</button>`).join('')}</nav><div class="card" id="pane"></div>`;
+  $('#back').onclick=()=>go({s:'home'});
+  app.querySelectorAll('.steps button').forEach(b=>b.onclick=()=>go({s:'exp',id,step:b.dataset.k}));
+  ({tebak:paneTebak,coba:paneCoba,why:paneWhy,kuis:paneKuis,rumah:paneRumah})[step](E,s,$('#pane'))}
+
+function paneTebak(E,s,p){
+  p.innerHTML=`<div class="bigq">❓ ${E.q}</div><h3>🤔 Tebak dulu, ya!</h3><p style="font-size:20px;margin:4px 0">${E.tebak.q}</p>
+  <div class="opts">${E.tebak.o.map((o,i)=>`<button class="opt ${s.tebak===i?'sel':''}" data-i="${i}">${'ABC'[i]}. ${o}</button>`).join('')}</div>
+  <p class="hint">Tidak ada tebakan yang salah di sini. Ilmuwan selalu menebak dulu, lalu membuktikannya dengan percobaan!</p><div id="nx"></div>`;
+  const nx=()=>{$('#nx').innerHTML=`<div class="row center"><button class="big green" id="go">🔬 Ayo buktikan di lab!</button></div>`;$('#go').onclick=()=>go({s:'exp',id:E.id,step:'coba'})};
+  if(s.tebak!=null)nx();
+  p.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const first=s.tebak==null;s.tebak=+b.dataset.i;p.querySelectorAll('.opt').forEach(q=>q.classList.toggle('sel',q===b));
+    sfx('ok');if(first){addStars(1);toast('Tebakan tersimpan! +1 ⭐');rec(E.id,`Tebakanku: "${E.tebak.o[s.tebak]}"`)}else save();nx()})}
+
+function paneCoba(E,s,p){
+  p.innerHTML=`<div class="missions" id="ms"></div><div class="lab" id="lab"></div><div class="row center" style="margin-top:14px"><button class="big green" id="nx">💡 Kenapa begitu?</button></div>`;
+  const ms=()=>{$('#ms').innerHTML=E.m.map((m,i)=>`<span class="${s.m[i]?'done':''}">${s.m[i]?'✅':'🎯'} ${m}</span>`).join('');$('#nx').disabled=nDone(s)<2};
+  ms();$('#nx').onclick=()=>go({s:'exp',id:E.id,step:'why'});
+  const api={done(i){if(s.m[i])return;s.m[i]=1;addStars(1);toast(`Misi selesai: ${E.m[i]}! +1 ⭐`);later(()=>sfx('win'),250);ms();
+      const nav=app.querySelector('.steps [data-k="why"]');if(nav&&nDone(s)>=2)nav.disabled=false;if(nDone(s)>=3){app.querySelector('.steps [data-k="coba"]').classList.add('ok');confetti(18)}},
+    rec:t=>rec(E.id,t)};
+  E.lab($('#lab'),api)}
+
+function paneWhy(E,s,p){
+  const ok=s.tebak===E.tebak.a;if(!s.why){s.why=1;save()}
+  const nav=app.querySelector('.steps [data-k="kuis"]');if(nav)nav.disabled=false;app.querySelector('.steps [data-k="why"]').classList.add('ok');
+  p.innerHTML=`<div class="why"><div class="box ${ok?'green':'yellow'}"><h4>${ok?'🎯 Tebakanmu tepat!':'🤯 Ternyata berbeda dari tebakanmu!'}</h4>
+  Tebakanmu: <b>${E.tebak.o[s.tebak]??'–'}</b><br>Hasil percobaan: <b>${E.tebak.o[E.tebak.a]}</b>${ok?'':'<br>Tidak apa-apa! Ilmuwan hebat juga sering salah tebak. Justru dari situ kita belajar hal baru.'}</div>
+  <div class="row" style="justify-content:space-between"><h3>💡 Kenapa begitu?</h3><button class="big sm white" id="rd">🔊 Bacakan</button></div>${E.why}
+  <div class="box blue"><h4>🌍 Di sekitar kita</h4>${E.life}</div></div>
+  <div class="row center"><button class="big green" id="nx">📝 Lanjut ke kuis</button></div>`;
+  $('#rd').onclick=()=>speak(plain(E.why+' '+E.life));$('#nx').onclick=()=>go({s:'exp',id:E.id,step:'kuis'})}
+
+function quizRun(p,qs,onEnd){let i=0,score=0;
+  const show=()=>{const q=qs[i],ord=shuffle(q.o.map((_,k)=>k));let first=true;
+    p.innerHTML=`<p class="soft" style="margin:0">Soal ${i+1} dari ${qs.length}${q.ic?' · '+q.ic:''}</p><h3 style="font-size:23px">${q.q}</h3><div class="opts">${ord.map(k=>`<button class="opt" data-k="${k}">${q.o[k]}</button>`).join('')}</div><div id="fb"></div>`;
+    p.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;
+      if(k===q.a){b.classList.add('ok');sfx('ok');if(first)score++;p.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+        $('#fb').innerHTML=`<p style="font-size:20px;font-weight:800;color:var(--green)">${first?'Benar! 🌟':'Nah, itu dia! 👍'}</p><div class="row center"><button class="big blue" id="nq">${i+1<qs.length?'Soal berikutnya ➡️':'Selesai 🏁'}</button></div>`;
+        $('#nq').onclick=()=>{i++;i<qs.length?show():onEnd(score)}}
+      else{b.classList.add('bad');b.disabled=true;sfx('no');first=false}})};
+  show()}
+
+function paneKuis(E,s,p){
+  quizRun(p,E.quiz,score=>{const first=s.quiz==null;if(first){addStars(score)}s.quiz=Math.max(s.quiz??0,score);
+    let badgeNew=false;if(!s.badge&&nDone(s)>=3){s.badge=1;badgeNew=true}save();
+    const nav=app.querySelector('.steps [data-k="rumah"]');if(nav)nav.disabled=false;app.querySelector('.steps [data-k="kuis"]').classList.add('ok');
+    p.innerHTML=`<div class="res"><div class="bigstar">${badgeNew?'🏅':'⭐'}</div><h2>${score} dari ${E.quiz.length} benar pada percobaan pertama!</h2>
+    ${first?`<p>+${score} ⭐</p>`:'<p class="soft">Bintang kuis hanya diberikan pada kesempatan pertama, tapi kamu tetap makin pintar!</p>'}
+    ${badgeNew?`<p style="font-size:21px;font-weight:800">Kamu mendapat lencana <b>${E.n}</b>! 🎉</p>`:!s.badge?'<p class="soft">Selesaikan ketiga misi di lab untuk mendapat lencana 🏅.</p>':''}
+    <div class="row center"><button class="big green" id="nx">🏠 Coba di rumah (+3 ⭐)</button><button class="big white" id="hm">Kembali ke lab utama</button></div></div>`;
+    if(badgeNew){sfx('win');confetti(30)}
+    $('#nx').onclick=()=>go({s:'exp',id:E.id,step:'rumah'});$('#hm').onclick=()=>go({s:'home'});stickerCheck()})}
+
+function paneRumah(E,s,p){const r=E.rumah;
+  p.innerHTML=`<h3 style="margin-top:0">🏠 Percobaan sungguhan di rumah</h3><p>Sekarang coba sendiri dengan benda sungguhan! Ajak Ayah atau Bunda menemanimu.</p>
+  <div class="box yellow"><h4>🧰 Alat dan bahan</h4><ul>${r.alat.map(a=>`<li>${a}</li>`).join('')}</ul></div>
+  <div class="box blue"><h4>👣 Langkah-langkah</h4><ol>${r.langkah.map(a=>`<li>${a}</li>`).join('')}</ol></div>
+  <div class="box red"><h4>⚠️ Supaya aman</h4>${r.aman}</div>
+  <div class="row center" style="margin-top:10px">${s.rumah?'<div class="pill" style="font-size:20px">✅ Sudah dicoba di rumah. Hebat!</div>':'<button class="big green" id="did">✅ Sudah kucoba bersama Ayah/Bunda!</button>'}</div><p class="hint center" id="dh" style="text-align:center"></p>`;
+  let armed=false;const d=$('#did');if(d)d.onclick=()=>{if(!armed){armed=true;d.textContent='👨‍👩‍👧 Ayah/Bunda, ketuk sekali lagi untuk memastikan';d.className='big yellow';return}
+    s.rumah=1;addStars(3);rec(E.id,'Mencoba percobaan sungguhan di rumah! 🏠');sfx('win');confetti(24);app.querySelector('.steps [data-k="rumah"]').classList.add('ok');paneRumah(E,s,p);toast('+3 ⭐ Ilmuwan sejati!');stickerCheck()}}
+
+function mix(){const pool=EXP.filter(e=>S.exp[e.id]&&S.exp[e.id].why).flatMap(e=>e.quiz.map(q=>({...q,ic:e.ic+' '+e.n})));
+  app.innerHTML=`<div class="ehead"><button class="big white sm" id="back">⬅️</button><span class="ic">🧠</span><div><h2>Tantangan Ilmuwan</h2><small>5 soal acak dari eksperimen yang sudah kamu pelajari · 1 ⭐ tiap jawaban benar</small></div></div><div class="card" id="pane"></div>`;
+  $('#back').onclick=()=>go({s:'home'});const p=$('#pane');
+  if(pool.length<3){p.innerHTML=`<p style="font-size:20px">Selesaikan dulu langkah <b>💡 Kenapa?</b> di paling sedikit satu eksperimen, lalu kembali ke sini!</p>`;return}
+  quizRun(p,shuffle(pool).slice(0,5),score=>{addStars(score);S.mix++;save();p.innerHTML=`<div class="res"><div class="bigstar">🧠</div><h2>${score} dari 5 benar!</h2><p>+${score} ⭐</p><div class="row center"><button class="big yellow" id="ag">🔁 Tantangan lagi</button><button class="big white" id="hm">🏠 Beranda</button></div></div>`;
+    if(score===5){sfx('win');confetti(20)}$('#ag').onclick=()=>go({s:'mix'});$('#hm').onclick=()=>go({s:'home'});stickerCheck()})}
+
+function stickerCheck(){if(avail()<PER||S.stickers.length>=STICKERS.length||$('.overlay'))return;
+  const opts=shuffle(STICKERS.filter(x=>!S.stickers.includes(x))).slice(0,3);
+  const o=document.createElement('div');o.className='overlay';o.innerHTML=`<div class="card"><h2>🎁 Kamu punya ${PER} ⭐!</h2><p>Pilih satu stiker untuk albummu:</p><div class="pick">${opts.map(x=>`<button data-x="${x}">${x}</button>`).join('')}</div></div>`;
+  document.body.appendChild(o);sfx('win');
+  o.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{S.stickers.push(b.dataset.x);S.spent+=PER;save();o.remove();confetti(16);toast('Stiker '+b.dataset.x+' masuk album!');setTimeout(stickerCheck,600)})}
+
+function album(){app.innerHTML=`<div class="ehead"><button class="big white sm" id="back">⬅️</button><span class="ic">📒</span><div><h2>Album Stiker</h2><small>Setiap ${PER} ⭐ bisa ditukar dengan 1 stiker · ⭐ tersedia: ${avail()}</small></div></div>
+  <div class="card"><div class="album">${STICKERS.map(x=>`<div class="stk ${S.stickers.includes(x)?'got':'no'}">${x}</div>`).join('')}</div></div>`;$('#back').onclick=()=>go({s:'home'})}
+
+function jurnal(){const fmt=t=>new Date(t).toLocaleDateString('id-ID',{day:'numeric',month:'short'})+' '+new Date(t).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+  app.innerHTML=`<div class="ehead"><button class="big white sm" id="back">⬅️</button><span class="ic">📓</span><div><h2>Jurnal Ilmuwan</h2><small>Catatan otomatis dari setiap percobaanmu</small></div></div>
+  <div class="card">${S.journal.length?S.journal.map(j=>{const e=EXPM[j.id];return `<div class="jr"><span>${e?e.ic:'🔬'}</span><div><b>${esc(j.text)}</b><br><small>${e?e.n:''} · ${fmt(j.t)}</small></div></div>`}).join(''):'<p>Jurnalmu masih kosong. Ayo mulai bereksperimen!</p>'}</div>`;$('#back').onclick=()=>go({s:'home'})}
+
+function ortu(){app.innerHTML=`<div class="ehead"><button class="big white sm" id="back">⬅️</button><span class="ic">👨‍👩‍👧</span><div><h2>Untuk Orang Tua</h2><small>Ringkasan kemajuan</small></div></div>
+  <div class="card"><p>⭐ Total bintang: <b>${S.stars}</b> · 🏅 Lencana: <b>${badges()}/${EXP.length}</b> · 📒 Stiker: <b>${S.stickers.length}</b> · 🧠 Tantangan: <b>${S.mix}</b>×</p>
+  <table class="rep"><tr><th>Eksperimen</th><th>Tebakan</th><th>Misi</th><th>Kuis</th><th>Di rumah</th></tr>
+  ${EXP.map(e=>{const s=S.exp[e.id]||{m:[]};return `<tr><td>${e.ic} ${e.n}<br><small class="soft">${e.tag}</small></td><td>${s.tebak==null?'–':s.tebak===e.tebak.a?'✅ tepat':'🔄 berbeda'}</td><td>${nDone(s)}/3</td><td>${s.quiz==null?'–':s.quiz+'/3'}</td><td>${s.rumah?'✅':'–'}</td></tr>`}).join('')}</table>
+  <h3>Cara memakai</h3><p class="soft">Setiap eksperimen punya 5 langkah: <b>Tebak</b> (membuat dugaan), <b>Coba</b> (lab interaktif dengan 3 misi), <b>Kenapa?</b> (penjelasan, bisa dibacakan), <b>Kuis</b> (3 soal), dan <b>Di Rumah</b> (percobaan sungguhan dengan bahan sederhana). Tombol "Sudah kucoba" perlu diketuk dua kali oleh orang tua dan memberi +3 ⭐.</p>
+  <p class="soft">Beberapa eksperimen terkait IPAS kelas 3: Energi (Bab 4), Siklus makhluk hidup dan alam (Bab 2–3), Bentang alam (Bab 8). Yang lain adalah sains pengayaan yang seru.</p>
+  <p class="soft">Kemajuan tersimpan di browser iPad ini. Selalu buka dari ikon di Layar Utama.</p>
+  <button class="big white" id="reset">🗑️ Hapus semua kemajuan</button></div>`;
+  $('#back').onclick=()=>go({s:'home'});
+  let armed=false;$('#reset').onclick=e=>{if(!armed){armed=true;e.target.textContent='Ketuk sekali lagi untuk menghapus';return}S={stars:0,spent:0,stickers:[],exp:{},journal:[],mix:0};save();go({s:'home'})}}
+
+$('#albumBtn').onclick=()=>go({s:'album'});
+
+// =====================================================================
+// MUSIK LATAR: lagu ciptaan sendiri, dibuat langsung oleh aplikasi
+// =====================================================================
+const TRACKS={
+ ceria:{n:'🧪 Lab Ceria',bpm:108,key:60,prog:[[0,0],[7,0],[9,1],[5,0]],seed:11,inst:'marimba',drum:1},
+ luncur:{n:'🚀 Meluncur!',bpm:120,key:62,prog:[[0,0],[5,0],[9,1],[7,0]],seed:29,inst:'pluck',drum:1},
+ robot:{n:'🤖 Robot Riang',bpm:114,key:67,prog:[[0,0],[9,1],[2,1],[7,0]],seed:47,inst:'chip',drum:1},
+ jelajah:{n:'🔭 Penjelajah',bpm:96,key:65,prog:[[0,0],[2,0],[5,0],[0,0]],seed:5,inst:'bell',drum:1},
+ fokus:{n:'🌱 Fokus Tenang',bpm:84,key:57,prog:[[0,1],[5,0],[0,0],[7,0]],seed:73,inst:'marimba',drum:0}
+};
+function rng(seed){let s=seed>>>0;return ()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+const PENTA=[0,2,4,7,9];
+const RHY=[[1,0,1,0,1,1,1,0],[1,0,0,1,1,0,1,0],[1,1,1,0,1,0,0,0],[1,0,1,1,0,1,1,0],[1,0,0,0,1,0,1,1],[1,1,0,1,1,0,1,0]];
+function compose(t){const r=rng(t.seed);
+  const motif=(hi)=>{const bars=[];let deg=hi?7:4;for(let b=0;b<4;b++){const rh=RHY[r()*RHY.length|0];const bar=[];
+    for(let st=0;st<8;st++){if(!rh[st]){bar.push(null);continue}deg=clamp(deg+[-2,-1,-1,1,1,2,0][r()*7|0],2,11);bar.push(deg)}
+    if(b===3){bar.fill(null,1);bar[0]=hi?5:5}bars.push(bar)}return bars};
+  const A=motif(false),B=motif(true),A2=A.map(b=>b.slice());A2[3]=[5,null,null,null,null,null,null,null];A2[2]=A[2].map(d=>d==null?null:d+1);
+  const bars=[...A,...A2,...B,...A2];
+  t.mel=bars.map(bar=>bar.map(d=>d==null?null:Math.floor(d/5)*12+PENTA[d%5]))}
+for(const k in TRACKS)compose(TRACKS[k]);
+const MUS={want:'ceria',vol:.4,on:false,timer:null,bus:null,trk:null,step:0,t:0,order:[]};
+try{const m=JSON.parse(localStorage.getItem('sains-musik')||'null');if(m){MUS.want=m.want;MUS.vol=m.vol??.4}}catch(e){}
+const hz=m=>440*2**((m-69)/12);
+function musBus(){const c=ac();if(MUS.bus)return MUS.bus;
+  const out=c.createGain();out.gain.value=MUS.vol*.5;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;
+  const dl=c.createDelay();dl.delayTime.value=.28;const fb=c.createGain();fb.gain.value=.22;const wet=c.createGain();wet.gain.value=.18;
+  lp.connect(out);lp.connect(dl);dl.connect(fb).connect(dl);dl.connect(wet).connect(out);out.connect(c.destination);MUS.bus={in:lp,out};return MUS.bus}
+function note(inst,f,t,d,v){const c=actx,dest=MUS.bus.in;
+  const P={marimba:[[1,'sine',1,.5],[4,'sine',.12,.08]],pluck:[[1,'triangle',1,.45],[2,'sine',.25,.2]],chip:[[1,'square',.35,.25],[2,'triangle',.4,.2]],bell:[[1,'sine',1,1.2],[2,'triangle',.18,.6],[3.99,'sine',.06,.4]],bass:[[1,'sine',1,.0]],arp:[[1,'triangle',.8,.25]]}[inst];
+  P.forEach(([mul,type,vol,dec])=>{const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f*mul;const dd=dec||d;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*vol,t+.008);g.gain.exponentialRampToValueAtTime(.0005,t+dd);o.connect(g).connect(dest);o.start(t);o.stop(t+dd+.05)})}
+function kick(t){const c=actx,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(45,t+.15);g.gain.setValueAtTime(.22,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(MUS.bus.in);o.start(t);o.stop(t+.25)}
+function shaker(t,v){const c=actx;if(!NOISE)noise(.01,0);const s=c.createBufferSource();s.buffer=NOISE;const f=c.createBiquadFilter();f.type='highpass';f.frequency.value=6000;const g=c.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.06);s.connect(f).connect(g).connect(MUS.bus.in);s.start(t,Math.random()*.5);s.stop(t+.08)}
+function nextTrack(){if(MUS.want!=='all')return MUS.want;if(!MUS.order.length)MUS.order=shuffle(Object.keys(TRACKS));return MUS.order.shift()}
+function musTick(){const c=actx;if(!c||!MUS.bus)return;
+  const talk=window.speechSynthesis&&speechSynthesis.speaking;MUS.bus.out.gain.setTargetAtTime(MUS.vol*(talk?.15:.5),c.currentTime,.15);
+  while(MUS.t<c.currentTime+.5){const T=TRACKS[MUS.trk],sd=60/T.bpm/2,bar=(MUS.step/8|0),st=MUS.step%8;
+    if(bar>=32){MUS.trk=nextTrack();MUS.step=0;MUS.t+=sd*4;continue}
+    const [root,minor]=T.prog[bar%4],R=T.key+root,ch=[0,minor?3:4,7,12];
+    const m=T.mel[bar%16][st];if(m!=null)note(T.inst,hz(T.key+12+m),MUS.t,sd*2,.13);
+    note('arp',hz(R+ch[[0,2,1,2,3,2,1,2][st]]),MUS.t,sd,.035);
+    if(st===0||st===3||st===6)note('bass',hz(R-24+(st===6?7:0)),MUS.t,sd*2.5,.12);
+    if(T.drum&&bar>=2){if(st===0||st===4)kick(MUS.t);if(st%2===1)shaker(MUS.t,.03)}
+    MUS.step++;MUS.t+=sd}}
+function musPlay(want){musStop();MUS.want=want;musSave();
+  if(want){try{ac();musBus();MUS.trk=want==='all'?nextTrack():want;MUS.step=0;MUS.t=actx.currentTime+.15;MUS.on=true;musTick();MUS.timer=setInterval(musTick,150)}catch(e){}}
+  musUI()}
+function musStop(){clearInterval(MUS.timer);MUS.timer=null;MUS.on=false;if(MUS.bus){const o=MUS.bus.out;o.gain.setTargetAtTime(0,actx.currentTime,.05);setTimeout(()=>{try{o.disconnect()}catch(e){}},300);MUS.bus=null}}
+function musSave(){try{localStorage.setItem('sains-musik',JSON.stringify({want:MUS.want,vol:MUS.vol}))}catch(e){}}
+function musUI(){$('#musN').textContent=MUS.on?'Nyala':'Mati';const p=$('#muspop');if(p)p.querySelectorAll('[data-mus]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.mus||null)===(MUS.on?MUS.want:null))))}
+function musPop(){let p=$('#muspop');if(p){p.remove();return}
+  p=document.createElement('div');p.className='muspop';p.id='muspop';
+  p.innerHTML=`<h3>🎵 Musik latar</h3>${[['','🔇 Mati'],['all','🔁 Semua lagu bergantian'],...Object.entries(TRACKS).map(([k,s])=>[k,s.n])].map(([k,n])=>`<button class="m" data-mus="${k}">${n}</button>`).join('')}<label>🔈<input type="range" id="musVol" min="0.05" max="1" step="0.05" value="${MUS.vol}" aria-label="Volume musik">🔊</label><p class="soft" style="margin:6px 0 0;font-size:14px">Musik mengecil otomatis saat penjelasan dibacakan.</p>`;
+  document.body.appendChild(p);p.querySelectorAll('[data-mus]').forEach(b=>b.onclick=()=>musPlay(b.dataset.mus||null));
+  $('#musVol').oninput=e=>{MUS.vol=+e.target.value;musSave()};musUI()}
+$('#musBtn').onclick=e=>{e.stopPropagation();musPop()};
+document.addEventListener('pointerdown',e=>{const p=$('#muspop');if(p&&!p.contains(e.target)&&!e.target.closest('#musBtn'))p.remove()});
+// iPad baru mengizinkan suara setelah layar disentuh
+addEventListener('pointerdown',function first(){removeEventListener('pointerdown',first);if(MUS.want&&!MUS.on)musPlay(MUS.want)});
+musUI();head();
+window.__T={EXP,S:()=>S,go,MUS,TRACKS};
+go({s:'home'});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
