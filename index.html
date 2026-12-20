@@ -102,6 +102,13 @@ main{max-width:1100px;margin:auto;padding:0 20px 40px}
 .chipb{background:light-dark(#fff3cf,#343c6a);padding:8px 14px;font-size:19px;font-weight:600}
 .ord .chipb{background:var(--blue);color:#fff}
 .kind{display:inline-block;margin-left:8px;font-size:14px;color:var(--soft)}
+/* music */
+.muspop{position:fixed;top:calc(70px + env(safe-area-inset-top));right:16px;z-index:20;background:var(--card);border-radius:22px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);width:min(300px,calc(100vw - 32px))}
+.muspop h3{margin:0 0 8px;font-size:20px}
+.muspop button.m{display:flex;width:100%;gap:10px;align-items:center;text-align:left;padding:8px 12px;margin-top:6px;background:light-dark(#fff3cf,#343c6a);font-size:18px;font-weight:600;border:3px solid transparent}
+.muspop button.m[aria-pressed=true]{border-color:var(--blue)}
+.muspop label{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:16px}
+.muspop input{flex:1;accent-color:var(--blue);height:32px}
 /* end */
 .trophy{font-size:110px;line-height:1;animation:pop .6s}
 .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
@@ -121,6 +128,7 @@ h2{font-size:30px;line-height:1.1;margin:0 0 8px}
 <header>
   <h1>Bintang Belajar</h1>
   <button class="pill" id="starBtn" aria-label="Bintangku">⭐ <span id="starN">0</span></button>
+  <button class="pill" id="musBtn" aria-label="Musik latar" aria-expanded="false">🎵 <span id="musN">Musik</span></button>
   <button class="pill" id="albumBtn" aria-label="Album stiker">📒 <span id="stkN">0</span></button>
 </header>
 <main id="app"><div class="card center">Memuat soal…</div></main>
@@ -169,7 +177,53 @@ const avail=()=>S.stars-S.spent;
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function head(){$('#starN').textContent=avail();$('#stkN').textContent=S.stickers.length+'/'+STICKERS.length}
 let actx=null;
-function beep(ok){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime;(ok?[523,659,784]:[330,262]).forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.18,t+i*.11);g.gain.exponentialRampToValueAtTime(.001,t+i*.11+.25);o.connect(g).connect(actx.destination);o.start(t+i*.11);o.stop(t+i*.11+.3)})}catch(e){}}
+// ---------- musik latar (dibuat langsung oleh aplikasi, tanpa file) ----------
+const MUS={name:null,timer:null,bus:null,next:0,step:0,vol:.5};
+try{const m=JSON.parse(localStorage.getItem('bintang-musik')||'{}');MUS.want=m.name||null;MUS.vol=m.vol??.5}catch(e){}
+const MSTYLES={kotak:'🎶 Kotak musik',piano:'🎹 Piano lembut',hujan:'🌧️ Suara hujan'};
+const NOTE=n=>440*2**((n-69)/12);
+const CHORDS=[[60,64,67],[57,60,64],[53,57,60],[55,59,62]]; // C Am F G
+const PENTA=[72,74,76,79,81,84];
+function ctx(){actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();return actx}
+function musBus(){const c=ctx();if(MUS.bus)return MUS.bus;
+  const out=c.createGain();out.gain.value=MUS.vol*.35;
+  const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;
+  const dl=c.createDelay();dl.delayTime.value=.42;const fb=c.createGain();fb.gain.value=.35;const wet=c.createGain();wet.gain.value=.3;
+  lp.connect(out);lp.connect(dl);dl.connect(fb).connect(dl);dl.connect(wet).connect(out);out.connect(c.destination);
+  MUS.bus={in:lp,out};return MUS.bus}
+function tone(f,t,dur,vol,type){const c=actx,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0005,t+dur);o.connect(g).connect(MUS.bus.in);o.start(t);o.stop(t+dur+.05)}
+function pad(f,t,dur,vol){const c=actx,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+1.2);g.gain.linearRampToValueAtTime(0,t+dur);o.connect(g).connect(MUS.bus.in);o.start(t);o.stop(t+dur+.1)}
+let rainBuf=null;
+function rain(){const c=actx;if(!rainBuf){rainBuf=c.createBuffer(1,c.sampleRate*4,c.sampleRate);const d=rainBuf.getChannelData(0);let b=0;for(let i=0;i<d.length;i++){b=.97*b+.03*(Math.random()*2-1);d[i]=b*3+(Math.random()<.0007?(Math.random()-.5)*.8:0)}}
+  const s=c.createBufferSource();s.buffer=rainBuf;s.loop=true;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=900;f.Q.value=.6;const g=c.createGain();g.gain.value=.9;s.connect(f).connect(g).connect(MUS.bus.in);s.start();MUS.src=s}
+function tick(){const c=actx;const beat=MUS.name==='piano'?.75:.5;
+  while(MUS.next<c.currentTime+.6){const t=MUS.next,st=MUS.step,ch=CHORDS[Math.floor(st/8)%4];
+    if(MUS.name==='kotak'){if(st%8===0)ch.forEach(n=>pad(NOTE(n-12),t,beat*8,.05));
+      if(Math.random()<.7)tone(NOTE(PENTA[Math.random()*PENTA.length|0]),t,1.6,.09,'sine');}
+    else if(MUS.name==='piano'){if(st%8===0)tone(NOTE(ch[0]-12),t,4,.12,'triangle');
+      if(st%2===0)tone(NOTE(ch[(st/2)%3]),t,2.2,.07,'triangle');
+      if(st%4===3&&Math.random()<.6)tone(NOTE(ch[Math.random()*3|0]+12),t,2,.05,'sine');}
+    MUS.next+=beat;MUS.step++}
+}
+function musPlay(name){musStop();if(!name){MUS.want=null;musSave();musUI();return}
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  try{ctx();musBus();MUS.name=name;MUS.want=name;MUS.bus.out.gain.setTargetAtTime(MUS.vol*.35,actx.currentTime,.3);
+    if(name==='hujan')rain();else{MUS.next=actx.currentTime+.1;MUS.step=0;MUS.timer=setInterval(tick,150);tick()}}catch(e){}
+  musSave();musUI()}
+function musStop(){clearInterval(MUS.timer);MUS.timer=null;try{MUS.src?.stop()}catch(e){}MUS.src=null;MUS.name=null}
+function musSave(){try{localStorage.setItem('bintang-musik',JSON.stringify({name:MUS.want,vol:MUS.vol}))}catch(e){}}
+function musUI(){$('#musN').textContent=MUS.name?'Nyala':'Musik';const p=$('#muspop');if(p)p.querySelectorAll('[data-mus]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.mus||null)===MUS.name)))}
+function musPop(){let p=$('#muspop');if(p){p.remove();$('#musBtn').setAttribute('aria-expanded','false');return}
+  p=document.createElement('div');p.className='muspop';p.id='muspop';
+  p.innerHTML=`<h3>Musik latar</h3>${[['','🔇 Mati'],...Object.entries(MSTYLES)].map(([k,n])=>`<button class="m" data-mus="${k}">${n}</button>`).join('')}<label>🔈<input type="range" id="musVol" min="0" max="1" step="0.05" value="${MUS.vol}" aria-label="Volume musik">🔊</label>`;
+  document.body.appendChild(p);$('#musBtn').setAttribute('aria-expanded','true');
+  p.querySelectorAll('[data-mus]').forEach(b=>b.onclick=()=>musPlay(b.dataset.mus||null));
+  $('#musVol').oninput=e=>{MUS.vol=+e.target.value;if(MUS.bus)MUS.bus.out.gain.setTargetAtTime(MUS.vol*.35,actx.currentTime,.1);musSave()};
+  musUI()}
+// iPad hanya mengizinkan suara setelah layar disentuh: nyalakan lagi musik pilihan terakhir pada sentuhan pertama
+addEventListener('pointerdown',function first(){if(MUS.want&&!MUS.name)musPlay(MUS.want);removeEventListener('pointerdown',first)},{once:false});
+document.addEventListener('visibilitychange',()=>{if(!actx)return;if(document.hidden)actx.suspend();else actx.resume()});
+function beep(ok){try{ctx();const t=actx.currentTime;(ok?[523,659,784]:[330,262]).forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.18,t+i*.11);g.gain.exponentialRampToValueAtTime(.001,t+i*.11+.25);o.connect(g).connect(actx.destination);o.start(t+i*.11);o.stop(t+i*.11+.3)})}catch(e){}}
 function confetti(){const c=$('#conf');const cols=['#ff5a5f','#2b7de9','#1fa95b','#ffc93c','#a66cff'];c.innerHTML=Array.from({length:70},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cols[i%5]};animation-delay:${Math.random()*.8}s"></i>`).join('');setTimeout(()=>c.innerHTML='',3600)}
 const norm=s=>String(s).toLowerCase().replace(/rp\.?/g,'').replace(/(\d)\.(?=\d{3}\b)/g,'$1').replace(/[“”"'’.,!?()]/g,m=>m===','?',':'').replace(/\s+/g,' ').trim();
 const normNum=s=>norm(s).replace(/,$/,'').replace(/[^\d,\/]/g,'');
@@ -399,6 +453,9 @@ function mfb(good,html,retry){
   fb.innerHTML=html+(retry?'':`<div class="row"><button class="big green" id="next">${view.i<9?'Soal berikutnya →':'Selesai! 🎉'}</button></div>`);
   if(!retry)$('#next').onclick=()=>{const v=view;if(v.i<9){v.i++;v.tries=0;v.val='';v.answered=false;render()}else{const score=v.items.filter(x=>x.ok).length;const rr={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now(),date:today(),w:0,day:'math',lvl:v.lvl,score,n:10,items:v.items.map(x=>({...x,id:'math'}))};S.results.push(rr);save();if(db&&uid)db.doc('data/users/'+uid+'/hasil/'+rr.id).set(rr).catch(()=>{});view={s:'end',r:rr};render()}};
 }
+$('#musBtn').onclick=e=>{e.stopPropagation();musPop()};
+document.addEventListener('pointerdown',e=>{const p=$('#muspop');if(p&&!p.contains(e.target)&&e.target.closest('#musBtn')===null){p.remove();$('#musBtn').setAttribute('aria-expanded','false')}});
+musUI();
 $('#albumBtn').onclick=()=>{view={s:'album'};render()};
 $('#starBtn').onclick=()=>{view={s:'home'};render()};
 fetch('soal.json').then(r=>r.json()).then(d=>{DATA=d;
