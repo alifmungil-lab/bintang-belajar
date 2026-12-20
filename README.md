@@ -5,3 +5,12 @@ Aplikasi kuis belajar akhir pekan untuk anak SD kelas 3 semester 2 (Kurikulum Me
 - Buka https://alifmungil-lab.github.io/bintang-belajar/ di Safari, lalu Bagikan → *Tambah ke Layar Utama*.
 - Bintang dan stiker tersimpan di perangkat (localStorage). Selalu buka dari ikon di layar utama.
 - Soal ada di `soal.json`, dibuat dari bank soal lembar latihan mingguan.
+
+## English Fun (aplikasi kedua)
+
+Permainan belajar Bahasa Inggris pemula untuk kelas 1–3 di folder `inggris/`:
+https://alifmungil-lab.github.io/bintang-belajar/inggris/ (tambahkan ke Layar Utama sebagai ikon terpisah).
+
+- Kosakata dan kalimat ada di `inggris/data.js` (19 tema). Tambah kata cukup dengan menambah baris `english|indonesia|emoji`.
+- 18 jenis soal: pilih gambar, pilih kata, dengar & pilih, benar/salah, huruf hilang, terjemahan, lengkapi kalimat, hitung, mana yang berbeda, susun huruf, eja dari suara, susun kalimat, memori, hubungkan garis, kelompokkan, pecahkan balon, cari kata, urutkan.
+- Suara memakai text-to-speech bawaan iPad (tanpa internet).
