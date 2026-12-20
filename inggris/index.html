@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="English Fun">
+<meta name="theme-color" content="#4cc3f5">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Bintang English Fun</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#4cc3f5;--bg2:#8adcff;--card:#fffdf6;--ink:#23304a;--soft:#66708a;--blue:#2b7de9;--coral:#ff5a5f;--green:#1fa95b;--yellow:#ffc93c;--cream:#fff3cf;--line:#e7dcbc}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(180deg,var(--bg),var(--bg2));background-attachment:fixed;color:var(--ink);font:18px/1.4 "Baloo 2",system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button{font:inherit;color:inherit;border:0;cursor:pointer;border-radius:18px;min-height:48px;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+header{display:flex;align-items:center;gap:10px;padding:14px 20px;max-width:1100px;margin:auto}
+header h1{font-size:30px;line-height:1.05;margin:0;flex:1;font-weight:800;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.18)}
+.pill{background:var(--card);border-radius:99px;padding:6px 16px;font-weight:800;display:flex;align-items:center;gap:6px;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+main{max-width:1100px;margin:auto;padding:0 20px 130px}
+.card{background:var(--card);border-radius:28px;padding:22px;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+h2{margin:0 0 8px;font-size:26px;line-height:1.15}
+.soft{color:var(--soft)}
+.big{font-size:22px;font-weight:800;padding:12px 26px;background:var(--coral);color:#fff;box-shadow:0 5px 0 #c63b40}
+.big.blue{background:var(--blue);box-shadow:0 5px 0 #1c56a3}
+.big.green{background:var(--green);box-shadow:0 5px 0 #137a40}
+.big.white{background:var(--card);color:var(--ink);box-shadow:0 5px 0 rgba(0,0,0,.15)}
+.big:active,.opt:active,.tile:active{transform:translateY(3px);box-shadow:none}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+/* home */
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.lv{background:var(--cream);padding:10px;border:4px solid transparent;display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.lv span{font-size:34px}.lv b{font-size:20px}.lv small{color:var(--soft);font-size:14px}
+.lv.on{border-color:var(--blue);background:#e3efff}
+.mix{display:flex;align-items:center;gap:16px;width:100%;text-align:left;margin:18px 0;padding:18px 22px;background:linear-gradient(90deg,#ff5a5f,#ff9f1c);color:#fff;border-radius:28px;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+.mix span{font-size:54px}.mix b{font-size:28px;display:block;line-height:1.1}.mix small{font-size:17px;opacity:.95}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.tp{background:var(--card);border-radius:24px;padding:14px 10px 10px;display:flex;flex-direction:column;align-items:center;box-shadow:0 5px 0 rgba(0,0,0,.12);border-bottom:6px solid var(--c);line-height:1.1}
+.tp .e{font-size:50px;line-height:1.15}.tp b{font-size:20px;margin-top:4px}.tp small{color:var(--soft);font-size:15px}
+.tp .st{font-size:14px;margin-top:6px;background:var(--cream);border-radius:99px;padding:1px 10px;font-weight:700}
+/* learn */
+.flash{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}
+.fc{background:var(--cream);border-radius:22px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;border:3px solid transparent;line-height:1.15}
+.fc .p{font-size:56px;height:72px;display:grid;place-items:center}
+.fc b{font-size:22px}.fc small{font-size:16px;color:var(--soft);visibility:hidden}
+.fc.on{border-color:var(--blue);background:#e3efff}.fc.on small{visibility:visible}
+/* pictures */
+.sw{display:inline-block;width:1em;height:1em;border-radius:50%;border:3px solid rgba(0,0,0,.25);vertical-align:middle}
+.tx{display:inline-grid;place-items:center;font-weight:800;color:var(--blue);background:#fff;border:3px solid var(--blue);border-radius:16px;padding:0 .25em;font-size:.7em;line-height:1.3;min-width:1.4em}
+.shp{width:1em;height:1em;vertical-align:middle}
+/* quiz */
+.qtop{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.meter{flex:1;height:20px;background:rgba(255,255,255,.6);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--yellow);border-radius:99px;transition:width .4s}
+.x{width:52px;background:var(--card);font-size:24px;font-weight:800}
+.ins{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.ins p{margin:0;font-size:22px;font-weight:700;flex:1;line-height:1.2}
+.ins .tag{color:#fff;border-radius:99px;padding:0 12px;font-size:15px;font-weight:700;white-space:nowrap}
+.spk{width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;font-size:26px;flex:none;box-shadow:0 4px 0 #1c56a3}
+.spk.sm{width:44px;height:44px;min-height:44px;font-size:20px;background:var(--cream);color:var(--ink);box-shadow:none}
+.spk.huge{width:110px;height:110px;font-size:54px}
+.hero{display:flex;flex-direction:column;align-items:center;gap:6px;margin:12px 0 6px;text-align:center}
+.hero .p{font-size:110px;line-height:1.1}
+.hero .w{font-size:46px;font-weight:800;line-height:1.1}
+.hero .idw{font-size:24px;color:var(--soft)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.opts.pics{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.opt{background:var(--cream);padding:12px 16px;font-size:24px;font-weight:700;border:4px solid transparent;box-shadow:0 4px 0 var(--line);line-height:1.2}
+.opts.pics .opt{font-size:70px;min-height:130px;line-height:1.1}
+.opt .sub{display:block;font-size:20px}
+.opt.ok{border-color:var(--green);background:#dff7e8}
+.opt.no{border-color:var(--coral);background:#ffe3e3;animation:shake .35s;opacity:.7}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.shake{animation:shake .35s}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.tf{display:flex;gap:16px;justify-content:center;margin-top:16px}
+.tf .opt{font-size:30px;padding:14px 36px}
+.sent{font-size:34px;font-weight:700;text-align:center;line-height:1.5;margin:10px 0}
+.blank{display:inline-block;min-width:3.5em;border-bottom:5px solid var(--blue);color:var(--blue)}
+/* tiles */
+.slots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:76px;padding:10px;border-radius:20px;background:#eef6ff;border:3px dashed #a8c8f0;margin:14px 0}
+.slot{min-width:58px;height:58px;border-radius:14px;background:#fff;border:3px solid #a8c8f0;display:grid;place-items:center;font-size:30px;font-weight:800;padding:0 10px;color:var(--blue)}
+.slot.f{border-color:var(--blue)}
+.slots.words .slot{min-width:40px;font-size:24px}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.tile{min-width:62px;height:62px;border-radius:16px;background:var(--yellow);font-size:30px;font-weight:800;box-shadow:0 5px 0 #d19d14;padding:0 14px}
+.tile.used{visibility:hidden}
+.tiles.words .tile{font-size:24px;background:#ffe08a}
+.slots.good{background:#dff7e8;border-color:var(--green)}
+/* lines */
+.lines{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:min(22vw,200px);row-gap:12px;margin-top:14px}
+.lines svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.lines .col{display:flex;flex-direction:column;gap:12px}
+.ln{background:var(--cream);font-size:26px;font-weight:700;height:84px;border:4px solid transparent;position:relative;box-shadow:0 4px 0 var(--line)}
+.ln.pic{font-size:52px}
+.ln::after{content:"";position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#c9bfa0;transform:translateY(-50%)}
+.col.L .ln::after{right:-10px}.col.R .ln::after{left:-10px}
+.ln.sel{border-color:var(--blue);background:#e3efff}
+.ln.done{opacity:.85;background:#dff7e8}
+.ln.done::after{background:var(--green)}
+/* memory */
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:760px;margin-left:auto;margin-right:auto;gap:12px;margin-top:14px;perspective:900px}
+.mem.six{grid-template-columns:repeat(6,minmax(0,1fr));max-width:none}
+@media(max-width:700px){.mem.six{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mc{aspect-ratio:1/0.95;position:relative;background:none;padding:0;transform-style:preserve-3d;transition:transform .35s}
+.mc .fa{position:absolute;inset:0;border-radius:18px;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.mc .back{background:repeating-linear-gradient(45deg,#2b7de9 0 14px,#3d8cf0 14px 28px);font-size:40px;color:#fff}
+.mc .front{background:#fff;transform:rotateY(180deg);font-size:26px;font-weight:800;padding:4px}
+.mc .front.pic{font-size:56px}
+.mc.up{transform:rotateY(180deg)}
+.mc.got .front{background:#dff7e8}
+/* sort */
+.sortc{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:10px}
+.item{background:#fff;border-radius:24px;padding:10px 26px;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.12);animation:pop .35s}
+.item .p{font-size:84px;line-height:1.1}.item b{font-size:28px}
+.baskets{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%}
+.bk{min-height:150px;background:var(--cream);border:4px dashed var(--c);border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.bk .e{font-size:54px}.bk b{font-size:24px}.bk .in{font-size:28px;min-height:36px;letter-spacing:2px}
+/* odd */
+.opts.odd{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.opts.odd .opt{display:flex;flex-direction:column;align-items:center;font-size:24px}
+.opts.odd .opt .pp{font-size:64px;line-height:1.15}
+/* balloon */
+.sky{position:relative;height:min(56vh,480px);border-radius:28px;background:linear-gradient(#bfeaff,#e9f8ff);overflow:hidden;margin-top:10px}
+.bal{position:absolute;bottom:-150px;width:118px;height:150px;background:none;padding:0;animation:rise linear infinite}
+.bal .b{width:118px;height:128px;border-radius:50% 50% 48% 48%;display:grid;place-items:center;font-size:24px;font-weight:800;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25);box-shadow:inset -10px -12px 0 rgba(0,0,0,.12);line-height:1.05;padding:6px}
+.bal .b.pic{font-size:50px;text-shadow:none}
+.bal::after{content:"";position:absolute;left:58px;top:126px;width:2px;height:30px;background:#7a7a7a}
+.bal.popd{visibility:hidden}
+@keyframes rise{from{transform:translateY(0)}to{transform:translateY(calc(-1 * min(56vh,480px) - 170px))}}
+.boom{position:absolute;font-size:60px;pointer-events:none;animation:boom .5s forwards}
+@keyframes boom{to{transform:scale(1.8);opacity:0}}
+.target{display:flex;gap:6px;justify-content:center;margin-top:8px;font-size:28px}
+/* word search */
+.wsw{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start;margin-top:12px}
+@media(max-width:700px){.wsw{grid-template-columns:minmax(0,1fr)}}
+.ws{display:grid;gap:6px;touch-action:none}
+.ws button{aspect-ratio:1;min-height:0;width:min(11vw,64px);font-size:min(6vw,32px);font-weight:800;background:#fff;border-radius:12px;box-shadow:0 3px 0 var(--line);padding:0}
+.ws button.s{background:var(--yellow)}
+.wl{display:flex;flex-direction:column;gap:10px}
+.wl div{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:700;background:var(--cream);border-radius:16px;padding:6px 14px}
+.wl div span{font-size:40px}
+.wl div.f{text-decoration:line-through;background:#dff7e8;color:var(--soft)}
+/* count */
+.cnt{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;font-size:58px;max-width:620px;margin:10px auto;line-height:1.1}
+/* feedback */
+.fb{position:fixed;left:0;right:0;bottom:0;padding:16px 24px calc(16px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px;font-size:26px;font-weight:800;z-index:20;animation:up .25s}
+.fb.ok{background:#dff7e8;color:#137a40;border-top:5px solid var(--green)}
+.fb.bad{background:#ffe9e0;color:#b5432c;border-top:5px solid var(--coral)}
+.fb .m{flex:1;line-height:1.2}.fb .m small{display:block;font-size:20px;font-weight:600}
+@keyframes up{from{transform:translateY(100%)}}
+.conf{position:fixed;top:-60px;font-size:34px;pointer-events:none;z-index:40;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+/* result & album */
+.res{text-align:center}
+.res .bigstar{font-size:90px;animation:pop .6s}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:10px}
+.stk{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:42px;background:var(--cream);border:3px dashed var(--line)}
+.stk.got{border:3px solid var(--blue);background:#e3efff;animation:pop .4s}
+.stk.no{filter:grayscale(1);opacity:.3}
+.pick{display:flex;gap:16px;justify-content:center;margin:16px 0}
+.pick button{width:110px;height:110px;border-radius:50%;font-size:64px;background:var(--cream);box-shadow:0 5px 0 var(--line)}
+table.rep{width:100%;border-collapse:collapse;font-size:17px}
+table.rep td,table.rep th{padding:6px 8px;border-bottom:2px solid var(--cream);text-align:left}
+.bar{height:12px;background:var(--cream);border-radius:99px;overflow:hidden;min-width:80px}.bar i{display:block;height:100%;background:var(--green)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}.bal{animation-duration:9s!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>⭐ English Fun</h1>
+  <div class="pill" title="Bintang">⭐ <span id="starN">0</span></div>
+  <button class="pill" id="albumBtn" title="Album stiker">📒 <span id="stkN">0</span></button>
+</header>
+<main id="app"></main>
+<script src="data.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), app=$('#app');
+const STICKERS=[...'🦄🐼🦊🐨🐧🦖🐙🦋🐳🦕🚀🛸🌈🍩🧁🍭🎠🎡🏀🎸🎹🦜🐬🦩🐢🍉🌻🌟🍀🐞🦔🦁🐯🐸🎃🍦🏰👑🐝🍄'.matchAll(/\p{Extended_Pictographic}/gu)].map(m=>m[0]);
+const PER=10, ROUND=10;
+const LEVELS=[{ic:'🌱',n:'Mudah',k:'Kelas 1'},{ic:'🌿',n:'Sedang',k:'Kelas 2'},{ic:'🌳',n:'Sulit',k:'Kelas 3'}];
+const PRAISE=['Great job!','Awesome!','Well done!','Super!','Excellent!','You did it!','Good job!','Fantastic!'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const sample=(a,n)=>shuffle(a).slice(0,n);
+const BCOL=['#ff5a5f','#2b7de9','#1fa95b','#ff9f1c','#8e44c9','#e0569b','#17a2b8'];
+
+// ---------- data ----------
+const T={};
+for(const t of TOPICS){
+  t.items=t.w.trim().split('\n').map(l=>{const [en,id,p,f]=l.split('|');const it={en,id,p,t:t.k};
+    if(f==='p')it.pl=1; if(f==='m')it.m=1; if(f&&f.startsWith('o:'))it.op=f.slice(2); return it});
+  t.sents=(t.s||'').trim().split('\n').filter(Boolean).map(l=>{const [en,id,e]=l.split('|');return {en,id,e}});
+  T[t.k]=t;
+}
+const ALL=TOPICS.flatMap(t=>t.items);
+const NUMW=T.numbers.items.map(i=>i.en);
+const isWord=w=>/^[a-z]+$/i.test(w);
+
+// ---------- state ----------
+const LS='bintang-english-v1';
+let S={stars:0,spent:0,stickers:[],level:0,stat:{},tstars:{},rounds:0};
+try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v)S={...S,...v}}catch(e){}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){};head()}
+const avail=()=>S.stars-S.spent;
+function head(){$('#starN').textContent=S.stars;$('#stkN').textContent=S.stickers.length+'/'+STICKERS.length}
+
+// ---------- suara ----------
+let actx=null;
+function ac(){actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();return actx}
+function beep(f,t0,d,type='sine',v=.18){const c=ac(),o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,c.currentTime+t0);g.gain.setValueAtTime(0,c.currentTime+t0);g.gain.linearRampToValueAtTime(v,c.currentTime+t0+.02);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+t0+d);o.connect(g).connect(c.destination);o.start(c.currentTime+t0);o.stop(c.currentTime+t0+d+.05)}
+function sfx(k){try{
+  if(k==='ok'){beep(660,0,.15);beep(880,.1,.25)}
+  else if(k==='no'){beep(200,0,.25,'square',.08)}
+  else if(k==='pop'){beep(900,0,.08,'triangle',.25);beep(300,.03,.12,'triangle',.15)}
+  else if(k==='tap'){beep(520,0,.06,'triangle',.1)}
+  else if(k==='win'){[523,659,784,1047].forEach((f,i)=>beep(f,i*.12,.3,'triangle',.18))}
+  else if(k==='flip'){beep(400,0,.05,'triangle',.08)}
+}catch(e){}}
+let voices=[];
+function loadV(){voices=speechSynthesis.getVoices()}
+if('speechSynthesis' in window){loadV();speechSynthesis.onvoiceschanged=loadV}
+function voiceFor(lang){
+  const L=voices.filter(v=>v.lang.replace('_','-').toLowerCase().startsWith(lang));
+  const pref=lang==='en'?['samantha','karen','daniel','google us','moira','tessa']:['damayanti','google bahasa','indonesia'];
+  for(const p of pref){const v=L.find(v=>v.name.toLowerCase().includes(p));if(v)return v}
+  return L.find(v=>/en-us/i.test(v.lang))||L[0]||null;
+}
+function say(text,lang='en',rate){
+  if(!('speechSynthesis' in window)||!text)return;
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);
+    u.lang=lang==='en'?'en-US':'id-ID';const v=voiceFor(lang);if(v)u.voice=v;u.rate=rate||(lang==='en'?.8:.95);speechSynthesis.speak(u)}catch(e){}
+}
+
+// ---------- gambar ----------
+const SHAPES={
+ circle:'<circle cx="50" cy="50" r="42"/>',
+ square:'<rect x="12" y="12" width="76" height="76" rx="4"/>',
+ triangle:'<polygon points="50,8 94,88 6,88"/>',
+ rectangle:'<rect x="4" y="26" width="92" height="48" rx="4"/>',
+ star:'<polygon points="50,6 61,38 95,38 67,58 78,92 50,71 22,92 33,58 5,38 39,38"/>',
+ heart:'<path d="M50 88 C10 60 4 38 18 22 C30 9 46 14 50 28 C54 14 70 9 82 22 C96 38 90 60 50 88Z"/>',
+ oval:'<ellipse cx="50" cy="50" rx="46" ry="30"/>',
+ diamond:'<polygon points="50,4 92,50 50,96 8,50"/>'};
+const SCOL={circle:'#ff5a5f',square:'#2b7de9',triangle:'#1fa95b',rectangle:'#ff9f1c',star:'#ffc93c',heart:'#e0569b',oval:'#8e44c9',diamond:'#17a2b8'};
+function P(p){
+  if(p.startsWith('c:'))return `<span class="sw" style="background:${p.slice(2)}"></span>`;
+  if(p.startsWith('s:')){const k=p.slice(2);return `<svg class="shp" viewBox="0 0 100 100" fill="${SCOL[k]}" stroke="#23304a" stroke-width="4" stroke-linejoin="round">${SHAPES[k]}</svg>`}
+  if(p.startsWith('t:'))return `<span class="tx">${esc(p.slice(2))}</span>`;
+  return p;
+}
+const isEmoji=p=>!/^[cst]:/.test(p);
+
+// ---------- pemilihan soal ----------
+function distract(it,pool,n){
+  let c=shuffle(pool.filter(x=>x.en.toLowerCase()!==it.en.toLowerCase()&&x.p!==it.p&&x.id!==it.id));
+  if(c.length<n)c=c.concat(shuffle(ALL.filter(x=>x.t!==it.t&&!c.includes(x)&&x.en!==it.en&&x.p!==it.p&&x.p.startsWith('t:')===it.p.startsWith('t:'))));
+  const out=[];for(const x of c){if(out.length>=n)break;if(!out.some(o=>o.en===x.en||o.p===x.p))out.push(x)}return out;
+}
+function frame(t,it){
+  if(t.k==='opposites')return `The opposite of <b>${esc(it.op)}</b> is ___.`;
+  if(t.frame)return t.frame;
+  if(t.noframe)return null;
+  if(it.pl)return 'These are ___.';
+  if(it.m)return 'This is ___.';
+  return /^[aeiou]/i.test(it.en)?'This is an ___.':'This is a ___.';
+}
+const ELIG={
+  count:t=>t.k==='numbers'||t.items.some(i=>isEmoji(i.p)),
+  order:t=>t.k==='numbers'||t.k==='days',
+  fill:t=>!t.noframe,
+  sentence:t=>t.sents.length>0,
+  scramble:t=>t.items.filter(i=>isWord(i.en)&&i.en.length>=3&&i.en.length<=9).length>=1,
+  spell:t=>t.items.filter(i=>isWord(i.en)&&i.en.length>=3&&i.en.length<=8).length>=1,
+  missing:t=>t.items.filter(i=>isWord(i.en)&&i.en.length>=3).length>=1,
+  wordsearch:t=>t.items.filter(i=>isWord(i.en)&&i.en.length>=3&&i.en.length<=6).length>=3,
+};
+const POOL=[
+ ['pickPic','pickWord','listen','tf','memory','missing','lines','balloon','count','order','pickPic','listen'],
+ ['pickWord','listen','tf','lines','memory','scramble','translate','fill','odd','sort','count','order','balloon','missing'],
+ ['listen','scramble','spell','translate','fill','sentence','wordsearch','odd','sort','lines','memory','balloon','spell','sentence']];
+const MINI=new Set(['memory','lines','sort','balloon','wordsearch','order']);
+function buildRound(tk){
+  const lv=S.level, qs=[]; let last=null; const cnt={};
+  for(let i=0;i<ROUND;i++){
+    let tries=0,q;
+    do{
+      const t=tk==='mix'?pick(TOPICS):T[tk];
+      const type=pick(POOL[lv]);
+      q={type,t};
+      tries++;
+      if(tries>80)break;
+    }while(q.type===last||(cnt[q.type]||0)>=(MINI.has(q.type)?1:3)||(ELIG[q.type]&&!ELIG[q.type](q.t)));
+    last=q.type;cnt[q.type]=(cnt[q.type]||0)+1;qs.push(q);
+  }
+  // mulai dengan soal mudah supaya semangat
+  return qs;
+}
+
+// ---------- navigasi ----------
+let view={s:'home'}, R=null;
+function go(v){view=v;speechSynthesis?.cancel?.();clearTimers();window.scrollTo(0,0);render()}
+let timers=[];function later(f,ms){const id=setTimeout(f,ms);timers.push(id);return id}
+function clearTimers(){timers.forEach(clearTimeout);timers=[];document.querySelectorAll('.fb').forEach(e=>e.remove());ro&&ro.disconnect()}
+let ro=null;
+$('#albumBtn').onclick=()=>{sfx('tap');go({s:'album'})};
+function render(){head();({home,topic,learn,quiz:quizView,result,album,report}[view.s])()}
+
+function home(){
+  app.innerHTML=`
+  <div class="card">
+    <h2>Halo! Ayo belajar Bahasa Inggris 🎉</h2>
+    <div class="soft">Pilih tingkat kesulitan:</div>
+    <div class="levels">${LEVELS.map((l,i)=>`<button class="lv ${S.level===i?'on':''}" data-l="${i}"><span>${l.ic}</span><b>${l.n}</b><small>${l.k}</small></button>`).join('')}</div>
+  </div>
+  <button class="mix" id="mix"><span>🎲</span><div><b>Tantangan Campur</b><small>10 soal dari semua tema · ${LEVELS[S.level].n}</small></div></button>
+  <div class="topics">${TOPICS.map(t=>`<button class="tp" style="--c:${t.col}" data-t="${t.k}"><div class="e">${t.ic}</div><b>${esc(t.n)}</b><small>${esc(t.id)}</small><div class="st">⭐ ${S.tstars[t.k]||0}</div></button>`).join('')}</div>
+  <div class="row" style="justify-content:center;margin-top:26px"><button class="big white" id="rep">👩 Untuk Orang Tua</button></div>`;
+  app.querySelectorAll('.lv').forEach(b=>b.onclick=()=>{S.level=+b.dataset.l;save();sfx('tap');home()});
+  app.querySelectorAll('.tp').forEach(b=>b.onclick=()=>{sfx('tap');go({s:'topic',t:b.dataset.t})});
+  $('#mix').onclick=()=>startRound('mix');
+  $('#rep').onclick=()=>go({s:'report'});
+}
+function topic(){
+  const t=T[view.t];
+  app.innerHTML=`<div class="qtop"><button class="x" id="back">←</button><h2 style="margin:0;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.2)">${t.ic} ${esc(t.n)} <small style="font-size:20px">· ${esc(t.id)}</small></h2></div>
+  <div class="card" style="text-align:center">
+   <div style="font-size:90px;line-height:1.1">${t.ic}</div>
+   <p class="soft" style="margin:4px 0 16px">${t.items.length} kata baru · tingkat ${LEVELS[S.level].ic} ${LEVELS[S.level].n}</p>
+   <div class="row" style="justify-content:center"><button class="big blue" id="learn">📖 Belajar Kata</button><button class="big" id="play">🎮 Main 10 Soal</button></div>
+   <div style="font-size:38px;margin-top:18px;line-height:1.4">${t.items.map(i=>P(i.p)).join(' ')}</div>
+  </div>`;
+  $('#back').onclick=()=>go({s:'home'});
+  $('#learn').onclick=()=>{sfx('tap');go({s:'learn',t:t.k})};
+  $('#play').onclick=()=>startRound(t.k);
+}
+function learn(){
+  const t=T[view.t];
+  app.innerHTML=`<div class="qtop"><button class="x" id="back">←</button><h2 style="margin:0;color:#fff;flex:1;text-shadow:0 2px 0 rgba(0,0,0,.2)">📖 ${esc(t.n)}</h2><button class="big" id="play">🎮 Main</button></div>
+  <div class="card"><p class="soft" style="margin:0">Ketuk kartu untuk mendengar cara membacanya dan melihat artinya.</p>
+  <div class="flash">${t.items.map((i,k)=>`<button class="fc" data-k="${k}"><div class="p">${P(i.p)}</div><b>${esc(i.en)}</b><small>${esc(i.id)}</small></button>`).join('')}</div>
+  ${t.sents.length?`<h2 style="margin-top:22px">💬 Kalimat</h2><div class="flash" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">${t.sents.map((s,k)=>`<button class="fc" data-s="${k}"><div class="p" style="font-size:40px;height:52px">${s.e}</div><b>${esc(s.en)}</b><small>${esc(s.id)}</small></button>`).join('')}</div>`:''}
+  </div>`;
+  $('#back').onclick=()=>go({s:'topic',t:t.k});
+  $('#play').onclick=()=>startRound(t.k);
+  app.querySelectorAll('.fc').forEach(b=>b.onclick=()=>{b.classList.add('on');const tx=b.dataset.k!=null?t.items[b.dataset.k].en:t.sents[b.dataset.s].en;say(tx)});
+}
+
+// ---------- permainan ----------
+function startRound(tk){ac();sfx('tap');R={tk,qs:buildRound(tk),i:0,ok:0,stars:0,startStars:S.stars};go({s:'quiz'})}
+function quizView(){
+  const q=R.qs[R.i];
+  app.innerHTML=`<div class="qtop"><button class="x" id="quit">✕</button><div class="meter"><i style="width:${R.i/R.qs.length*100}%"></i></div><div class="pill">⭐ ${R.stars}</div></div>
+  <div class="card" id="qc"></div>`;
+  $('#quit').onclick=()=>{go(R.tk==='mix'?{s:'home'}:{s:'topic',t:R.tk})};
+  const box=$('#qc');
+  Q[q.type](box,q.t,q);
+}
+function ins(box,text,t,extra=''){
+  box.insertAdjacentHTML('beforeend',`<div class="ins"><button class="spk sm" data-say="${esc(text)}" title="Bacakan petunjuk">🔈</button><p>${text}</p><span class="tag" style="background:${t.col}">${t.ic} ${esc(t.n)}</span></div>${extra}`);
+  box.querySelector('.ins .spk').onclick=e=>say(e.currentTarget.dataset.say.replace(/<[^>]+>/g,''),'id');
+}
+function spkBtn(text,cls=''){return `<button class="spk ${cls}" data-w="${esc(text)}">🔊</button>`}
+function bindSpk(box){box.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>say(b.dataset.w))}
+// selesai satu soal
+function done(ok,stars,reveal,speak){
+  if(R.finished)return;R.finished=true;
+  const q=R.qs[R.i],k=q.t.k;
+  S.stat[k]=S.stat[k]||{a:0,c:0};S.stat[k].a++;if(ok)S.stat[k].c++;
+  if(stars){S.stars+=stars;R.stars+=stars;S.tstars[k]=(S.tstars[k]||0)+stars}
+  if(ok)R.ok++;
+  save();
+  const fb=document.createElement('div');
+  if(ok){const pr=pick(PRAISE);sfx('ok');fb.className='fb ok';fb.innerHTML=`<div class="m">${pr} ${'⭐'.repeat(stars)}<small>${reveal||''}</small></div><button class="big green" id="nx">Lanjut ➜</button>`;
+    later(()=>say(speak?speak+'. '+pr:pr),speak?300:150);
+  }else{sfx('no');fb.className='fb bad';fb.innerHTML=`<div class="m">Tidak apa-apa, ayo coba lagi nanti!<small>${reveal?'Jawabannya: '+reveal:''}</small></div><button class="big" id="nx">Lanjut ➜</button>`;
+    if(speak)later(()=>say(speak),400);
+  }
+  document.body.appendChild(fb);
+  fb.querySelector('#nx').onclick=next;
+  if(ok)later(next,2600);
+}
+function next(){
+  clearTimers();R.finished=false;R.i++;
+  if(R.i>=R.qs.length){S.rounds++;save();go({s:'result'})}else{window.scrollTo(0,0);quizView()}
+}
+// pilihan jawaban umum: 2 kesempatan
+function choose(el,opts,correct,onEnd){
+  let tries=0,over=false;
+  el.querySelectorAll('.opt').forEach((b,i)=>b.onclick=()=>{
+    if(over||b.disabled)return;
+    if(opts[i]===correct){b.classList.add('ok');over=true;onEnd(true,tries)}
+    else{b.classList.add('no');b.disabled=true;tries++;sfx('no');
+      if(tries>=2){over=true;el.querySelectorAll('.opt').forEach((c,j)=>{if(opts[j]===correct)c.classList.add('ok')});onEnd(false,tries)}}
+  });
+}
+const itemsW=(t,f)=>t.items.filter(f||(()=>true));
+const label=i=>`${P(i.p)} <b>${esc(i.en)}</b>`;
+
+const Q={
+// 1. dengar kata, pilih gambar
+pickPic(box,t){
+  const it=pick(t.items),opts=shuffle([it,...distract(it,t.items,3)]);
+  ins(box,'Pilih gambar yang benar!',t);
+  box.insertAdjacentHTML('beforeend',`<div class="hero"><div class="row">${spkBtn(it.en)}<div class="w">${esc(it.en)}</div></div></div><div class="opts pics">${opts.map(o=>`<button class="opt">${P(o.p)}</button>`).join('')}</div>`);
+  bindSpk(box);say(it.en);
+  choose(box,opts,it,ok=>done(ok,ok?1:0,`${P(it.p)} ${esc(it.en)} = ${esc(it.id)}`,it.en));
+},
+// 2. lihat gambar, pilih kata
+pickWord(box,t){
+  const it=pick(t.items),opts=shuffle([it,...distract(it,t.items,3)]);
+  ins(box,'Gambar apa ini? Pilih kata bahasa Inggrisnya.',t);
+  box.insertAdjacentHTML('beforeend',`<div class="hero"><div class="p">${P(it.p)}</div></div><div class="opts">${opts.map(o=>`<button class="opt">${esc(o.en)}</button>`).join('')}</div>`);
+  choose(box,opts,it,ok=>done(ok,ok?1:0,`${esc(it.en)} = ${esc(it.id)}`,it.en));
+},
+// 3. hanya mendengar
+listen(box,t){
+  const it=pick(t.items),opts=shuffle([it,...distract(it,t.items,3)]);
+  ins(box,'Dengarkan baik-baik, lalu pilih gambarnya!',t);
+  box.insertAdjacentHTML('beforeend',`<div class="hero">${spkBtn(it.en,'huge')}<div class="soft">Ketuk 🔊 untuk mendengar lagi</div></div><div class="opts pics">${opts.map(o=>`<button class="opt">${P(o.p)}</button>`).join('')}</div>`);
+  bindSpk(box);later(()=>say(it.en),300);
+  choose(box,opts,it,ok=>done(ok,ok?1:0,`${P(it.p)} ${esc(it.en)} = ${esc(it.id)}`,it.en));
+},
+// 4. benar atau salah
+tf(box,t){
+  const it=pick(t.items),match=Math.random()<.5,shown=match?it:distract(it,t.items,1)[0];
+  ins(box,'Benar atau salah?',t);
+  box.insertAdjacentHTML('beforeend',`<div class="hero"><div class="p">${P(it.p)}</div><div class="row">${spkBtn(shown.en)}<div class="w">${esc(shown.en)}</div></div></div><div class="tf"><button class="opt">✅ Benar</button><button class="opt">❌ Salah</button></div>`);
+  bindSpk(box);
+  choose(box,[true,false],match,ok=>done(ok,ok?1:0,match?`Benar! ${P(it.p)} adalah ${esc(it.en)}`:`${P(it.p)} adalah ${esc(it.en)}, bukan ${esc(shown.en)}`,it.en));
+},
+// 5. huruf yang hilang
+missing(box,t){
+  const it=pick(itemsW(t,i=>isWord(i.en)&&i.en.length>=3)),w=it.en.toLowerCase();
+  const idxs=[...w].map((c,i)=>i).filter(i=>i>0&&'aeiou'.includes(w[i]));
+  const ix=idxs.length?pick(idxs):1+(Math.random()*(w.length-1)|0),c=w[ix];
+  const pool='aeiou'.includes(c)?'aeiou':'bcdfghklmnprstw';
+  const opts=shuffle([c,...sample([...pool].filter(x=>x!==c),2)]);
+  ins(box,'Huruf apa yang hilang?',t);
+  box.insertAdjacentHTML('beforeend',`<div class="hero"><div class="p">${P(it.p)}</div><div class="w" style="letter-spacing:6px">${esc(w.slice(0,ix))}<span class="blank">&nbsp;?&nbsp;</span>${esc(w.slice(ix+1))}</div>${spkBtn(it.en,'sm')}</div><div class="tf">${opts.map(o=>`<button class="opt" style="font-size:40px;min-width:110px">${o}</button>`).join('')}</div>`);
+  bindSpk(box);
+  choose(box,opts,c,ok=>{box.querySelector('.blank').textContent=c;done(ok,ok?1:0,`${esc(w)} (${esc(it.id)})`,it.en)});
+},
+// 6. terjemahan
+translate(box,t){
+  const it=pick(t.items),rev=Math.random()<(S.level===2?.5:.3),opts=shuffle([it,...distract(it,t.items,3)]);
+  ins(box,rev?`Apa arti kata <b>${esc(it.en)}</b>?`:`Apa bahasa Inggrisnya <b>${esc(it.id)}</b>?`,t);
+  box.insertAdjacentHTML('beforeend',`<div class="hero"><div class="w">${rev?esc(it.en):esc(it.id)}</div>${rev?spkBtn(it.en,'sm'):''}</div><div class="opts">${opts.map(o=>`<button class="opt">${esc(rev?o.id:o.en)}</button>`).join('')}</div>`);
+  bindSpk(box);
+  choose(box,opts,it,ok=>done(ok,ok?1:0,`${P(it.p)} ${esc(it.en)} = ${esc(it.id)}`,it.en));
+},
+// 7. lengkapi kalimat
+fill(box,t){
+  const it=pick(t.items),opts=shuffle([it,...distract(it,t.items,2)]),f=frame(t,it);
+  const html=f.replace('___','<span class="blank">&nbsp;</span>');
+  ins(box,'Lengkapi kalimatnya!',t);
+  box.insertAdjacentHTML('beforeend',`<div class="hero"><div class="p" style="font-size:90px">${P(it.p)}</div></div><div class="sent">${html}</div><div class="opts">${opts.map(o=>`<button class="opt">${esc(o.en)}</button>`).join('')}</div>`);
+  const full=f.replace(/<[^>]+>/g,'').replace('___',it.en);
+  choose(box,opts,it,ok=>{box.querySelector('.blank').textContent=it.en;done(ok,ok?1:0,esc(full),full)});
+},
+// 8. hitung
+count(box,t){
+  let src=t.items.filter(i=>isEmoji(i.p));if(!src.length)src=T.fruits.items.concat(T.animals.items);
+  const it=pick(src),max=[5,10,12][S.level],n=1+(Math.random()*max|0);
+  const opts=shuffle([n,...sample([...Array(Math.min(20,max+3)).keys()].map(x=>x+1).filter(x=>x!==n&&Math.abs(x-n)<=4),3)]);
+  ins(box,'Hitung! <i>How many?</i>',t);
+  box.insertAdjacentHTML('beforeend',`<div class="cnt">${Array(n).fill(P(it.p)).map(e=>`<span>${e}</span>`).join('')}</div><div class="opts">${opts.map(o=>`<button class="opt">${NUMW[o-1]}</button>`).join('')}</div>`);
+  const word=NUMW[n-1];
+  choose(box,opts,n,ok=>done(ok,ok?1:0,`${n} = ${word}`,word));
+},
+// 9. mana yang berbeda
+odd(box,t){
+  const others=TOPICS.filter(o=>o.k!==t.k&&o.k!=='days'&&o.k!=='numbers'&&!(t.k==='nature'&&o.k==='shapes')&&!(t.k==='shapes'&&o.k==='nature')&&!(t.k==='feelings'&&o.k==='opposites'));
+  const ot=pick(others),three=sample(t.items,3),tn=t.items.map(i=>i.en);
+  const odd=pick(ot.items.filter(i=>!tn.includes(i.en)));
+  const opts=shuffle([...three,odd]);
+  ins(box,'Mana yang berbeda kelompok?',t);
+  box.insertAdjacentHTML('beforeend',`<div class="opts odd">${opts.map(o=>`<button class="opt"><span class="pp">${P(o.p)}</span>${esc(o.en)}</button>`).join('')}</div>`);
+  choose(box,opts,odd,ok=>done(ok,ok?1:0,`${P(odd.p)} ${esc(odd.en)} termasuk ${esc(ot.n)}, yang lain ${esc(t.n)}`,odd.en));
+},
+// 10. susun huruf
+scramble(box,t){
+  const it=pick(itemsW(t,i=>isWord(i.en)&&i.en.length>=3&&i.en.length<=9)),w=it.en.toLowerCase();
+  let letters=[...w];do{letters=shuffle(letters)}while(letters.join('')===w&&w.length>1);
+  ins(box,'Susun huruf menjadi kata!',t);
+  box.insertAdjacentHTML('beforeend',`<div class="hero"><div class="p" style="font-size:90px">${P(it.p)}</div><div class="idw">${esc(it.id)}</div></div>`);
+  arrange(box,[...w],letters,'',it);
+},
+// 11. dengar lalu eja
+spell(box,t){
+  const it=pick(itemsW(t,i=>isWord(i.en)&&i.en.length>=3&&i.en.length<=8)),w=it.en.toLowerCase();
+  const extra=sample([...'abcdefghijklmnoprstuwy'].filter(c=>!w.includes(c)),3);
+  ins(box,'Dengarkan, lalu eja katanya!',t);
+  box.insertAdjacentHTML('beforeend',`<div class="hero"><div class="row"><div class="p" style="font-size:90px">${P(it.p)}</div>${spkBtn(it.en)}</div></div>`);
+  bindSpk(box);say(it.en);
+  arrange(box,[...w],shuffle([...w,...extra]),'',it);
+},
+// 12. susun kalimat
+sentence(box,t){
+  const s=pick(t.sents),words=s.en.split(' ');
+  let tl;do{tl=shuffle(words)}while(tl.join(' ')===s.en&&words.length>1);
+  ins(box,'Susun kata menjadi kalimat!',t);
+  box.insertAdjacentHTML('beforeend',`<div class="hero"><div style="font-size:64px;line-height:1.1">${s.e}</div><div class="idw">"${esc(s.id)}"</div></div>`);
+  arrange(box,words,tl,' ',null,s);
+},
+// 13. memory
+memory(box,t){
+  const n=S.level===0?4:6,its=sample(dedupe(t.items),Math.min(n,t.items.length));
+  const cards=shuffle(its.flatMap((it,k)=>[{k,pic:1,h:P(it.p)},{k,h:esc(it.en)}]));
+  ins(box,'Cari pasangan gambar dan katanya!',t);
+  box.insertAdjacentHTML('beforeend',`<div class="mem ${n>4?'six':''}">${cards.map((c,i)=>`<button class="mc" data-i="${i}"><div class="fa back">⭐</div><div class="fa front ${c.pic?'pic':''}">${c.h}</div></button>`).join('')}</div>`);
+  let open=[],lock=false,got=0,miss=0;
+  box.querySelectorAll('.mc').forEach(b=>b.onclick=()=>{
+    if(lock||b.classList.contains('up'))return;
+    const c=cards[b.dataset.i];sfx('flip');b.classList.add('up');open.push(b);
+    if(!c.pic)say(its[c.k].en);
+    if(open.length===2){
+      const [x,y]=open.map(e=>cards[e.dataset.i]);
+      if(x.k===y.k){open.forEach(e=>e.classList.add('got'));open=[];got++;later(()=>sfx('ok'),250);say(its[x.k].en);
+        if(got===its.length)later(()=>done(true,miss<=its.length?2:1,'Semua pasangan ketemu!'),700)}
+      else{lock=true;miss++;later(()=>{open.forEach(e=>e.classList.remove('up'));open=[];lock=false},900)}
+    }
+  });
+},
+// 14. hubungkan garis
+lines(box,t){
+  const n=[3,4,5][S.level],its=sample(dedupe(t.items),Math.min(n,t.items.length));
+  const mode=S.level===0?'pic':pick(S.level===1?['pic','pic','id']:['pic','id']);
+  const L=shuffle(its),Rr=shuffle(its);
+  ins(box,mode==='pic'?'Hubungkan gambar dengan kata yang cocok!':'Hubungkan kata dengan artinya!',t,'<div class="soft">Ketuk satu di kiri, lalu pasangannya di kanan.</div>');
+  box.insertAdjacentHTML('beforeend',`<div class="lines"><svg></svg><div class="col L">${L.map(i=>`<button class="ln ${mode==='pic'?'pic':''}" data-en="${esc(i.en)}">${mode==='pic'?P(i.p):esc(i.id)}</button>`).join('')}</div><div class="col R">${Rr.map(i=>`<button class="ln" data-en="${esc(i.en)}">${esc(i.en)}</button>`).join('')}</div></div>`);
+  const wrap=box.querySelector('.lines'),svg=wrap.querySelector('svg');let sel=null,pairs=[],miss=0;
+  const draw=()=>{const r=wrap.getBoundingClientRect();svg.innerHTML=pairs.map(([a,b],k)=>{const A=a.getBoundingClientRect(),B=b.getBoundingClientRect();
+    return `<line x1="${A.right-r.left+6}" y1="${A.top+A.height/2-r.top}" x2="${B.left-r.left-6}" y2="${B.top+B.height/2-r.top}" stroke="${BCOL[k%BCOL.length]}" stroke-width="7" stroke-linecap="round"/>`}).join('')};
+  ro=new ResizeObserver(draw);ro.observe(wrap);
+  wrap.querySelectorAll('.ln').forEach(b=>b.onclick=()=>{
+    if(b.classList.contains('done'))return;
+    const side=b.parentNode.classList.contains('L')?'L':'R';
+    if(side==='R')say(b.dataset.en);
+    if(!sel||sel.side===side){if(sel)sel.b.classList.remove('sel');sel={b,side};b.classList.add('sel');sfx('tap');return}
+    const a=side==='L'?b:sel.b,c=side==='L'?sel.b:b;
+    sel.b.classList.remove('sel');
+    if(a.dataset.en===c.dataset.en){a.classList.add('done');c.classList.add('done');pairs.push([a,c]);draw();sfx('ok');say(a.dataset.en);sel=null;
+      if(pairs.length===its.length)later(()=>done(true,miss<=1?2:1,'Semua garis terhubung!'),600)}
+    else{miss++;sfx('no');[a,c].forEach(e=>{e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')});sel=null}
+  });
+},
+// 15. kelompokkan
+sort(box,t){
+  const clash=a=>TOPICS.filter(o=>o.k!==a.k&&!['days'].includes(o.k)&&!o.items.some(i=>a.items.some(j=>j.en===i.en||j.p===i.p)));
+  const ot=pick(clash(t)),A=sample(t.items,3),B=sample(ot.items,3);
+  const queue=shuffle([...A,...B]);let i=0,miss=0;
+  const sides=shuffle([t,ot]);
+  ins(box,'Masukkan ke keranjang yang benar!',t);
+  box.insertAdjacentHTML('beforeend',`<div class="sortc"><div id="cur"></div><div class="baskets">${sides.map((s,k)=>`<button class="bk" data-k="${s.k}" style="--c:${s.col}"><div class="e">${s.ic}</div><b>${esc(s.n)}</b><small class="soft">${esc(s.id)}</small><div class="in"></div></button>`).join('')}</div></div>`);
+  const cur=box.querySelector('#cur');
+  const show=()=>{const it=queue[i];cur.innerHTML=`<div class="item"><div class="p">${P(it.p)}</div><b>${esc(it.en)}</b></div>`;say(it.en)};
+  show();
+  box.querySelectorAll('.bk').forEach(b=>b.onclick=()=>{
+    const it=queue[i];if(!it)return;
+    if(it.t===b.dataset.k){sfx('ok');b.querySelector('.in').innerHTML+=P(it.p);i++;
+      if(i>=queue.length){cur.innerHTML='';later(()=>done(true,miss<=1?2:1,'Semua sudah di keranjang yang benar!'),400)}else show()}
+    else{miss++;sfx('no');const c=cur.firstChild;c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')}
+  });
+},
+// 16. pecahkan balon
+balloon(box,t){
+  const pics=S.level===0,its=dedupe(t.items),need=S.level===2?4:3,dur=[10,8,6.5][S.level];
+  const targets=sample(its,Math.min(need,its.length));let ti=0,miss=0;
+  ins(box,'Pecahkan balon yang kamu dengar!',t);
+  box.insertAdjacentHTML('beforeend',`<div class="row" style="justify-content:center">${spkBtn('')}<div class="target" id="prog"></div></div><div class="sky" id="sky"></div>`);
+  const sky=box.querySelector('#sky'),prog=box.querySelector('#prog'),sp=box.querySelector('[data-w]');
+  const N=5,bal=[];
+  const lab=it=>pics?P(it.p):esc(it.en);
+  const setB=(b,it)=>{b.it=it;b.querySelector('.b').innerHTML=lab(it)};
+  for(let k=0;k<N;k++){
+    const b=document.createElement('button');b.className='bal';
+    b.style.left=`calc(${(k+.5)/N*100}% - 59px)`;b.style.animationDuration=(dur+(k%2)*1.2)+'s';b.style.animationDelay=(-k*dur/N*1.7%dur)+'s';
+    b.innerHTML=`<div class="b ${pics?'pic':''}" style="background:${BCOL[k]}"></div>`;
+    setB(b,pick(its));sky.appendChild(b);bal.push(b);
+    b.addEventListener('animationiteration',()=>{b.classList.remove('popd');setB(b,Math.random()<.4?targets[ti]||pick(its):pick(its))});
+    b.onclick=()=>{
+      if(b.classList.contains('popd')||!targets[ti])return;
+      if(b.it.en===targets[ti].en){
+        sfx('pop');const r=b.getBoundingClientRect(),s=sky.getBoundingClientRect();
+        const bm=document.createElement('div');bm.className='boom';bm.textContent='💥';bm.style.left=(r.left-s.left+30)+'px';bm.style.top=(r.top-s.top+30)+'px';sky.appendChild(bm);later(()=>bm.remove(),600);
+        b.classList.add('popd');ti++;upd();
+        if(ti>=targets.length){later(()=>done(true,miss<=1?2:1,'Semua balon pecah!'),500)}else later(()=>say(targets[ti].en),500);
+      }else{miss++;sfx('no');say(b.it.en)}
+    };
+  }
+  const upd=()=>{prog.innerHTML=targets.map((x,k)=>k<ti?'🎈':'⚪').join('');if(targets[ti])sp.dataset.w=targets[ti].en};
+  upd();bindSpk(box);later(()=>say(targets[0].en),400);
+  // pastikan balon target selalu ada di layar
+  const guard=()=>{if(!targets[ti]||!document.body.contains(sky))return;
+    const s=sky.getBoundingClientRect(),vis=bal.filter(b=>!b.classList.contains('popd'));
+    if(!vis.some(b=>{const r=b.getBoundingClientRect();return b.it.en===targets[ti].en&&r.top>s.top+20&&r.top<s.bottom-60})){
+      const low=vis.map(b=>[b,b.getBoundingClientRect().top]).filter(([b,y])=>y>s.bottom-40).sort((a,c)=>c[1]-a[1])[0];
+      if(low)setB(low[0],targets[ti]);}
+    later(guard,700)};
+  later(guard,700);
+},
+// 17. cari kata
+wordsearch(box,t){
+  const N=S.level===2?6:5,cand=shuffle(dedupe(itemsW(t,i=>isWord(i.en)&&i.en.length>=3&&i.en.length<=N)));
+  let grid,placed;
+  for(let attempt=0;attempt<50;attempt++){
+    grid=Array.from({length:N},()=>Array(N).fill(''));placed=[];
+    for(const it of cand){if(placed.length>=3)break;const w=it.en.toUpperCase();
+      for(let k=0;k<60;k++){const h=Math.random()<.5,r=Math.random()*(h?N:N-w.length+1)|0,c=Math.random()*(h?N-w.length+1:N)|0;
+        let fit=true;for(let j=0;j<w.length;j++){const g=grid[h?r:r+j][h?c+j:c];if(g&&g!==w[j]){fit=false;break}}
+        if(fit){const cells=[];for(let j=0;j<w.length;j++){const rr=h?r:r+j,cc=h?c+j:c;grid[rr][cc]=w[j];cells.push(rr*N+cc)}placed.push({it,w,cells,f:0});break}}}
+    if(placed.length>=Math.min(3,cand.length))break;
+  }
+  const AB='ABCDEFGHIJKLMNOPRSTUWY';
+  for(const row of grid)for(let c=0;c<N;c++)if(!row[c])row[c]=pick([...AB]);
+  ins(box,'Cari kata yang tersembunyi!',t,'<div class="soft">Ketuk huruf pertama, lalu huruf terakhir. Kata bisa mendatar → atau menurun ↓.</div>');
+  box.insertAdjacentHTML('beforeend',`<div class="wsw"><div class="ws" style="grid-template-columns:repeat(${N},auto)">${grid.flat().map((ch,i)=>`<button data-i="${i}">${ch}</button>`).join('')}</div><div class="wl">${placed.map((p,k)=>`<div data-k="${k}"><span>${P(p.it.p)}</span>${esc(p.it.en)}</div>`).join('')}</div></div>`);
+  const btn=[...box.querySelectorAll('.ws button')];let a=null,found=0,miss=0;
+  btn.forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i;
+    if(a===null){a=i;b.classList.add('s');sfx('tap');return}
+    if(a===i){b.classList.remove('s');a=null;return}
+    const r1=a/N|0,c1=a%N,r2=i/N|0,c2=i%N;let cells=[];
+    if(r1===r2){const s=Math.min(c1,c2),e=Math.max(c1,c2);for(let c=s;c<=e;c++)cells.push(r1*N+c)}
+    else if(c1===c2){const s=Math.min(r1,r2),e=Math.max(r1,r2);for(let r=s;r<=e;r++)cells.push(r*N+c1)}
+    const hit=placed.find(p=>!p.f&&p.cells.join()===cells.join());
+    btn[a].classList.remove('s');a=null;
+    if(hit){hit.f=1;found++;const col=BCOL[found%BCOL.length];hit.cells.forEach(c=>{btn[c].style.background=col;btn[c].style.color='#fff'});
+      box.querySelector(`.wl [data-k="${placed.indexOf(hit)}"]`).classList.add('f');sfx('ok');say(hit.it.en);
+      if(found===placed.length)later(()=>done(true,miss<=2?2:1,'Semua kata ketemu!'),600)}
+    else{miss++;sfx('no');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}
+  });
+},
+// 18. urutkan
+order(box,t){
+  let seq;
+  if(t.k==='days'){const s=Math.random()*7|0,n=[4,5,5][S.level];seq=[...Array(n)].map((_,k)=>T.days.items[(s+k)%7])}
+  else{const n=[4,5,5][S.level],max=[10,15,20][S.level],s=Math.random()*(max-n+1)|0;seq=T.numbers.items.slice(s,s+n)}
+  const tl=shuffle(seq);let k=0,miss=0;
+  ins(box,t.k==='days'?'Urutkan nama hari, mulai dari yang paling awal!':'Urutkan angka dari yang paling kecil!',t);
+  box.insertAdjacentHTML('beforeend',`<div class="slots words">${seq.map(()=>`<div class="slot"></div>`).join('')}</div><div class="tiles words">${tl.map((x,i)=>`<button class="tile" data-i="${i}">${esc(x.en)}</button>`).join('')}</div>${S.level===0?`<p class="soft" style="text-align:center">Petunjuk: ${seq.map(x=>P(x.p)).join(' ')}</p>`:''}`);
+  const slots=box.querySelectorAll('.slot');
+  box.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{
+    const x=tl[b.dataset.i];
+    if(x===seq[k]){slots[k].textContent=x.en;slots[k].classList.add('f');b.classList.add('used');k++;sfx('tap');say(x.en);
+      if(k===seq.length){box.querySelector('.slots').classList.add('good');later(()=>done(true,miss<=1?2:1,seq.map(x=>x.en).join(', ')),600)}}
+    else{miss++;sfx('no');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}
+  });
+},
+};
+function dedupe(a){const s=new Set();return a.filter(i=>{const k=i.en.toLowerCase();if(s.has(k))return false;s.add(k);return true})}
+// susun huruf / kata
+function arrange(box,answer,tiles,joiner,it,sent){
+  box.insertAdjacentHTML('beforeend',`<div class="slots ${joiner?'words':''}">${answer.map(()=>`<button class="slot"></button>`).join('')}</div><div class="tiles ${joiner?'words':''}">${tiles.map((x,i)=>`<button class="tile" data-i="${i}">${esc(x)}</button>`).join('')}</div>`);
+  const slots=[...box.querySelectorAll('.slot')],tb=[...box.querySelectorAll('.tile')],fill=Array(answer.length).fill(null);let tries=0,over=false;
+  const target=answer.join(joiner),speak=sent?sent.en:it.en;
+  const check=()=>{
+    if(fill.some(x=>x===null))return;
+    const got=fill.map(i=>tiles[i]).join(joiner);
+    if(got===target){over=true;box.querySelector('.slots').classList.add('good');done(true,1,sent?esc(sent.en):`${P(it.p)} ${esc(it.en)} = ${esc(it.id)}`,speak)}
+    else{tries++;const sl=box.querySelector('.slots');sl.classList.remove('shake');void sl.offsetWidth;sl.classList.add('shake');sfx('no');
+      if(tries>=2){over=true;slots.forEach((s,k)=>{s.textContent=answer[k];s.classList.add('f')});done(false,0,esc(target),speak)}
+      else later(()=>{fill.forEach((x,k)=>{if(x!==null&&tiles[x]!==answer[k]){tb[x].classList.remove('used');fill[k]=null;slots[k].textContent='';slots[k].classList.remove('f')}})},500)}
+  };
+  tb.forEach((b,i)=>b.onclick=()=>{if(over||b.classList.contains('used'))return;const k=fill.indexOf(null);if(k<0)return;
+    fill[k]=i;slots[k].textContent=tiles[i];slots[k].classList.add('f');b.classList.add('used');sfx('tap');if(joiner)say(tiles[i].replace(/[.,?!]/g,''));check()});
+  slots.forEach((s,k)=>s.onclick=()=>{if(over||fill[k]===null)return;tb[fill[k]].classList.remove('used');fill[k]=null;s.textContent='';s.classList.remove('f')});
+}
+
+// ---------- hasil, stiker, laporan ----------
+function confetti(){const e='⭐🎉✨🌟🎈💫';for(let i=0;i<28;i++){const d=document.createElement('div');d.className='conf';d.textContent=e[Math.random()*e.length|0]||'⭐';d.textContent=[...e][Math.random()*[...e].length|0];d.style.left=Math.random()*100+'vw';d.style.animationDuration=(1.8+Math.random()*1.8)+'s';d.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),4500)}}
+function canPick(){return Math.floor(avail()/PER)>0&&S.stickers.length<STICKERS.length}
+function result(){
+  const n=R.qs.length,ok=R.ok;
+  const msg=ok>=n-1?'Luar biasa! 🏆':ok>=n*.7?'Hebat sekali! 🎉':ok>=n/2?'Bagus! Terus berlatih ya! 💪':'Ayo coba lagi, pasti bisa! 🌈';
+  app.innerHTML=`<div class="card res"><div class="bigstar">⭐</div><h2>${msg}</h2>
+   <p style="font-size:24px;margin:4px 0">Benar <b>${ok}</b> dari ${n} soal · dapat <b>${R.stars}</b> bintang</p>
+   <div class="meter" style="max-width:420px;margin:12px auto;background:var(--cream)"><i style="width:${(avail()%PER)/PER*100}%"></i></div>
+   <p class="soft" style="margin:0">${canPick()?'Kamu bisa memilih stiker baru! 🎁':`${PER-avail()%PER} bintang lagi untuk stiker baru`}</p>
+   <div id="pk"></div>
+   <div class="row" style="justify-content:center;margin-top:18px"><button class="big" id="again">🔁 Main Lagi</button>${R.tk!=='mix'?`<button class="big blue" id="lrn">📖 Belajar Kata</button>`:''}<button class="big white" id="hm">🏠 Beranda</button></div></div>`;
+  sfx('win');confetti();say(ok>=n*.7?'Great job! You are a star!':'Good try! Keep practicing!');
+  $('#again').onclick=()=>startRound(R.tk);
+  $('#hm').onclick=()=>go({s:'home'});
+  if($('#lrn'))$('#lrn').onclick=()=>go({s:'learn',t:R.tk});
+  if(canPick())showPick($('#pk'));
+}
+function showPick(el){
+  const free=STICKERS.filter(s=>!S.stickers.includes(s)),ch=sample(free,Math.min(3,free.length));
+  el.innerHTML=`<h2 style="margin-top:16px">🎁 Pilih satu stiker!</h2><div class="pick">${ch.map(s=>`<button>${s}</button>`).join('')}</div>`;
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{S.stickers.push(b.textContent);S.spent+=PER;save();sfx('win');confetti();
+    el.innerHTML=`<h2 style="margin-top:16px">Stiker baru: <span style="font-size:60px">${b.textContent}</span></h2>`;
+    if(canPick()){const more=document.createElement('div');el.appendChild(more);showPick(more)}});
+}
+function album(){
+  app.innerHTML=`<div class="qtop"><button class="x" id="back">←</button><h2 style="margin:0;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.2)">📒 Album Stiker</h2></div>
+  <div class="card"><p style="margin:0 0 14px">Kamu punya <b>${S.stickers.length}</b> dari ${STICKERS.length} stiker. Setiap ${PER} bintang = 1 stiker baru.</p>
+  <div id="pk"></div>
+  <div class="album">${STICKERS.map(s=>`<div class="stk ${S.stickers.includes(s)?'got':'no'}">${S.stickers.includes(s)?s:'?'}</div>`).join('')}</div></div>`;
+  $('#back').onclick=()=>go({s:'home'});
+  if(canPick())showPick($('#pk'));
+}
+function report(){
+  const rows=TOPICS.map(t=>{const s=S.stat[t.k]||{a:0,c:0},p=s.a?Math.round(s.c/s.a*100):0;
+    return `<tr><td>${t.ic} ${esc(t.n)} <span class="soft">(${esc(t.id)})</span></td><td>${s.a}</td><td>${s.a?p+'%':'–'}</td><td><div class="bar"><i style="width:${p}%"></i></div></td><td>⭐ ${S.tstars[t.k]||0}</td></tr>`}).join('');
+  app.innerHTML=`<div class="qtop"><button class="x" id="back">←</button><h2 style="margin:0;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.2)">👩 Untuk Orang Tua</h2></div>
+  <div class="card"><p style="margin-top:0">Total bintang <b>${S.stars}</b> · stiker <b>${S.stickers.length}</b> · ronde selesai <b>${S.rounds}</b>. Data tersimpan di perangkat ini saja.</p>
+  <div style="overflow-x:auto"><table class="rep"><tr><th>Tema</th><th>Soal</th><th>Benar</th><th></th><th>Bintang</th></tr>${rows}</table></div>
+  <p class="soft">Tingkat: 🌱 Mudah (pilih gambar, dengar, benar/salah, memori, huruf hilang, hubungkan 3 garis, balon bergambar) · 🌿 Sedang (+ susun huruf, terjemahan, lengkapi kalimat, mana yang berbeda, kelompokkan) · 🌳 Sulit (+ eja dari suara, susun kalimat, cari kata, balon cepat).</p>
+  <p class="soft">Suara memakai suara bahasa Inggris bawaan iPad. Kalau tidak bersuara, matikan mode senyap dan naikkan volume.</p>
+  <button class="big white" id="reset">🗑️ Hapus semua kemajuan</button></div>`;
+  $('#back').onclick=()=>go({s:'home'});
+  let armed=false;$('#reset').onclick=e=>{if(!armed){armed=true;e.target.textContent='Ketuk sekali lagi untuk menghapus';return}
+    S={stars:0,spent:0,stickers:[],level:S.level,stat:{},tstars:{},rounds:0};save();go({s:'home'})};
+}
+window.__T={T,Q,setLevel:l=>{S.level=l},done:(...a)=>done(...a),reset:()=>{clearTimers();R.finished=false}};
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
