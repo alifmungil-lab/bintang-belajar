@@ -179,14 +179,14 @@ function head(){$('#starN').textContent=avail();$('#stkN').textContent=S.sticker
 let actx=null;
 // ---------- musik latar (dibuat langsung oleh aplikasi, tanpa file) ----------
 const MUS={name:null,timer:null,bus:null,next:0,step:0,vol:.5};
-try{const m=JSON.parse(localStorage.getItem('bintang-musik')||'{}');MUS.want=m.name||null;MUS.vol=m.vol??.5}catch(e){}
-const MSTYLES={kotak:'🎶 Kotak musik',piano:'🎹 Piano lembut',hujan:'🌧️ Suara hujan'};
+try{const m=JSON.parse(localStorage.getItem('bintang-musik')||'{}');MUS.want=MSTYLES[m.name]?m.name:(m.name?'marimba':null);MUS.vol=m.vol??.5}catch(e){}
+const MSTYLES={marimba:'🥁 Marimba ceria',lofi:'🎧 Irama belajar',kotak:'🎶 Kotak musik'};
 const NOTE=n=>440*2**((n-69)/12);
 const CHORDS=[[60,64,67],[57,60,64],[53,57,60],[55,59,62]]; // C Am F G
 const PENTA=[72,74,76,79,81,84];
 function ctx(){actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();return actx}
 function musBus(){const c=ctx();if(MUS.bus)return MUS.bus;
-  const out=c.createGain();out.gain.value=MUS.vol*.35;
+  const out=c.createGain();out.gain.value=MUS.vol*.6;
   const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;
   const dl=c.createDelay();dl.delayTime.value=.42;const fb=c.createGain();fb.gain.value=.35;const wet=c.createGain();wet.gain.value=.3;
   lp.connect(out);lp.connect(dl);dl.connect(fb).connect(dl);dl.connect(wet).connect(out);out.connect(c.destination);
@@ -196,19 +196,39 @@ function pad(f,t,dur,vol){const c=actx,o=c.createOscillator(),g=c.createGain();o
 let rainBuf=null;
 function rain(){const c=actx;if(!rainBuf){rainBuf=c.createBuffer(1,c.sampleRate*4,c.sampleRate);const d=rainBuf.getChannelData(0);let b=0;for(let i=0;i<d.length;i++){b=.97*b+.03*(Math.random()*2-1);d[i]=b*3+(Math.random()<.0007?(Math.random()-.5)*.8:0)}}
   const s=c.createBufferSource();s.buffer=rainBuf;s.loop=true;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=900;f.Q.value=.6;const g=c.createGain();g.gain.value=.9;s.connect(f).connect(g).connect(MUS.bus.in);s.start();MUS.src=s}
-function tick(){const c=actx;const beat=MUS.name==='piano'?.75:.5;
-  while(MUS.next<c.currentTime+.6){const t=MUS.next,st=MUS.step,ch=CHORDS[Math.floor(st/8)%4];
-    if(MUS.name==='kotak'){if(st%8===0)ch.forEach(n=>pad(NOTE(n-12),t,beat*8,.05));
-      if(Math.random()<.7)tone(NOTE(PENTA[Math.random()*PENTA.length|0]),t,1.6,.09,'sine');}
-    else if(MUS.name==='piano'){if(st%8===0)tone(NOTE(ch[0]-12),t,4,.12,'triangle');
-      if(st%2===0)tone(NOTE(ch[(st/2)%3]),t,2.2,.07,'triangle');
-      if(st%4===3&&Math.random()<.6)tone(NOTE(ch[Math.random()*3|0]+12),t,2,.05,'sine');}
+function noise(t,dur,vol,freq){const c=actx;if(!MUS.nb){MUS.nb=c.createBuffer(1,c.sampleRate*.3,c.sampleRate);const d=MUS.nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=MUS.nb;f.type='highpass';f.frequency.value=freq;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0005,t+dur);s.connect(f).connect(g).connect(MUS.bus.in);s.start(t);s.stop(t+dur+.02)}
+function kick(t,vol){const c=actx,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(45,t+.15);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0005,t+.25);o.connect(g).connect(MUS.bus.out);o.start(t);o.stop(t+.3)}
+function mar(f,t,vol){tone(f,t,.35,vol,'sine');tone(f*4,t,.08,vol*.25,'sine')}
+// pola melodi ceria (tangga nada pentatonik), berganti tiap 2 birama
+const MEL=[[0,2,4,2,0,4,5,4],[4,5,4,2,0,2,4,-1],[5,4,2,4,5,7,5,4],[2,0,2,4,2,0,-1,-1]];
+const SC=[60,62,64,67,69,72,74,76];
+const PROG=[[60,64,67],[57,60,64],[53,57,60],[55,59,62]];
+function tick(){const c=actx,beat=MUS.name==='lofi'?60/84/2:MUS.name==='marimba'?60/104/2:60/92/2; // per 1/8 not
+  while(MUS.next<c.currentTime+.6){const t=MUS.next,st=MUS.step,bar=Math.floor(st/8),ch=PROG[bar%4],pos=st%8;
+    if(MUS.name==='marimba'){
+      const n=MEL[Math.floor(st/16)%4][pos]; if(n>=0) mar(NOTE(SC[n]),t,.12);
+      if(pos===0||pos===4) tone(NOTE(ch[0]-24),t,.5,.16,'triangle');
+      if(pos===2||pos===6) ch.forEach(x=>tone(NOTE(x),t,.25,.035,'triangle'));
+      if(pos%2===1) noise(t,.04,.05,7000);
+    } else if(MUS.name==='lofi'){
+      if(pos===0||pos===5) kick(t,.35);
+      if(pos===2||pos===6) noise(t,.12,.08,2500);
+      noise(t,.03,.03,8000);
+      if(pos===0) ch.forEach(x=>pad(NOTE(x),t,beat*8,.045));
+      if(pos===0) tone(NOTE(ch[0]-24),t,beat*3,.18,'sine');
+      if(pos===4) tone(NOTE(ch[2]-24),t,beat*3,.14,'sine');
+      if(pos===3&&bar%2===1) tone(NOTE(ch[1]+12),t,.6,.05,'triangle');
+    } else { // kotak musik, lebih lincah
+      const n=MEL[(Math.floor(st/16)+1)%4][pos]; if(n>=0) tone(NOTE(SC[n]+12),t,1,.08,'sine');
+      if(pos===0) ch.forEach(x=>pad(NOTE(x-12),t,beat*8,.04));
+    }
     MUS.next+=beat;MUS.step++}
 }
 function musPlay(name){musStop();if(!name){MUS.want=null;musSave();musUI();return}
   try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
-  try{ctx();musBus();MUS.name=name;MUS.want=name;MUS.bus.out.gain.setTargetAtTime(MUS.vol*.35,actx.currentTime,.3);
-    if(name==='hujan')rain();else{MUS.next=actx.currentTime+.1;MUS.step=0;MUS.timer=setInterval(tick,150);tick()}}catch(e){}
+  try{ctx();musBus();MUS.name=name;MUS.want=name;MUS.bus.out.gain.setTargetAtTime(MUS.vol*.6,actx.currentTime,.3);
+    {MUS.next=actx.currentTime+.1;MUS.step=0;MUS.timer=setInterval(tick,150);tick()}}catch(e){}
   musSave();musUI()}
 function musStop(){clearInterval(MUS.timer);MUS.timer=null;try{MUS.src?.stop()}catch(e){}MUS.src=null;MUS.name=null}
 function musSave(){try{localStorage.setItem('bintang-musik',JSON.stringify({name:MUS.want,vol:MUS.vol}))}catch(e){}}
@@ -218,7 +238,7 @@ function musPop(){let p=$('#muspop');if(p){p.remove();$('#musBtn').setAttribute(
   p.innerHTML=`<h3>Musik latar</h3>${[['','🔇 Mati'],...Object.entries(MSTYLES)].map(([k,n])=>`<button class="m" data-mus="${k}">${n}</button>`).join('')}<label>🔈<input type="range" id="musVol" min="0" max="1" step="0.05" value="${MUS.vol}" aria-label="Volume musik">🔊</label>`;
   document.body.appendChild(p);$('#musBtn').setAttribute('aria-expanded','true');
   p.querySelectorAll('[data-mus]').forEach(b=>b.onclick=()=>musPlay(b.dataset.mus||null));
-  $('#musVol').oninput=e=>{MUS.vol=+e.target.value;if(MUS.bus)MUS.bus.out.gain.setTargetAtTime(MUS.vol*.35,actx.currentTime,.1);musSave()};
+  $('#musVol').oninput=e=>{MUS.vol=+e.target.value;if(MUS.bus)MUS.bus.out.gain.setTargetAtTime(MUS.vol*.6,actx.currentTime,.1);musSave()};
   musUI()}
 // iPad hanya mengizinkan suara setelah layar disentuh: nyalakan lagi musik pilihan terakhir pada sentuhan pertama
 addEventListener('pointerdown',function first(){if(MUS.want&&!MUS.name)musPlay(MUS.want);removeEventListener('pointerdown',first)},{once:false});
