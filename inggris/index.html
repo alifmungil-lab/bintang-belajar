@@ -167,12 +167,21 @@ h2{margin:0 0 8px;font-size:26px;line-height:1.15}
 table.rep{width:100%;border-collapse:collapse;font-size:17px}
 table.rep td,table.rep th{padding:6px 8px;border-bottom:2px solid var(--cream);text-align:left}
 .bar{height:12px;background:var(--cream);border-radius:99px;overflow:hidden;min-width:80px}.bar i{display:block;height:100%;background:var(--green)}
+/* musik */
+.muspop{position:fixed;top:calc(70px + env(safe-area-inset-top));right:16px;z-index:30;background:var(--card);border-radius:22px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);width:min(340px,calc(100vw - 32px))}
+.muspop h3{margin:0 0 6px;font-size:20px}
+.muspop .ml{max-height:min(55vh,420px);overflow-y:auto}
+.muspop button.m{display:flex;width:100%;gap:10px;align-items:center;text-align:left;padding:6px 12px;margin-top:6px;background:var(--cream);font-size:17px;font-weight:600;border:3px solid transparent;line-height:1.2}
+.muspop button.m[aria-pressed=true]{border-color:var(--blue);background:#e3efff}
+.muspop label{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:16px}
+.muspop input{flex:1;accent-color:var(--blue);height:32px}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}.bal{animation-duration:9s!important}}
 </style>
 </head>
 <body>
 <header>
   <h1>⭐ English Fun</h1>
+  <button class="pill" id="musBtn" aria-label="Musik latar">🎵 <span id="musN">Mati</span></button>
   <div class="pill" title="Bintang">⭐ <span id="starN">0</span></div>
   <button class="pill" id="albumBtn" title="Album stiker">📒 <span id="stkN">0</span></button>
 </header>
@@ -720,6 +729,63 @@ function report(){
   let armed=false;$('#reset').onclick=e=>{if(!armed){armed=true;e.target.textContent='Ketuk sekali lagi untuk menghapus';return}
     S={stars:0,spent:0,stickers:[],level:S.level,stat:{},tstars:{},rounds:0};save();go({s:'home'})};
 }
+// ---------- musik latar: melodi lagu anak berbahasa Inggris (lagu rakyat, bebas hak cipta) ----------
+// notasi: nada+oktaf:ketukan  (R = diam)
+const SONGS={
+ twinkle:{n:'⭐ Twinkle Twinkle Little Star',bpm:100,m:'C4 C4 G4 G4 A4 A4 G4:2 F4 F4 E4 E4 D4 D4 C4:2 G4 G4 F4 F4 E4 E4 D4:2 G4 G4 F4 F4 E4 E4 D4:2 C4 C4 G4 G4 A4 A4 G4:2 F4 F4 E4 E4 D4 D4 C4:2'},
+ mary:{n:'🐑 Mary Had a Little Lamb',bpm:108,m:'E4 D4 C4 D4 E4 E4 E4:2 D4 D4 D4:2 E4 G4 G4:2 E4 D4 C4 D4 E4 E4 E4 E4 D4 D4 E4 D4 C4:4'},
+ macdonald:{n:'🐄 Old MacDonald Had a Farm',bpm:112,m:'C4 C4 C4 G3 A3 A3 G3:2 E4 E4 D4 D4 C4:3 G3 C4 C4 C4 G3 A3 A3 G3:2 E4 E4 D4 D4 C4:3 G3:.5 G3:.5 C4 C4 C4 G3:.5 G3:.5 C4 C4 C4:2 C4:.5 C4:.5 C4 C4:.5 C4:.5 C4 C4:.5 C4:.5 C4:.5 C4:.5 C4 C4 C4 C4 C4 G3 A3 A3 G3:2 E4 E4 D4 D4 C4:4'},
+ rowboat:{n:'🚣 Row, Row, Row Your Boat',bpm:96,m:'C4:1.5 C4:1.5 C4 D4:.5 E4:1.5 E4 D4:.5 E4 F4:.5 G4:3 C5:.5 C5:.5 C5:.5 G4:.5 G4:.5 G4:.5 E4:.5 E4:.5 E4:.5 C4:.5 C4:.5 C4:.5 G4 F4:.5 E4 D4:.5 C4:3'},
+ london:{n:'🌉 London Bridge Is Falling Down',bpm:108,m:'G4:1.5 A4:.5 G4 F4 E4 F4 G4:2 D4 E4 F4:2 E4 F4 G4:2 G4:1.5 A4:.5 G4 F4 E4 F4 G4:2 D4:2 G4:2 E4 C4:3'},
+ jacques:{n:'🔔 Are You Sleeping, Brother John',bpm:104,m:'C4 D4 E4 C4 C4 D4 E4 C4 E4 F4 G4:2 E4 F4 G4:2 G4:.5 A4:.5 G4:.5 F4:.5 E4 C4 G4:.5 A4:.5 G4:.5 F4:.5 E4 C4 C4 G3 C4:2 C4 G3 C4:2'},
+ yankee:{n:'🎩 Yankee Doodle',bpm:116,m:'C4 C4 D4 E4 C4 E4 D4 G3 C4 C4 D4 E4 C4:2 B3:2 C4 C4 D4 E4 F4 E4 D4 C4 B3 G3 A3 B3 C4:2 C4:2'},
+ bingo:{n:'🐕 Bingo',bpm:112,m:'G3 C4 C4 G3 G3 A3 A3 G3 G3 C4 C4 D4 D4 E4:2 C4 E4:1.5 E4:.5 F4 F4 F4:2 D4:1.5 D4:.5 E4 E4 E4:2 C4:1.5 C4:.5 D4 D4 D4 C4 B3 G3 A3 B3 C4:2 C4'}
+};
+const NI={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const midi=s=>12*(+s.slice(-1)+1)+NI[s[0]]+(s[1]==='#'?1:0);
+for(const k in SONGS)SONGS[k].notes=SONGS[k].m.split(' ').map(t=>{const [n,d]=t.split(':');return {m:n==='R'?null:midi(n)+12,d:+(d||1)}});
+const MUS={want:'all',vol:.4,on:false,timer:null,bus:null,song:null,i:0,t:0,order:[]};
+try{const m=JSON.parse(localStorage.getItem('english-musik')||'null');if(m){MUS.want=m.want;MUS.vol=m.vol??.4}}catch(e){}
+const hz=m=>440*2**((m-69)/12);
+function musBus(){const c=ac();if(MUS.bus)return MUS.bus;
+  const out=c.createGain();out.gain.value=MUS.vol*.5;
+  const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;
+  const dl=c.createDelay();dl.delayTime.value=.33;const fb=c.createGain();fb.gain.value=.25;const wet=c.createGain();wet.gain.value=.22;
+  lp.connect(out);lp.connect(dl);dl.connect(fb).connect(dl);dl.connect(wet).connect(out);out.connect(c.destination);
+  MUS.bus={in:lp,out};return MUS.bus}
+function bell(f,t,dur,v){const c=actx;[[1,'sine',v],[2,'triangle',v*.18],[3.99,'sine',v*.06]].forEach(([mul,type,vol])=>{const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f*mul;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0005,t+Math.min(1.6,dur+.5));o.connect(g).connect(MUS.bus.in);o.start(t);o.stop(t+1.7)})}
+function bass(f,t,dur,v){const c=actx,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.exponentialRampToValueAtTime(.0005,t+dur);o.connect(g).connect(MUS.bus.in);o.start(t);o.stop(t+dur+.05)}
+const CH=m=>{const p=((m%12)+12)%12;return [0,4,7].includes(p)?48:[5,9].includes(p)?53:43}; // C, F, G
+function nextSong(){if(MUS.want!=='all')return MUS.want;if(!MUS.order.length)MUS.order=shuffle(Object.keys(SONGS));return MUS.order.shift()}
+function musTick(){const c=actx;if(!c)return;
+  // kecilkan musik saat suara bahasa Inggris berbicara
+  const talk=window.speechSynthesis&&speechSynthesis.speaking;MUS.bus.out.gain.setTargetAtTime(MUS.vol*(talk?.18:.5),c.currentTime,.15);
+  while(MUS.t<c.currentTime+.6){
+    const s=SONGS[MUS.song],b=60/s.bpm;
+    if(MUS.i>=s.notes.length){MUS.song=nextSong();MUS.i=0;MUS.beat=0;MUS.t+=b*2;continue}
+    const n=s.notes[MUS.i++];
+    if(n.m!=null){bell(hz(n.m),MUS.t,n.d*b,.16);if(MUS.beat%2===0)bass(hz(CH(n.m)),MUS.t,b*1.8,.07)}
+    MUS.beat+=n.d;MUS.t+=n.d*b;
+  }}
+function musPlay(want){musStop();MUS.want=want;musSave();
+  if(want){try{ac();musBus();MUS.song=want==='all'?nextSong():want;MUS.i=0;MUS.beat=0;MUS.t=actx.currentTime+.15;MUS.on=true;musTick();MUS.timer=setInterval(musTick,200)}catch(e){}}
+  musUI()}
+function musStop(){clearInterval(MUS.timer);MUS.timer=null;MUS.on=false;if(MUS.bus){const o=MUS.bus.out;o.gain.setTargetAtTime(0,actx.currentTime,.05);o.disconnect&&setTimeout(()=>{try{o.disconnect()}catch(e){}},300);MUS.bus=null}}
+function musSave(){try{localStorage.setItem('english-musik',JSON.stringify({want:MUS.want,vol:MUS.vol}))}catch(e){}}
+function musUI(){$('#musN').textContent=MUS.on?'Nyala':'Mati';const p=$('#muspop');if(p)p.querySelectorAll('[data-mus]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.mus||null)===(MUS.on?MUS.want:null))))}
+function musPop(){let p=$('#muspop');if(p){p.remove();return}
+  p=document.createElement('div');p.className='muspop';p.id='muspop';
+  p.innerHTML=`<h3>🎵 Lagu latar</h3><div class="ml">${[['','🔇 Mati'],['all','🔁 Semua lagu bergantian'],...Object.entries(SONGS).map(([k,s])=>[k,s.n])].map(([k,n])=>`<button class="m" data-mus="${k}">${n}</button>`).join('')}</div><label>🔈<input type="range" id="musVol" min="0.05" max="1" step="0.05" value="${MUS.vol}" aria-label="Volume musik">🔊</label><p class="soft" style="margin:6px 0 0;font-size:14px">Musik otomatis mengecil saat kata dibacakan.</p>`;
+  document.body.appendChild(p);
+  p.querySelectorAll('[data-mus]').forEach(b=>b.onclick=()=>musPlay(b.dataset.mus||null));
+  $('#musVol').oninput=e=>{MUS.vol=+e.target.value;musSave()};
+  musUI()}
+$('#musBtn').onclick=e=>{e.stopPropagation();musPop()};
+document.addEventListener('pointerdown',e=>{const p=$('#muspop');if(p&&!p.contains(e.target)&&!e.target.closest('#musBtn'))p.remove()});
+// iPad baru mengizinkan suara setelah layar disentuh
+addEventListener('pointerdown',function first(){removeEventListener('pointerdown',first);if(MUS.want&&!MUS.on)musPlay(MUS.want)});
+musUI();
 window.__T={T,Q,setLevel:l=>{S.level=l},done:(...a)=>done(...a),reset:()=>{clearTimers();R.finished=false}};
 render();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
