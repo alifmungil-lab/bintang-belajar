@@ -11,7 +11,7 @@ on:
         description: 'anak atau ortu'
         default: 'ortu'
 env:
-  HARI: '6,0'      # hari berlaku: 0=Minggu 1=Senin ... 6=Sabtu
+  HARI: '0,1,2,3,4,5,6'  # hari berlaku: 0=Minggu 1=Senin ... 6=Sabtu
   TARGET: '1'      # jumlah latihan minimal per hari
 jobs:
   cek:
