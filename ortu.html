@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pantau Bintang">
+<meta name="theme-color" content="#2b7de9">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Pantau Bintang Belajar</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#2b7de9,#14213d);--card:light-dark(#fffdf6,#26304f);--ink:light-dark(#2b2340,#f4f1ff);--soft:light-dark(#6b6280,#b9b4d6);--line:light-dark(#efe3bf,#3b4373);--green:#1fa95b;--coral:#ff5a5f;--blue:#2b7de9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Baloo 2",system-ui,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{max-width:860px;margin:auto;padding:16px 16px 40px}
+h1{color:#fff;font-size:34px;line-height:1.05;margin:10px 0 16px}
+.card{background:var(--card);border-radius:24px;padding:20px;margin-bottom:16px;box-shadow:0 5px 0 rgba(0,0,0,.15)}
+h2{margin:0 0 6px;font-size:24px;line-height:1.15}
+.big{font:inherit;font-weight:800;font-size:19px;border:0;border-radius:16px;padding:10px 20px;min-height:48px;background:var(--blue);color:#fff;cursor:pointer}
+.big.alt{background:light-dark(#e8f1ff,#1f3f73);color:var(--ink)}
+.status{display:flex;gap:16px;align-items:center}
+.status .dot{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:44px;flex:none}
+.status b{font-size:26px;line-height:1.1;display:block}
+.small{color:var(--soft);font-size:15px}
+ul{padding-left:20px;margin:8px 0}li{margin:4px 0}
+code,.kode{font-family:ui-monospace,monospace;background:light-dark(#fff3cf,#343c6a);padding:2px 8px;border-radius:8px;overflow-wrap:anywhere}
+.kode{font-size:24px;display:inline-block;padding:6px 14px;margin:6px 0}
+ol{padding-left:22px}ol li{margin:8px 0}
+input{font:inherit;font-size:18px;padding:10px 14px;border-radius:14px;border:3px solid var(--line);background:light-dark(#fff,#14213d);color:var(--ink);flex:1 1 220px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button:focus-visible,input:focus-visible{outline:4px solid #ffc93c;outline-offset:2px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+  <h1>Pantau Bintang Belajar</h1>
+  <section class="card" id="today"><div class="status"><div class="dot" style="background:var(--line)">…</div><div><b>Memuat…</b></div></div></section>
+  <section class="card" id="setup"></section>
+  <p class="small" style="color:#fff">Kabar latihan dari ntfy hanya tersimpan sekitar 12 jam. Riwayat lengkap ada di aplikasi ntfy di tablet ini dan di menu “Laporan untuk orang tua” pada aplikasi anak.</p>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s), LS='pantau-kode';
+let kode=''; try{kode=localStorage.getItem(LS)||''}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function baru(){const a='abcdefghjkmnpqrstuvwxyz23456789';let s='bb-';const r=crypto.getRandomValues(new Uint8Array(14));r.forEach((x,i)=>{s+=a[x%a.length];if(i===6)s+='-'});return s}
+function simpan(k){kode=k;try{localStorage.setItem(LS,k)}catch(e){}render()}
+function setup(){
+  if(!kode){
+    $('#setup').innerHTML=`<h2>Mulai di sini</h2><p>Buat kode keluarga sekali saja. Kode ini menghubungkan iPad anak dengan tablet ini, jadi jangan dibagikan ke orang lain.</p>
+     <div class="row"><button class="big" id="mk">Buat kode keluarga</button></div>
+     <p class="small" style="margin-top:14px">Sudah punya kode?</p><form class="row" id="hf"><input id="hk" placeholder="bb-xxxxxxx-xxxxxxx" autocapitalize="off" autocomplete="off" aria-label="Kode keluarga"><button class="big alt">Pakai</button></form>`;
+    $('#mk').onclick=()=>simpan(baru());
+    $('#hf').onsubmit=e=>{e.preventDefault();const v=$('#hk').value.trim().toLowerCase().replace(/[^a-z0-9-]/g,'');if(v)simpan(v)};
+    return;
+  }
+  $('#setup').innerHTML=`<h2>Kode keluarga</h2><div class="kode">${esc(kode)}</div>
+   <ol>
+    <li><b>iPad anak:</b> buka Bintang Belajar → <i>Laporan untuk orang tua</i> → ketik kode di atas di kotak “Hubungkan ke tablet orang tua” → <i>Simpan</i>.</li>
+    <li><b>Tablet ini:</b> pasang aplikasi <b>ntfy</b> (gratis, di App Store atau Play Store) → tombol <b>+</b> → isi topik <code>${esc(kode)}-ortu</code> → <i>Subscribe</i>.</li>
+    <li><b>iPad anak:</b> pasang juga aplikasi <b>ntfy</b> → <b>+</b> → isi topik <code>${esc(kode)}-anak</code> → <i>Subscribe</i>, lalu izinkan notifikasi.</li>
+    <li><b>Pengingat otomatis:</b> buka <a href="https://github.com/alifmungil-lab/bintang-belajar/settings/secrets/actions/new">halaman secret GitHub</a> → Name: <code>NTFY_KODE</code>, Secret: kode di atas → <i>Add secret</i>.</li>
+   </ol>
+   <div class="row"><button class="big alt" id="tesA">Kirim tes ke iPad anak</button><button class="big alt" id="tesO">Kirim tes ke tablet ini</button></div>
+   <p class="small" id="tesInfo"></p>
+   <details style="margin-top:10px"><summary class="small">Ganti kode</summary><p class="small">Kalau kode diganti, langkah 1–4 harus diulang.</p><button class="big alt" id="rst">Hapus kode di tablet ini</button></details>`;
+  const kirim=(topic,title,message)=>fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic,title,message,tags:['bell']})}).then(r=>{$('#tesInfo').textContent=r.ok?'Tes terkirim. Notifikasi akan muncul di perangkat yang sudah subscribe.':'Gagal mengirim, coba lagi.'}).catch(()=>{$('#tesInfo').textContent='Gagal mengirim. Periksa internet.'});
+  $('#tesA').onclick=()=>kirim(kode+'-anak','Tes dari Ayah/Ibu','Kalau notifikasi ini muncul, pengingat Bintang Belajar sudah siap.');
+  $('#tesO').onclick=()=>kirim(kode+'-ortu','Tes pantau','Notifikasi Bintang Belajar sudah sampai di tablet ini.');
+  $('#rst').onclick=()=>{try{localStorage.removeItem(LS)}catch(e){};kode='';render()};
+}
+async function today(){
+  const box=$('#today');
+  if(!kode){box.innerHTML='<div class="status"><div class="dot" style="background:var(--line)">🔗</div><div><b>Belum terhubung</b><span class="small">Buat kode keluarga di bawah.</span></div></div>';return}
+  try{
+    const txt=await (await fetch(`https://ntfy.sh/${encodeURIComponent(kode)}-ortu/json?poll=1&since=12h&tags=selesai`)).text();
+    const start=new Date();start.setHours(0,0,0,0);
+    const msgs=txt.split('\n').filter(Boolean).map(l=>{try{return JSON.parse(l)}catch(e){return null}}).filter(m=>m&&m.event==='message'&&m.time*1000>=start.getTime());
+    const done=msgs.length>0;
+    box.innerHTML=`<div class="status"><div class="dot" style="background:${done?'var(--green)':'var(--coral)'}">${done?'✅':'⏳'}</div><div><b>${done?'Sudah mengerjakan hari ini':'Belum mengerjakan hari ini'}</b><span class="small">${done?msgs.length+' latihan selesai':'Belum ada latihan yang selesai sejak pagi'} · diperbarui ${new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}</span></div></div>
+     ${done?`<ul>${msgs.map(m=>`<li><b>${new Date(m.time*1000).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}</b> · ${esc(m.message)}</li>`).join('')}</ul>`:''}
+     <button class="big alt" id="ref">Muat ulang</button>`;
+    $('#ref').onclick=today;
+  }catch(e){box.innerHTML='<div class="status"><div class="dot" style="background:var(--line)">📡</div><div><b>Tidak bisa memuat status</b><span class="small">Periksa internet, lalu muat ulang.</span></div></div>'}
+}
+function render(){setup();today()}
+render();
+setInterval(()=>{if(!document.hidden&&kode)today()},120000);
+}
+</script>
+</body>
+</html>

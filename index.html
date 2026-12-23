@@ -152,7 +152,22 @@ function save(){
   if(db&&uid) db.doc('data/users/'+uid+'/app/profil').set({week:S.week,stars:S.stars,spent:S.spent,stickers:S.stickers}).catch(()=>{});
   head();
 }
+// ---------- kabar ke tablet orang tua (ntfy) ----------
+const KODE_LS='bintang-kode',ANTRE_LS='bintang-antre';
+const getKode=()=>{try{return localStorage.getItem(KODE_LS)||''}catch(e){return ''}};
+function label(r){return r.day==='math'?'Jago Perkalian · '+(LV[r.lvl]?.name||''):r.day==='mapel'?`${mapel(r.m)[0].replace(/^\S+\s/,'')} · Semester ${r.sem} · ${r.bab==='*'?'Campuran':'Bab '+r.bab}`:`Minggu ke-${r.w} · ${DAYS[r.day]?.name||''}`}
+function kabar(r){const k=getKode();if(!k)return;
+  let q=[];try{q=JSON.parse(localStorage.getItem(ANTRE_LS)||'[]')}catch(e){}
+  q.push({topic:k+'-ortu',title:'Latihan selesai',message:`${label(r)} · nilai ${r.score}/${r.n}`,tags:['selesai','star'],priority:3});
+  try{localStorage.setItem(ANTRE_LS,JSON.stringify(q.slice(-30)))}catch(e){} kirimAntre()}
+let kirimJalan=false;
+async function kirimAntre(){if(kirimJalan)return;kirimJalan=true;
+  try{let q=JSON.parse(localStorage.getItem(ANTRE_LS)||'[]');
+    while(q.length){const res=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify(q[0])});if(!res.ok)break;q.shift();localStorage.setItem(ANTRE_LS,JSON.stringify(q))}
+  }catch(e){} kirimJalan=false}
+addEventListener('online',kirimAntre);setTimeout(kirimAntre,3000);
 function saveResult(r){
+  kabar(r);
   S.results.push(r); if(S.results.length>400) S.results=S.results.slice(-400);
   save();
   if(db&&uid) db.doc('data/users/'+uid+'/hasil/'+r.id).set(r).catch(()=>{});
@@ -426,6 +441,9 @@ function report(){
   const wl=Object.entries(wrong).sort((a,b)=>b[1]-a[1]).slice(0,15);
   app.innerHTML=`<section class="card"><div class="row" style="justify-content:space-between"><h2>Laporan untuk orang tua</h2><button class="big green" id="home">Beranda</button></div>
    <p class="small">Data tersimpan di iPad ini (jangan hapus data Safari agar bintang tidak hilang). Total ${S.stars} ⭐ terkumpul, ${S.stickers.length} stiker.</p>
+   <div class="card" style="background:light-dark(#e8f1ff,#1f3f73);box-shadow:none;margin:10px 0"><b style="font-size:19px">📲 Hubungkan ke tablet orang tua</b>
+    <p class="small" style="margin:4px 0">${getKode()?'✅ Terhubung. Setiap latihan selesai akan dikabarkan ke tablet orang tua.':'Masukkan kode keluarga dari halaman pantau di tablet orang tua.'}</p>
+    <form class="ans" id="kf" style="margin-top:6px"><input id="kodeIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Kode keluarga, contoh bb-xxxx" aria-label="Kode keluarga" value="${esc(getKode())}"><button class="big blue">Simpan</button></form></div>
    <h3>Benar di percobaan pertama, per mapel</h3>
    ${Object.keys(byM).length?Object.entries(byM).map(([k,[a,n]])=>`<div style="margin:6px 0"><div class="row" style="justify-content:space-between"><span>${mapel(k)[0]}</span><b>${a}/${n}</b></div><div class="meter" style="height:12px"><i style="width:${a/n*100}%;background:${mapel(k)[1]}"></i></div></div>`).join(''):'<p class="small">Belum ada latihan yang selesai.</p>'}
    <h3>Riwayat latihan</h3>
@@ -434,6 +452,8 @@ function report(){
    ${wl.length?`<table class="rep"><tr><th>Soal</th><th>Jawaban</th><th>Salah</th></tr>${wl.map(([id,n])=>{const q=qById(id);if(!q)return '';const t=new DOMParser().parseFromString(q.t,'text/html').body.textContent.slice(0,110);return `<tr><td><span class="small">${mapel(q.m)[0]} · ${q.src}</span><br>${esc(t)}</td><td>${q.k==='mc'?esc(q.o[q.a]):q.k==='bs'?(q.a?'Benar':'Salah'):q.k==='jodoh'?q.p.map(p=>esc(p[0]+' – '+p[1])).join('<br>'):q.k==='urut'?esc(q.u.join(' → ')):esc(q.show)}</td><td>${n}×</td></tr>`}).join('')}</table>`:'<p class="small">Belum ada soal yang salah. 👍</p>'}
   </section>`;
   $('#home').onclick=()=>{view={s:'home'};render()};
+  $('#kf').onsubmit=e=>{e.preventDefault();const v=$('#kodeIn').value.trim().toLowerCase().replace(/[^a-z0-9-]/g,'');try{v?localStorage.setItem(KODE_LS,v):localStorage.removeItem(KODE_LS)}catch(x){}
+    if(v)fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:v+'-ortu',title:'iPad anak terhubung',message:'Bintang Belajar di iPad anak sudah terhubung ke tablet ini.',tags:['link']})}).catch(()=>{});render()};
 }
 // ---------- math game ----------
 const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
@@ -471,7 +491,7 @@ function steps(a,b){const ds=String(a).split('').reverse(),nm=['satuan','puluhan
 function mfb(good,html,retry){
   const fb=$('#fb');fb.className='fb show '+(good?'good':'bad');setTimeout(()=>fb.scrollIntoView({block:'nearest',behavior:'smooth'}),30);
   fb.innerHTML=html+(retry?'':`<div class="row"><button class="big green" id="next">${view.i<9?'Soal berikutnya →':'Selesai! 🎉'}</button></div>`);
-  if(!retry)$('#next').onclick=()=>{const v=view;if(v.i<9){v.i++;v.tries=0;v.val='';v.answered=false;render()}else{const score=v.items.filter(x=>x.ok).length;const rr={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now(),date:today(),w:0,day:'math',lvl:v.lvl,score,n:10,items:v.items.map(x=>({...x,id:'math'}))};S.results.push(rr);save();if(db&&uid)db.doc('data/users/'+uid+'/hasil/'+rr.id).set(rr).catch(()=>{});view={s:'end',r:rr};render()}};
+  if(!retry)$('#next').onclick=()=>{const v=view;if(v.i<9){v.i++;v.tries=0;v.val='';v.answered=false;render()}else{const score=v.items.filter(x=>x.ok).length;const rr={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now(),date:today(),w:0,day:'math',lvl:v.lvl,score,n:10,items:v.items.map(x=>({...x,id:'math'}))};kabar(rr);S.results.push(rr);save();if(db&&uid)db.doc('data/users/'+uid+'/hasil/'+rr.id).set(rr).catch(()=>{});view={s:'end',r:rr};render()}};
 }
 $('#musBtn').onclick=e=>{e.stopPropagation();musPop()};
 document.addEventListener('pointerdown',e=>{const p=$('#muspop');if(p&&!p.contains(e.target)&&e.target.closest('#musBtn')===null){p.remove();$('#musBtn').setAttribute('aria-expanded','false')}});
