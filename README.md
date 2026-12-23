@@ -34,6 +34,17 @@ https://alifmungil-lab.github.io/bintang-belajar/kali/ (tambahkan ke Layar Utama
 - Misi harian, 48 stiker, teman monster, medali, Kilat 60 Detik, Latihan Jagoan, Buku Mantra, dan halaman orang tua.
 - `gambar.js` (monster, pahlawan, pulau), `soal.js` (pembuat soal), `data.js` (pulau, stiker, misi), `musik.js` (6 lagu ciptaan sendiri), `game.js` (layar dan permainan). Naikkan versi cache di `sw.js` setiap ada perubahan.
 
+## Warung Cilik (aplikasi ketujuh)
+
+Permainan berjualan untuk belajar menghitung uang rupiah di folder `warung/`:
+https://alifmungil-lab.github.io/bintang-belajar/warung/ (tambahkan ke Layar Utama sebagai ikon terpisah).
+
+- 6 toko × 5 hari berjualan. Alur tiap pelanggan: ambil pesanan → isi nota (kali dan jumlah) → hitung uang pembeli → beri kembalian dari laci.
+- Tingkat kesulitan naik dari ribuan (sampai Rp10.000) ke lima ratusan, uang kurang, potongan harga, dan uang receh tambahan (sampai Rp100.000).
+- Jawaban salah memunculkan bantuan dua tahap, misalnya garis bilangan untuk menghitung kembalian dengan cara maju.
+- Kasir Kilat, Pecah Celengan, Buku Kasir, misi harian, 48 stiker, 24 pelanggan, 24 hiasan warung, dan halaman orang tua.
+- `gambar.js` (barang, uang mainan, orang, warung), `data.js` (harga, toko, pelanggan, misi), `soal.js` (pembuat pesanan dan bantuan), `musik.js` (8 lagu ciptaan sendiri), `toko.js` (layar). Naikkan versi cache di `sw.js` setiap ada perubahan.
+
 ## Pabrik Cerita (aplikasi kelima)
 
 Alat menulis cerita bergambar untuk Bahasa Indonesia di folder `cerita/`:
