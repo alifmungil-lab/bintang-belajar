@@ -1,0 +1,110 @@
+// Isi permainan. Tiap labirin: n nama, m peta, s contoh jawaban, h petunjuk. Tanda peta dan perintah dijelaskan di mesin.js.
+const PLANET=[
+ {n:"Planet Rumput",t:"Urutan perintah",ajar:"Robot hanya mengikuti perintah, satu per satu, sesuai urutan. Kiri robot berwarna jingga dan kanannya ungu.",cth:"MRM",lv:[
+  {n:"Langkah Pertama",s:"MMM",m:">..F",
+   h:"Bendera ada di depan robot. Berapa petak lagi sampai ke sana?"},
+  {n:"Tikungan Taman",s:"MMMRMM",m:">.*./#.#./..#F",
+   h:"Jalan lurus dulu sampai ujung. Setelah belok kanan, robot masih harus maju."},
+  {n:"Naik Tangga",s:"MMLMMRMM",m:".#*.F/.#.##/>.*..",
+   h:"Bayangkan kamu berdiri di tempat robot. Kiri robot berwarna jingga, kanannya ungu."},
+  {n:"Lembah Bunga",s:"MRMMLMMMLMM",m:">..#F/#*##*/.....",
+   h:"Turun ke jalan bawah, jalan ke kanan, lalu naik lagi. Hitung petaknya satu per satu."},
+  {n:"Jalan Berliku",s:"LMMRMMMRMMLMM",m:"v*./.#./##*/*../.#./F#.",
+   h:"Robot menghadap ke bawah, jadi kirinya ada di sebelah kananmu. Perhatikan roda jingga."},
+  {n:"Keliling Kebun",s:"MMRMMMLMMMLMMMMRM",m:"##.v./#.#.#/**.../.##.#/.###./..*../.#.#F",
+   h:"Ada jalan buntu! Ikuti jalan yang ada kristalnya dari awal sampai bendera."},
+ ]},
+ {n:"Planet Kristal",t:"Lompat dan rencana",ajar:"Ada perintah baru: Lompat. Robot melewati satu petak di depannya, walaupun petak itu lubang.",cth:"MJM",lv:[
+  {n:"Lubang Pertama",s:"MJMM",m:">.o.*F",
+   h:"Robot tidak bisa berjalan di atas lubang. Lompat akan melewati satu petak di depannya."},
+  {n:"Lompat dan Belok",s:"MJRMJM",m:">.o./#.#./..#o/##.*/###F",
+   h:"Lompat dihitung dua petak: lubangnya terlewati, lalu mendarat di petak sesudahnya."},
+  {n:"Dua Lubang",s:"JLMMRJMRMM",m:"...o../##*.#*/>o.##F",
+   h:"Mulailah dengan lompat. Setelah itu, cari lubang kedua di jalan."},
+  {n:"Gua Panjang",s:"MRJJMLMJLMM",m:"###F*./#.##.o/#..##./*o.o*./^.###.",
+   h:"Kamu bisa melompat dua kali berturut-turut kalau petak di antaranya aman."},
+  {n:"Tangga Kristal",s:"JMLJMLMJRJM",m:"F###/..##/o#.#/*o.*/..#./##.o/>o*.",
+   h:"Pecah jalannya menjadi bagian kecil. Selesaikan sampai kristal pertama dulu, lalu jalankan."},
+  {n:"Harta Gua",s:"MJRJMRMJLMMLJJM",m:">.o*.#/#..o##/#.#.##/.o.*.#/*.#.##/.o.o.F",
+   h:"Kerjakan bagian demi bagian. Setiap kali robot berhenti di tempat yang benar, tambah perintah berikutnya."},
+ ]},
+ {n:"Planet Pasir",t:"Ulangi",ajar:"Kalau perintahnya sama terus, pakai Ulangi. Perintah di dalamnya dikerjakan berkali-kali sebanyak angkanya. Ketuk angkanya untuk menggantinya.",cth:"4[MR]",lv:[
+  {n:"Jalan Lurus",s:"7[M]",m:">*....*F",
+   h:"Jangan pasang Maju tujuh kali. Taruh satu Maju di dalam Ulangi, lalu ganti angkanya."},
+  {n:"Tangga Pasir",s:"4[MMLMR]",m:"#####..#F/######.../##.#..*##/##**.#..#/>..#.####",
+   h:"Cari pola yang sama di setiap anak tangga. Pola itu cukup ditulis satu kali di dalam Ulangi."},
+  {n:"Lompat Bertingkat",s:"4[JRML]",m:">o*######/#..o..###/###.*o.#./###.##.o*/########F",
+   h:"Satu anak tangga: lompat, belok, maju, belok. Tangga itu muncul empat kali."},
+  {n:"Keliling Piramida",s:"3[MMMMR]MM",m:">.*../#.##./F##.*/.#.#./...*.",
+   h:"Tiap sisi sama panjang. Ulangi satu sisi beserta beloknya, lalu lanjutkan sisa jalannya."},
+  {n:"Lereng Berlubang",s:"3[JRMML]",m:">o.####/##*####/#..o*##/..##.#./####.o*/####.#./####.#F",
+   h:"Polanya mulai dengan lompat. Lihat ke arah mana robot menghadap di akhir pola."},
+  {n:"Pusaran Pasir",s:"3[2[MMR]L]",m:"..>.*/#.##./F#.../.###*/.*..*",
+   h:"Ulangi boleh ditaruh di dalam Ulangi. Pola kecil: maju, maju, belok kanan."},
+ ]},
+ {n:"Planet Salju",t:"Jurus",ajar:"Jurus adalah kumpulan perintah yang kamu buat sendiri. Isi Jurus satu kali, lalu panggil kapan saja dengan satu perintah.",cth:"FRF|MMJ",lv:[
+  {n:"Jurus Pertama",s:"FFF|MMRML",m:">*.#.#./##..*#./####.../###..#F",
+   h:"Isi kotak Jurus dengan pola satu tangga. Setelah itu panggil Jurus berkali-kali."},
+  {n:"Lompatan Es",s:"FRFRF|MMJ",m:">.*o*/#.#../##.#./#..#o/Fo.*.",
+   h:"Setiap sisi sama: maju, maju, lompat. Jadikan itu isi Jurus."},
+  {n:"Tebing Beku",s:"FLMMFRF|JMLM",m:"F.#/#../.o#/..*/.#./#vo/.o./.**/#..",
+   h:"Jurus yang sama bisa dipakai di tempat berbeda. Di antaranya, robot perlu belok atau maju."},
+  {n:"Danau Retak",s:"FMMFMF|LMRJ",m:"...####.oF/.###.o.*##/*o.*..####/>.########",
+   h:"Jurusnya berisi empat perintah dan dimulai dengan belok kiri."},
+  {n:"Menara Salju",s:"3[FL]|MMRML",m:"#F#./#*../>.*#/.#*.",
+   h:"Pakai Ulangi untuk memanggil Jurus dan belok kiri beberapa kali."},
+  {n:"Badai Salju",s:"2[FFR]|MLMR",m:"##*##/#.**#/>*#.F",
+   h:"Ulangi dua kali: Jurus, Jurus, belok kanan. Sekarang cari isi Jurusnya."},
+ ]},
+ {n:"Planet Pelangi",t:"Jika",ajar:"Robot sekarang bisa memilih. Perintah di dalam Jika hanya dikerjakan saat robot berdiri di ubin warna itu. Ulangi sampai bendera membuat robot terus bekerja sampai tujuan.",cth:"*[Mb[R]]",lv:[
+  {n:"Ubin Biru",s:"*[Mb[R]]",m:">*...b/p#p##./#F##../#.###*/.b*..b",
+   h:"Di ubin biru robot harus belok kanan. Selain itu robot maju terus sampai bendera."},
+  {n:"Biru dan Pink",s:"*[Mb[L]p[R]]",m:"b#p#pP.F/>.*p#.##/#b#.#..#/##.b*b##",
+   h:"Lihat arah belokan di ubin biru, lalu lihat arah belokan di ubin pink."},
+  {n:"Tangga Biru",s:"*[Mb[RML]]",m:">.B##.###/.#.*.B###/.#b##.b##/#..###*.F",
+   h:"Di ubin biru robot perlu tiga perintah: belok, maju, belok lagi."},
+  {n:"Biru Berarti Lompat",s:"*[Mb[J]p[R]]",m:">.bo.*.P/##.#.##./####.##b/#######o/#####.#./#F.ob..P",
+   h:"Sesudah ubin biru selalu ada lubang. Sesudah ubin pink selalu ada belokan."},
+  {n:"Pink Ganda",s:"*[Mb[L]p[RJ]]",m:"######po.F/##.#b#*.##/##po.*b###/.#*p######/>.b#######",
+   h:"Di ubin pink robot melakukan dua hal: belok kanan, lalu lompat."},
+  {n:"Jurus Pelangi",s:"*[Mb[F]p[R]]|LMMR",m:"#p.*..pp#/##.###.##/>.Bpb#.##/#####.*##/######b.*/########./########F",
+   h:"Kalau isi ubin biru panjang, simpan di Jurus. Robot menghindar lewat kiri, lalu kembali ke arah semula."},
+ ]},
+ {n:"Planet Mesin",t:"Sensor",ajar:"Robot punya sensor depan. Jika depan tertutup menyala saat ada tembok atau lubang tepat di depannya.",cth:"*[Mw[R]]",lv:[
+  {n:"Sensor Tembok",s:"*[Mw[R]]",m:">..*.../######./..*.F#./.####../.#.#.#./...*...",
+   h:"Robot tidak perlu tahu panjang jalannya. Kalau depannya tertutup, belok kanan."},
+  {n:"Sensor Lubang",s:"*[Mb[R]w[J]]",m:">*.o..B/.###.#./####.#o/######./#.####./F*.o..b",
+   h:"Lubang di depan juga dihitung tertutup, jadi robot bisa melompat. Ubin biru untuk belok."},
+  {n:"Tembok atau Biru",s:"*[Mb[L]w[R]]",m:">...*/.#.#*/.###./##b../##.##/F*..#",
+   h:"Belokan ke kanan selalu di depan tembok. Belokan ke kiri selalu di ubin biru."},
+  {n:"Tiga Aturan",s:"*[Mb[L]p[J]w[R]]",m:">*po../#####*/#####*/.b.op./#*##.#/#F#..#",
+   h:"Ada tiga aturan: ubin biru, ubin pink, dan depan tertutup. Isi satu per satu lalu coba."},
+  {n:"Jurus Mesin",s:"*[Mb[F]w[R]]|LJMR",m:"*..*../.#.##./.*ob#*/.#..#./.##^#F",
+   h:"Di ubin biru ada gerakan panjang: kiri, lompat, maju, kanan. Simpan di Jurus."},
+  {n:"Mesin Raksasa",s:"*[Mb[L]p[F]w[R]]|JMRJ",m:">*po../#.###o/####../#####*/###.#./##b..*/##*#.#/F..###",
+   h:"Gabungkan semua yang kamu tahu: Ulangi, tiga aturan, dan Jurus untuk ubin pink."},
+ ]},
+];
+const RSET=[{"n": "Robot Dapur", "it": [{"e": "🍳", "n": "Ceplok"}, {"e": "🍜", "n": "Mimi Kuah"}, {"e": "🧁", "n": "Bolu"}, {"e": "🍕", "n": "Piza"}, {"e": "🍉", "n": "Semangko"}, {"e": "🥤", "n": "Seruput"}, {"e": "🍩", "n": "Bolong"}, {"e": "🌶️", "n": "Pedaslo"}], "c": ["#ff7a5c", "#ffb52e", "#e8649f", "#f04e4e"]},
+ {"n": "Robot Laut", "it": [{"e": "🐠", "n": "Sirip"}, {"e": "🐙", "n": "Delapan"}, {"e": "🐚", "n": "Kerango"}, {"e": "🦀", "n": "Capit"}, {"e": "🐳", "n": "Semburo"}, {"e": "⚓", "n": "Jangkar"}, {"e": "🐢", "n": "Pelano"}, {"e": "🌊", "n": "Ombako"}], "c": ["#2f9df0", "#19b5a5", "#4a6cf0", "#35c2dc"]},
+ {"n": "Robot Kebun", "it": [{"e": "🌻", "n": "Mentari"}, {"e": "🐝", "n": "Dengung"}, {"e": "🍄", "n": "Jamuro"}, {"e": "🥕", "n": "Wortelo"}, {"e": "🐛", "n": "Ulat"}, {"e": "🍓", "n": "Stroberi"}, {"e": "🦋", "n": "Kepak"}, {"e": "🌵", "n": "Duriko"}], "c": ["#5db85f", "#f2a53a", "#9ac43c", "#e36bb0"]},
+ {"n": "Robot Musik", "it": [{"e": "🎸", "n": "Genjreng"}, {"e": "🥁", "n": "Dumdum"}, {"e": "🎺", "n": "Tetot"}, {"e": "🎹", "n": "Tingting"}, {"e": "🎤", "n": "Lalala"}, {"e": "🎻", "n": "Gesek"}, {"e": "🎧", "n": "Bitbit"}, {"e": "🔔", "n": "Klonteng"}], "c": ["#e0529b", "#f5a623", "#35a7e8", "#c75ae0"]},
+ {"n": "Robot Olahraga", "it": [{"e": "⚽", "n": "Golgol"}, {"e": "🏀", "n": "Pantul"}, {"e": "🏸", "n": "Smes"}, {"e": "🏊", "n": "Kecipak"}, {"e": "🚲", "n": "Kayuh"}, {"e": "🛹", "n": "Seluncur"}, {"e": "🥊", "n": "Jotos"}, {"e": "🏆", "n": "Juara"}], "c": ["#f04e4e", "#2673e0", "#27a567", "#ff8a1f"]},
+ {"n": "Robot Angkasa", "it": [{"e": "🚀", "n": "Wusss"}, {"e": "🪐", "n": "Cincino"}, {"e": "🌙", "n": "Sabit"}, {"e": "☄️", "n": "Kometo"}, {"e": "🛸", "n": "Piringo"}, {"e": "🛰️", "n": "Satelito"}, {"e": "🌟", "n": "Kelipo"}, {"e": "👽", "n": "Alio"}], "c": ["#7b61e8", "#3b8fd6", "#e8649f", "#27b0a0"]}];
+const _k=Object.keys(KEPALA),_b=Object.keys(BADAN),_m=Object.keys(MATA),_u=Object.keys(MULUT),_f=Object.keys(KAKI);
+const STIK=RSET.flatMap((s,i)=>s.it.map((x,j)=>({...x,set:i,id:i*8+j,r:{c:s.c[j%4],k:_k[(j+i)%6],b:_b[(j*3+i)%4],t:TOPI_K[(j*3+i)%8],m:_m[(j*2+i)%5],u:_u[(j+i*2)%3],f:_f[(j+i)%4],e:x.e,ang:(j+i)%2===0}})));
+const NAMA_P={M:'Maju',L:'Belok kiri',R:'Belok kanan',J:'Lompat',F:'Jurus',N:'Ulangi',U:'Ulangi sampai 🚩',b:'Jika ubin biru',p:'Jika ubin pink',w:'Jika depan tertutup'};
+const WARNA=[['Biru','#2f9df0'],['Merah','#f04e4e'],['Hijau','#36b36a'],['Kuning','#f7b52c'],['Pink','#f0699f'],['Toska','#19b5a5'],['Ungu','#8a63e6'],['Jingga','#ff8a3c']];
+// hiasan kepala: terbuka saat sebuah planet selesai (-1 = sejak awal)
+const HIASAN=[['antena','Antena',-1],['bunga','Bunga',0],['lampu','Lampu ide',1],['pesta','Topi pesta',2],['kucing','Telinga kucing',3],['baling','Baling-baling',4],['mahkota','Mahkota',5]];
+const JEJAK=[['','Titik',0],['⭐','Bintang',12],['💖','Hati',30],['🌈','Pelangi',54],['🔥','Roket',84]];
+const PIALA=['🥉','🥈','🥇','🏅','🎖️','🏆'];
+const MISI=[
+ {id:'level',ic:'🚩',n:2,t:'Antar robot ke bendera di 2 labirin'},
+ {id:'kristal',ic:'💎',n:5,t:'Kumpulkan 5 kristal'},
+ {id:'harian',ic:'☄️',n:1,t:'Selesaikan Labirin Hari Ini'},
+ {id:'kutu',ic:'🐞',n:1,t:'Perbaiki 1 robot di Cari Kutu'},
+ {id:'tebak',ic:'🔮',n:1,t:'Main Tebak Langkah satu kali'},
+ {id:'buat',ic:'🏗️',n:1,t:'Buat labirin sendiri lalu selesaikan'},
+ {id:'tiga',ic:'⭐',n:1,t:'Dapatkan 3 bintang di satu labirin'}
+];
