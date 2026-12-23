@@ -23,3 +23,13 @@ https://alifmungil-lab.github.io/bintang-belajar/sains/ (tambahkan ke Layar Utam
 - 10 eksperimen: terapung/tenggelam, pelontar bola, roket air, gunung meletus, sirkuit listrik, magnet, gelas musik, lomba luncur (gaya gesek), kebun kecambah, siklus air.
 - Tiap eksperimen: Tebak → Coba (lab dengan 3 misi) → Kenapa? (bisa dibacakan) → Kuis 3 soal → Di Rumah (percobaan sungguhan dengan bahan sederhana).
 - Bintang → stiker, lencana per eksperimen, Jurnal Ilmuwan otomatis, halaman orang tua. Musik latar: 5 lagu ciptaan sendiri yang dibuat langsung oleh aplikasi.
+
+## Petualangan Perkalian (aplikasi keempat)
+
+Game perkalian di folder `kali/`:
+https://alifmungil-lab.github.io/bintang-belajar/kali/ (tambahkan ke Layar Utama sebagai ikon terpisah).
+
+- 7 pulau, 35 monster. Rute Tabel (perkalian 2 sampai 10) dan Rute Bersusun (puluhan, menguraikan, tanpa menyimpan, menyimpan, ratusan) terbuka sejak awal.
+- Jawaban salah memunculkan bantuan bertahap. Fakta yang sering salah lebih sering muncul lagi.
+- Misi harian, 48 stiker, teman monster, medali, Kilat 60 Detik, Latihan Jagoan, Buku Mantra, dan halaman orang tua.
+- `gambar.js` (monster, pahlawan, pulau), `soal.js` (pembuat soal), `data.js` (pulau, stiker, misi), `musik.js` (6 lagu ciptaan sendiri), `game.js` (layar dan permainan). Naikkan versi cache di `sw.js` setiap ada perubahan.
