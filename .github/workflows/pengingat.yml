@@ -4,7 +4,7 @@ name: Pengingat tugas harian
 on:
   schedule:
     - cron: '0 10 * * *'  # 17.00 WIB: pengingat untuk iPad anak
-    - cron: '0 12 * * *'  # 19.00 WIB: pengingat untuk tablet orang tua
+    - cron: '30 11 * * *' # 18.30 WIB: pengingat untuk tablet orang tua
   workflow_dispatch:
     inputs:
       mode:
@@ -35,7 +35,7 @@ jobs:
           if [ "$MODE" = "anak" ]; then
             BODY=$(jq -n --arg t "${KODE}-anak" '{topic:$t,title:"Waktunya Bintang Belajar!",message:"Kamu belum mengerjakan latihan hari ini. Yuk, kumpulkan bintangmu sekarang!",tags:["alarm_clock","star"],priority:5}')
           else
-            BODY=$(jq -n --arg t "${KODE}-ortu" '{topic:$t,title:"Belum mengerjakan Bintang Belajar",message:"Sampai pukul 19.00 belum ada latihan yang selesai hari ini.",tags:["warning","pengingat"],priority:4}')
+            BODY=$(jq -n --arg t "${KODE}-ortu" '{topic:$t,title:"Belum mengerjakan Bintang Belajar",message:"Sampai pukul 18.30 belum ada latihan yang selesai hari ini.",tags:["warning","pengingat"],priority:4}')
           fi
           curl -s -X POST -d "$BODY" https://ntfy.sh/ >/dev/null
           echo "Pengingat terkirim ($MODE)"
