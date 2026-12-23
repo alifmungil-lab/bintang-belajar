@@ -43,3 +43,13 @@ https://alifmungil-lab.github.io/bintang-belajar/cerita/ (tambahkan ke Layar Uta
 - 14 tokoh dengan 6 ekspresi, 12 tempat, 12 masalah. Sebagian terbuka setelah mencetak buku.
 - Misi harian, 48 stiker yang bisa ditempel di gambar, 12 lencana, Bengkel Kalimat, dan halaman orang tua.
 - `gambar.js` (tokoh, tempat, mesin), `isi.js` (masalah, kalimat bantuan, bank kata, aturan ejaan, soal Bengkel), `musik.js` (5 lagu ciptaan sendiri), `pabrik.js` (layar). Naikkan versi cache di `sw.js` setiap ada perubahan.
+
+## Keliling Nusantara (aplikasi keenam)
+
+Jelajah budaya Indonesia di folder `nusantara/`:
+https://alifmungil-lab.github.io/bintang-belajar/nusantara/ (tambahkan ke Layar Utama sebagai ikon terpisah).
+
+- 20 provinsi di 7 wilayah. Tiap provinsi punya rumah adat, makanan, tarian, dan hewan khas: total 80 stiker.
+- Empat permainan (susun rumah, dapur, ikuti gerakan, potret hewan), lalu Kuis Paspor untuk mendapat cap.
+- Kartu Kembar, Tebak Asal, misi harian, 12 pusaka dunia UNESCO, paspor bergelar, dan halaman orang tua.
+- `data.js` (isi dan pertanyaan), `gambar1.js` dan `gambar2.js` (semua gambar SVG), `peta.js` (bentuk pulau dari Natural Earth), `musik.js` (7 lagu ciptaan sendiri), `jelajah.js` (layar dan permainan). Naikkan versi cache di `sw.js` setiap ada perubahan.
