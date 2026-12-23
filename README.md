@@ -33,3 +33,13 @@ https://alifmungil-lab.github.io/bintang-belajar/kali/ (tambahkan ke Layar Utama
 - Jawaban salah memunculkan bantuan bertahap. Fakta yang sering salah lebih sering muncul lagi.
 - Misi harian, 48 stiker, teman monster, medali, Kilat 60 Detik, Latihan Jagoan, Buku Mantra, dan halaman orang tua.
 - `gambar.js` (monster, pahlawan, pulau), `soal.js` (pembuat soal), `data.js` (pulau, stiker, misi), `musik.js` (6 lagu ciptaan sendiri), `game.js` (layar dan permainan). Naikkan versi cache di `sw.js` setiap ada perubahan.
+
+## Pabrik Cerita (aplikasi kelima)
+
+Alat menulis cerita bergambar untuk Bahasa Indonesia di folder `cerita/`:
+https://alifmungil-lab.github.io/bintang-belajar/cerita/ (tambahkan ke Layar Utama sebagai ikon terpisah).
+
+- Alur: rakit tokoh, teman, tempat, dan masalah → tulis (Dibantu atau Tulis sendiri) → Mesin Pemeriksa → sampul → buku di rak, bisa dibacakan dan dicetak A4.
+- 14 tokoh dengan 6 ekspresi, 12 tempat, 12 masalah. Sebagian terbuka setelah mencetak buku.
+- Misi harian, 48 stiker yang bisa ditempel di gambar, 12 lencana, Bengkel Kalimat, dan halaman orang tua.
+- `gambar.js` (tokoh, tempat, mesin), `isi.js` (masalah, kalimat bantuan, bank kata, aturan ejaan, soal Bengkel), `musik.js` (5 lagu ciptaan sendiri), `pabrik.js` (layar). Naikkan versi cache di `sw.js` setiap ada perubahan.
