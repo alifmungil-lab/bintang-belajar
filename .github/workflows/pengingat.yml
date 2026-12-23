@@ -11,7 +11,9 @@ on:
         description: 'anak atau ortu'
         default: 'ortu'
 env:
-  HARI: '0,1,2,3,4,5,6'  # hari berlaku: 0=Minggu 1=Senin ... 6=Sabtu
+  HARI_LIBUR: '0,1,2,3,4,5,6'   # sampai LIBUR_SAMPAI: setiap hari (0=Minggu ... 6=Sabtu)
+  LIBUR_SAMPAI: '2027-01-03'
+  HARI: '6,0'                   # setelah libur: Sabtu dan Minggu saja
   TARGET: '1'      # jumlah latihan minimal per hari
 jobs:
   cek:
@@ -24,6 +26,7 @@ jobs:
         run: |
           if [ -z "$KODE" ]; then echo "Secret NTFY_KODE belum diisi"; exit 0; fi
           DOW=$(TZ=Asia/Jakarta date +%w)
+          if [ "$(TZ=Asia/Jakarta date +%F)" \< "$LIBUR_SAMPAI" ] || [ "$(TZ=Asia/Jakarta date +%F)" = "$LIBUR_SAMPAI" ]; then HARI=$HARI_LIBUR; fi
           if [ "${{ github.event_name }}" != "workflow_dispatch" ] && ! echo ",$HARI," | grep -q ",$DOW,"; then echo "Hari ini tidak ada pengingat"; exit 0; fi
           START=$(TZ=Asia/Jakarta date -d 'today 00:00' +%s)
           N=$(curl -s "https://ntfy.sh/${KODE}-ortu/json?poll=1&since=12h&tags=selesai" | jq -s "[.[] | select(.event==\"message\" and .time>=$START)] | length")
