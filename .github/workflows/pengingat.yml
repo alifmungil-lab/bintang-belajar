@@ -3,7 +3,7 @@ name: Pengingat tugas harian
 # Kode keluarga disimpan sebagai secret NTFY_KODE (Settings > Secrets and variables > Actions), bukan di repo.
 on:
   schedule:
-    - cron: '0 9 * * *'   # 16.00 WIB: pengingat untuk iPad anak
+    - cron: '0 10 * * *'  # 17.00 WIB: pengingat untuk iPad anak
     - cron: '0 12 * * *'  # 19.00 WIB: pengingat untuk tablet orang tua
   workflow_dispatch:
     inputs:
@@ -22,7 +22,7 @@ jobs:
       - name: Cek dan kirim pengingat
         env:
           KODE: ${{ secrets.NTFY_KODE }}
-          MODE: ${{ github.event.inputs.mode || (github.event.schedule == '0 9 * * *' && 'anak' || 'ortu') }}
+          MODE: ${{ github.event.inputs.mode || (github.event.schedule == '0 10 * * *' && 'anak' || 'ortu') }}
         run: |
           if [ -z "$KODE" ]; then echo "Secret NTFY_KODE belum diisi"; exit 0; fi
           DOW=$(TZ=Asia/Jakarta date +%w)
