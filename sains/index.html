@@ -49,6 +49,10 @@ h3{margin:14px 0 6px;font-size:21px}
 .tile b{font-size:21px;line-height:1.15}
 .tile small{color:var(--soft);font-size:14px;line-height:1.25}
 .tile .badge{position:absolute;top:10px;right:12px;font-size:34px}
+.tile .badge.new{font-size:13px;font-weight:800;background:var(--coral);color:#fff;border-radius:99px;padding:2px 10px}
+.filt{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px}
+.filt button{white-space:nowrap;background:rgba(255,255,255,.18);color:#fff;font-weight:800;font-size:16px;padding:4px 14px;min-height:42px}
+.filt button.on{background:var(--card);color:var(--ink)}
 .tile .prog{display:flex;gap:4px;margin-top:auto;padding-top:6px}
 .tile .prog i{flex:1;height:8px;border-radius:9px;background:var(--cream)}.tile .prog i.on{background:var(--green)}
 .fact{margin:16px 0;background:rgba(255,255,255,.14);color:#fff;border-radius:22px;padding:12px 18px;font-size:18px}
@@ -168,6 +172,7 @@ table.rep td,table.rep th{padding:6px 8px;border-bottom:2px solid var(--cream);t
 </header>
 <main id="app"></main>
 <div id="toast" role="status" aria-live="polite"></div>
+<script src="eksperimen2.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s), app=$('#app');
@@ -176,9 +181,9 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 const pick=a=>a[Math.random()*a.length|0];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const DPR=Math.min(2,window.devicePixelRatio||1);
-const STICKERS=[...'🔬🧪🧲🚀🌋🔭🦠🧬💡🔋🌈🪐🌠🌍🦕🐙🦋🌱🍄🐝🛸🤖🧩🔥💧⛄🦒⚡🌙🌞🦖🐢🐬🦉🌻🧊🎈🪁🐳🦜'.matchAll(/\p{Extended_Pictographic}/gu)].map(m=>m[0]);
+const STICKERS=[...'🔬🧪🧲🚀🌋🔭🦠🧬💡🔋🌈🪐🌠🌍🦕🐙🦋🌱🍄🐝🛸🤖🧩🔥💧⛄🦒⚡🌙🌞🦖🐢🐬🦉🌻🧊🎈🪁🐳🦜🐞🦀🐌🦚🐠🦈🌵🍀🌷🍓🍉🥕🌽🎨🔦🧭🏆🎯🎪🎡'.matchAll(/\p{Extended_Pictographic}/gu)].map(m=>m[0]);
 const PER=10;
-const RANKS=[[0,'🧒','Ilmuwan Cilik'],[2,'🧑‍🔬','Asisten Lab'],[4,'🕵️','Penjelajah Sains'],[7,'🦸','Penemu Hebat'],[10,'🎓','Profesor Bintang']];
+const RANKS=[[0,'🧒','Ilmuwan Cilik'],[3,'🧑‍🔬','Asisten Lab'],[8,'🕵️','Penjelajah Sains'],[15,'🦸','Penemu Hebat'],[22,'🎓','Profesor Bintang'],[30,'👑','Ilmuwan Legendaris']];
 
 // ---------- penyimpanan ----------
 const LS='bintang-sains-v1';
@@ -764,6 +769,11 @@ const EXP=[
  quiz:[{q:'Air berubah menjadi uap karena panas matahari disebut…',o:['Penguapan','Pengembunan','Pembekuan'],a:0},{q:'Awan terbentuk dari…',o:['Titik-titik air kecil','Asap pabrik','Kapas'],a:0},{q:'Setelah hujan turun di gunung, air mengalir lewat sungai menuju…',o:['Laut','Matahari','Awan langsung'],a:0}],
  rumah:{alat:['Mangkuk kaca bening','Air hangat (dituang orang dewasa)','Plastik pembungkus makanan','Beberapa es batu'],langkah:['Minta orang dewasa menuang air hangat ke dalam mangkuk.','Tutup mangkuk rapat dengan plastik pembungkus.','Letakkan es batu di atas plastik.','Tunggu 10 menit. Lihat titik-titik air di bawah plastik yang menetes seperti hujan!'],aman:'Air panas hanya boleh dituang oleh orang dewasa.'}}
 ];
+const CAT0={apung:'kimia',lontar:'energi',roket:'energi',gunung:'kimia',listrik:'energi',magnet:'energi',gelas:'cahaya',luncur:'energi',kecambah:'hidup',hujan:'bumi'};
+EXP.forEach(e=>{if(!e.cat)e.cat=CAT0[e.id]});
+if(window.EXP2)EXP.push(...window.EXP2({$,esc,shuffle,pick,clamp,sfx,beep,noise,ac,toast,confetti,mkcv,ptr,ctl,loop,later,rrect,cloud,speak}).map(e=>({...e,baru:1})));
+const CATS=[['semua','✨ Semua'],['energi','⚡ Gaya & Energi'],['kimia','🧪 Kimia Dapur'],['cahaya','🎨 Cahaya, Warna & Bunyi'],['hidup','🌱 Makhluk Hidup'],['bumi','🌍 Bumi & Langit'],['ipas','📘 IPAS kelas 3']];
+let FILTER='semua';
 const EXPM={};EXP.forEach(e=>EXPM[e.id]=e);
 const FACTS=['Petir lebih panas daripada permukaan matahari! ⚡','Gurita punya tiga jantung. 🐙','Lebah mengepakkan sayapnya sekitar 200 kali setiap detik. 🐝','Matahari begitu besar, sekitar satu juta bumi bisa masuk ke dalamnya. ☀️','Siput bisa tidur sampai tiga tahun! 🐌','Tubuhmu sebagian besar terbuat dari air. 💧','Bunyi merambat di air lebih cepat daripada di udara. 🐳','Tauge adalah kecambah kacang hijau yang tumbuh di tempat gelap. 🌱','Indonesia punya lebih dari 120 gunung api aktif. 🌋','Bumi seperti magnet raksasa, itulah sebabnya kompas bisa menunjuk arah utara. 🧭','Kupu-kupu merasakan rasa makanan dengan kakinya. 🦋','Pelangi muncul saat cahaya matahari melewati titik-titik air hujan. 🌈'];
 
@@ -774,9 +784,10 @@ function go(v){stopLab();window.scrollTo(0,0);if(v.s==='home')home();else if(v.s
 
 function home(){const [_,ic,nm]=rank(),b=badges();const nx=RANKS.find(r=>r[0]>b);
   app.innerHTML=`<div class="hero"><div class="lvl">${ic}</div><div><b>${nm}</b><small>🏅 ${b} dari ${EXP.length} lencana${nx?` · ${nx[0]-b} lagi menuju ${nx[2]}`:' · Semua lencana terkumpul!'}</small><div class="rank"><i style="width:${b/EXP.length*100}%"></i></div></div></div>
-  <div class="grid">${EXP.map(e=>{const s=S.exp[e.id]||{m:[]};const n=(s.m||[]).filter(Boolean).length;return `<button class="tile" data-id="${e.id}">${s.badge?'<span class="badge">🏅</span>':''}<span class="ic">${e.ic}</span><b>${e.n}</b><small>${e.tag}</small><span class="prog">${[0,1,2].map(i=>`<i class="${s.m&&s.m[i]?'on':''}"></i>`).join('')}<i class="${s.quiz!=null?'on':''}"></i><i class="${s.rumah?'on':''}"></i></span></button>`}).join('')}</div>
+  <div class="filt" id="filt">${CATS.map(([k,n])=>`<button data-f="${k}" class="${FILTER===k?'on':''}">${n}</button>`).join('')}</div><div class="grid">${EXP.filter(e=>FILTER==='semua'||(FILTER==='ipas'?/IPAS/.test(e.tag):e.cat===FILTER)).map(e=>{const s=S.exp[e.id]||{m:[]};const n=(s.m||[]).filter(Boolean).length;return `<button class="tile" data-id="${e.id}">${s.badge?'<span class="badge">🏅</span>':e.baru&&!S.exp[e.id]?'<span class="badge new">BARU</span>':''}<span class="ic">${e.ic}</span><b>${e.n}</b><small>${e.tag}</small><span class="prog">${[0,1,2].map(i=>`<i class="${s.m&&s.m[i]?'on':''}"></i>`).join('')}<i class="${s.quiz!=null?'on':''}"></i><i class="${s.rumah?'on':''}"></i></span></button>`}).join('')}</div>
   <div class="fact">🤓 <b>Tahukah kamu?</b> ${pick(FACTS)}</div>
   <div class="links"><button class="big yellow" id="mixb">🧠 Tantangan Ilmuwan</button><button class="big white" id="jb">📓 Jurnal Ilmuwan</button><button class="big white" id="ab">📒 Album Stiker</button><button class="big white" id="ob">👨‍👩‍👧 Untuk Orang Tua</button></div>`;
+  $('#filt').onclick=ev=>{const b=ev.target.closest('[data-f]');if(!b)return;FILTER=b.dataset.f;sfx('tap');home()};
   app.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{sfx('tap');go({s:'exp',id:t.dataset.id})});
   $('#mixb').onclick=()=>go({s:'mix'});$('#jb').onclick=()=>go({s:'jurnal'});$('#ab').onclick=()=>go({s:'album'});$('#ob').onclick=()=>go({s:'ortu'});
   stickerCheck()}
@@ -875,7 +886,7 @@ function ortu(){app.innerHTML=`<div class="ehead"><button class="big white sm" i
   <table class="rep"><tr><th>Eksperimen</th><th>Tebakan</th><th>Misi</th><th>Kuis</th><th>Di rumah</th></tr>
   ${EXP.map(e=>{const s=S.exp[e.id]||{m:[]};return `<tr><td>${e.ic} ${e.n}<br><small class="soft">${e.tag}</small></td><td>${s.tebak==null?'–':s.tebak===e.tebak.a?'✅ tepat':'🔄 berbeda'}</td><td>${nDone(s)}/3</td><td>${s.quiz==null?'–':s.quiz+'/3'}</td><td>${s.rumah?'✅':'–'}</td></tr>`}).join('')}</table>
   <h3>Cara memakai</h3><p class="soft">Setiap eksperimen punya 5 langkah: <b>Tebak</b> (membuat dugaan), <b>Coba</b> (lab interaktif dengan 3 misi), <b>Kenapa?</b> (penjelasan, bisa dibacakan), <b>Kuis</b> (3 soal), dan <b>Di Rumah</b> (percobaan sungguhan dengan bahan sederhana). Tombol "Sudah kucoba" perlu diketuk dua kali oleh orang tua dan memberi +3 ⭐.</p>
-  <p class="soft">Beberapa eksperimen terkait IPAS kelas 3: Energi (Bab 4), Siklus makhluk hidup dan alam (Bab 2–3), Bentang alam (Bab 8). Yang lain adalah sains pengayaan yang seru.</p>
+  <p class="soft">Ada 30 eksperimen dalam 5 kategori. Tombol "📘 IPAS kelas 3" di beranda menyaring eksperimen yang terkait buku IPAS: Siklus makhluk hidup (Bab 2), Hidup bersama alam (Bab 3), Energi (Bab 4), dan Bentang alam (Bab 8). Yang lain adalah sains pengayaan yang seru dan mudah dicoba di rumah.</p>
   <p class="soft">Kemajuan tersimpan di browser iPad ini. Selalu buka dari ikon di Layar Utama.</p>
   <button class="big white" id="reset">🗑️ Hapus semua kemajuan</button></div>`;
   $('#back').onclick=()=>go({s:'home'});
