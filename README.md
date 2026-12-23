@@ -53,3 +53,13 @@ https://alifmungil-lab.github.io/bintang-belajar/nusantara/ (tambahkan ke Layar 
 - Empat permainan (susun rumah, dapur, ikuti gerakan, potret hewan), lalu Kuis Paspor untuk mendapat cap.
 - Kartu Kembar, Tebak Asal, misi harian, 12 pusaka dunia UNESCO, paspor bergelar, dan halaman orang tua.
 - `data.js` (isi dan pertanyaan), `gambar1.js` dan `gambar2.js` (semua gambar SVG), `peta.js` (bentuk pulau dari Natural Earth), `musik.js` (7 lagu ciptaan sendiri), `jelajah.js` (layar dan permainan). Naikkan versi cache di `sw.js` setiap ada perubahan.
+
+## Robot Penjelajah (aplikasi kedelapan)
+
+Permainan logika dan pengenalan coding di folder `robot/`:
+https://alifmungil-lab.github.io/bintang-belajar/robot/ (tambahkan ke Layar Utama sebagai ikon terpisah).
+
+- 6 planet × 6 labirin: urutan perintah, lompat, Ulangi, Jurus (fungsi), Jika, dan sensor. Perintah diketuk atau diseret, lalu robot menjalankannya sekaligus atau selangkah demi selangkah.
+- Bintang: sampai bendera, semua kristal terkumpul, dan program hemat. Bantuan tiga tahap tanpa hukuman.
+- Labirin Hari Ini, Cari Kutu (memperbaiki program), Tebak Langkah, Buat Labirin, misi harian, 48 stiker robot, hiasan robot, dan halaman orang tua.
+- `mesin.js` (penjalan program dan pencari jalan), `data.js` (labirin, stiker, misi), `gambar.js` (semua gambar SVG), `musik.js` (7 lagu ciptaan sendiri), `main.js` (layar). Naikkan versi cache di `sw.js` setiap ada perubahan.
