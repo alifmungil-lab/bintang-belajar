@@ -1,0 +1,38 @@
+name: Pengingat tugas harian
+# Memeriksa apakah anak sudah menyelesaikan latihan hari ini, lalu mengirim pengingat lewat ntfy.
+# Kode keluarga disimpan sebagai secret NTFY_KODE (Settings > Secrets and variables > Actions), bukan di repo.
+on:
+  schedule:
+    - cron: '0 9 * * *'   # 16.00 WIB: pengingat untuk iPad anak
+    - cron: '0 12 * * *'  # 19.00 WIB: pengingat untuk tablet orang tua
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'anak atau ortu'
+        default: 'ortu'
+env:
+  HARI: '6,0'      # hari berlaku: 0=Minggu 1=Senin ... 6=Sabtu
+  TARGET: '1'      # jumlah latihan minimal per hari
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Cek dan kirim pengingat
+        env:
+          KODE: ${{ secrets.NTFY_KODE }}
+          MODE: ${{ github.event.inputs.mode || (github.event.schedule == '0 9 * * *' && 'anak' || 'ortu') }}
+        run: |
+          if [ -z "$KODE" ]; then echo "Secret NTFY_KODE belum diisi"; exit 0; fi
+          DOW=$(TZ=Asia/Jakarta date +%w)
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ] && ! echo ",$HARI," | grep -q ",$DOW,"; then echo "Hari ini tidak ada pengingat"; exit 0; fi
+          START=$(TZ=Asia/Jakarta date -d 'today 00:00' +%s)
+          N=$(curl -s "https://ntfy.sh/${KODE}-ortu/json?poll=1&since=12h&tags=selesai" | jq -s "[.[] | select(.event==\"message\" and .time>=$START)] | length")
+          echo "Latihan selesai hari ini: $N"
+          if [ "$N" -ge "$TARGET" ]; then exit 0; fi
+          if [ "$MODE" = "anak" ]; then
+            BODY=$(jq -n --arg t "${KODE}-anak" '{topic:$t,title:"Waktunya Bintang Belajar!",message:"Kamu belum mengerjakan latihan hari ini. Yuk, kumpulkan bintangmu sekarang!",tags:["alarm_clock","star"],priority:5}')
+          else
+            BODY=$(jq -n --arg t "${KODE}-ortu" '{topic:$t,title:"Belum mengerjakan Bintang Belajar",message:"Sampai pukul 19.00 belum ada latihan yang selesai hari ini.",tags:["warning","pengingat"],priority:4}')
+          fi
+          curl -s -X POST -d "$BODY" https://ntfy.sh/ >/dev/null
+          echo "Pengingat terkirim ($MODE)"
