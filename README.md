@@ -56,6 +56,16 @@ https://alifmungil-lab.github.io/bintang-belajar/musik/ (tambahkan ke Layar Utam
 - Misi harian, 48 stiker, kostum, dan halaman orang tua dengan penyetel ketukan untuk speaker Bluetooth.
 - `musik.js` (mesin suara dan lagu), `gambar.js` (hewan, alat musik, panggung, gerak), `data.js` (pola pukulan, tarian, not angka, stiker, misi), `irama.js`, `tari.js`, `bengkel.js`, `latih.js` (piano dan telinga), `studio.js` (layar lain). Naikkan versi cache di `sw.js` setiap ada perubahan.
 
+## Dapur Cilik (memasak)
+
+Permainan memasak untuk belajar pecahan, berat, desimal, dan teks resep di folder `dapur/`:
+https://alifmungil-lab.github.io/bintang-belajar/dapur/ (tambahkan ke Layar Utama sebagai ikon terpisah).
+
+- 6 bab × 5 resep. Alur: baca resep → ambil bahan → timbang, tuang, potong, aduk → hias → sajikan untuk tamu hewan.
+- Materi: pecahan, gram dan kilogram, liter dengan desimal, menambah porsi, membagi rata, kalimat perintah, dan urutan langkah. Bantuan dua tahap tanpa hukuman.
+- Blender Ajaib (12 jus rahasia), Tangkap Takaran, Buku Koki, misi harian, 48 stiker, 16 tamu, foto masakan, hiasan dapur, dan halaman orang tua.
+- `data.js` (resep, tamu, stiker, misi), `gambar.js` (semua gambar SVG), `musik.js` (9 lagu ciptaan sendiri), `dapur.js` (layar dan permainan). Naikkan versi cache di `sw.js` setiap ada perubahan.
+
 ## Pabrik Cerita (aplikasi kelima)
 
 Alat menulis cerita bergambar untuk Bahasa Indonesia di folder `cerita/`:
