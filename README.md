@@ -56,6 +56,17 @@ https://alifmungil-lab.github.io/bintang-belajar/warung/ (tambahkan ke Layar Uta
 - Kasir Kilat, Pecah Celengan, Buku Kasir, misi harian, 48 stiker, 24 pelanggan, 24 hiasan warung, dan halaman orang tua.
 - `gambar.js` (barang, uang mainan, orang, warung), `data.js` (harga, toko, pelanggan, misi), `soal.js` (pembuat pesanan dan bantuan), `musik.js` (8 lagu ciptaan sendiri), `toko.js` (layar). Naikkan versi cache di `sw.js` setiap ada perubahan.
 
+## Studio Musik Cilik
+
+Studio musik dan tari di folder `musik/`, terkait PJOK Bab 5 Aktivitas Gerak Berirama:
+https://alifmungil-lab.github.io/bintang-belajar/musik/ (tambahkan ke Layar Utama sebagai ikon terpisah).
+
+- Panggung Irama: 6 panggung, 12 lagu ciptaan sendiri, masing-masing 3 tingkat (2, 3, atau 4 pad).
+- Lantai Tari: 8 tarian untuk diikuti sambil berdiri, Susun Tarian (10 langkah × 10 ayunan lengan), dan Tebak Gerak.
+- Bengkel Lagu (kotak nada pentatonik, drum, iringan, pentas), Piano Angka (8 lagu domain publik), dan Telinga Tajam (4 tingkat).
+- Misi harian, 48 stiker, kostum, dan halaman orang tua dengan penyetel ketukan untuk speaker Bluetooth.
+- `musik.js` (mesin suara dan lagu), `gambar.js` (hewan, alat musik, panggung, gerak), `data.js` (pola pukulan, tarian, not angka, stiker, misi), `irama.js`, `tari.js`, `bengkel.js`, `latih.js` (piano dan telinga), `studio.js` (layar lain). Naikkan versi cache di `sw.js` setiap ada perubahan.
+
 ## Dapur Cilik (memasak)
 
 Permainan memasak untuk belajar pecahan, berat, desimal, dan teks resep di folder `dapur/`:
