@@ -24,6 +24,17 @@ https://alifmungil-lab.github.io/bintang-belajar/sains/ (tambahkan ke Layar Utam
 - Tiap eksperimen: Tebak → Coba (lab dengan 3 misi) → Kenapa? (bisa dibacakan) → Kuis 3 soal → Di Rumah (percobaan sungguhan dengan bahan sederhana).
 - Bintang → stiker, lencana per eksperimen, Jurnal Ilmuwan otomatis, halaman orang tua. Musik latar: 5 lagu ciptaan sendiri yang dibuat langsung oleh aplikasi.
 
+## Jelajah Jakarta (transportasi, wisata, dan siaga gempa)
+
+Permainan PLBJ Bab 7 sampai 12 di folder `jakarta/`:
+https://alifmungil-lab.github.io/bintang-belajar/jakarta/ (tambahkan ke Layar Utama sebagai ikon terpisah).
+
+- 12 tempat wisata dengan 6 kendaraan umum. Alur tiap tempat: naik kendaraan (cara naik, etika, turun di perhentian yang benar), permainan khas tempat itu, lalu Kuis Pemandu.
+- Siaga Gempa: 6 simulasi (rumah, sekolah, mal, kereta, jalan, pantai) dan Tas Siaga.
+- Kuis Pintar per bab, misi harian, 36 stiker, gelar, dan halaman orang tua.
+- `data.js` (rute, fakta, kejadian, simulasi, soal), `gambar1.js` dan `gambar2.js` (semua gambar SVG), `musik.js` (7 lagu ciptaan sendiri), `jakarta.js` (layar dan permainan). Naikkan versi cache di `sw.js` setiap ada perubahan.
+- Tarif sengaja tidak ditulis karena berubah mulai 1 Januari 2027.
+
 ## Petualangan Perkalian (aplikasi keempat)
 
 Game perkalian di folder `kali/`:
