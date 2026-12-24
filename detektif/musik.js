@@ -19,7 +19,7 @@ const LAGU={
  malam:{n:'🔦 Senter di Malam Hari',bpm:104,key:52,ins:'marimba',arp:1,min:1,ak:[[0,1],[8,0],[5,1],[7,0],[0,1],[8,0],[7,0],[0,1]],
   mel:['8...C.B.','A.C. A...','B...D.B.','9.B. 9...','C.E. C.A.','C.A. 8.6.','9.7. B.9.','8...8...','E...C.E.','F.E. C...','D.B. 8.B.','9...B.9.','8.A. C.E.','C.A. 6.A.','B.9. 7.9.','8.5. 8...']},
  menang:{n:'🎉 Kasus Terpecahkan',bpm:130,key:65,ins:'steel',arp:1,ak:[[0,0],[7,0],[9,1],[5,0],[0,0],[7,0],[5,0],[0,0]],
-  mel:['C.CA C.E.','D.DB 9.B.','C.CA E.C.','A.A8 A.C.','E.EC G.E.','D.B. D.B.','A.CA F.D.','C.C. C...']}
+  mel:['C.CA C.E.','D.DB 9.B.','C.CA E.C.','A.A8 A.C.','E.EC F.E.','D.B. D.B.','A.CA F.D.','C.C. C...']}
 };
 const MAJ=[0,2,4,5,7,9,11],MIN=[0,2,3,5,7,8,10];
 for(const k in LAGU){const L=LAGU[k],sc=L.min?MIN:MAJ;L.nada=L.mel.map(s=>s.replace(/ /g,'').padEnd(8,'.').slice(0,8).split('').map(c=>{if(c==='.')return null;const d=parseInt(c,16)-1;return Math.floor(d/7)*12+sc[d%7]}))}
