@@ -45,6 +45,16 @@ https://alifmungil-lab.github.io/bintang-belajar/warung/ (tambahkan ke Layar Uta
 - Kasir Kilat, Pecah Celengan, Buku Kasir, misi harian, 48 stiker, 24 pelanggan, 24 hiasan warung, dan halaman orang tua.
 - `gambar.js` (barang, uang mainan, orang, warung), `data.js` (harga, toko, pelanggan, misi), `soal.js` (pembuat pesanan dan bantuan), `musik.js` (8 lagu ciptaan sendiri), `toko.js` (layar). Naikkan versi cache di `sw.js` setiap ada perubahan.
 
+## Dapur Cilik (memasak)
+
+Permainan memasak untuk belajar pecahan, berat, desimal, dan teks resep di folder `dapur/`:
+https://alifmungil-lab.github.io/bintang-belajar/dapur/ (tambahkan ke Layar Utama sebagai ikon terpisah).
+
+- 6 bab × 5 resep. Alur: baca resep → ambil bahan → timbang, tuang, potong, aduk → hias → sajikan untuk tamu hewan.
+- Materi: pecahan, gram dan kilogram, liter dengan desimal, menambah porsi, membagi rata, kalimat perintah, dan urutan langkah. Bantuan dua tahap tanpa hukuman.
+- Blender Ajaib (12 jus rahasia), Tangkap Takaran, Buku Koki, misi harian, 48 stiker, 16 tamu, foto masakan, hiasan dapur, dan halaman orang tua.
+- `data.js` (resep, tamu, stiker, misi), `gambar.js` (semua gambar SVG), `musik.js` (9 lagu ciptaan sendiri), `dapur.js` (layar dan permainan). Naikkan versi cache di `sw.js` setiap ada perubahan.
+
 ## Pabrik Cerita (aplikasi kelima)
 
 Alat menulis cerita bergambar untuk Bahasa Indonesia di folder `cerita/`:
