@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aplikasi Islami untuk Anak SD</title>
+<meta name="description" content="Sembilan aplikasi gratis untuk belajar sholat, mengaji, doa, kisah nabi, dan puasa. Lengkap dengan cara memasang di HP dan tablet.">
+<meta property="og:title" content="Aplikasi Islami untuk Anak SD">
+<meta property="og:description" content="Sembilan aplikasi gratis untuk belajar sholat, mengaji, doa, kisah nabi, dan puasa.">
+<meta property="og:image" content="https://alifmungil-lab.github.io/bintang-belajar/islami/icon-180.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a6b66">
+<link rel="icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+<header class="band atas">
+  <div class="isi">
+    <h1>Sembilan aplikasi islami untuk anak SD</h1>
+    <p class="intro">Belajar sholat, mengaji, doa, kisah nabi, dan puasa sambil bermain. Gratis, tanpa iklan, dan tanpa membuat akun.</p>
+    <p class="aksi"><a class="tbl utama" href="#pasang">Cara memasang</a><button class="tbl" id="bagi" type="button">Bagikan halaman ini</button></p>
+  </div>
+  <svg class="kubah" viewBox="0 0 600 130" aria-hidden="true"><g fill="#fff"><path d="M300 6c8 34 104 44 104 124H196C196 50 292 40 300 6z"/><path d="M60 130V46l16-30 16 30v84zM508 130V46l16-30 16 30v84z"/></g><path d="M300 6c8 34 104 44 104 124h-46C358 60 306 44 300 6z" fill="#cfe6e2"/><path d="M78 130V20l14 26v84zM526 130V20l14 26v84z" fill="#cfe6e2"/><circle cx="300" cy="104" r="12" fill="#ffc93c"/></svg>
+  <nav class="serambi" id="serambi" aria-label="Daftar aplikasi"></nav>
+</header>
+
+<main>
+<section class="band" id="pasang">
+  <h2>Cara memasang</h2>
+  <p class="lebar">Aplikasinya dibuka lewat browser, jadi tidak perlu App Store atau Play Store. Setelah dipasang, ikonnya muncul di layar seperti aplikasi biasa. Lakukan satu per satu untuk setiap aplikasi yang diinginkan.</p>
+  <div class="tab" role="group" aria-label="Jenis perangkat"><button type="button" id="t-ios" aria-pressed="true">iPhone dan iPad</button><button type="button" id="t-and" aria-pressed="false">Android</button></div>
+  <div id="p-ios" class="panel">
+    <h3>iPhone dan iPad, pakai Safari</h3>
+    <ol class="langkah">
+      <li><b>Buka aplikasinya.</b> Buka halaman ini di Safari, lalu ketuk “Buka” pada aplikasi yang dipilih.</li>
+      <li><b>Ketuk tombol Bagikan</b> <svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></svg> Kalau tidak kelihatan, ketuk tombol titik tiga dulu.</li>
+      <li><b>Pilih “Tambah ke Layar Utama”.</b> Geser daftarnya ke atas kalau belum tampak. Kalau ada pilihan “Buka sebagai App Web”, biarkan menyala.</li>
+      <li><b>Ketuk “Tambah”.</b> Mulai sekarang, buka aplikasinya dari ikon itu.</li>
+    </ol>
+  </div>
+  <div id="p-and" class="panel" hidden>
+    <h3>HP dan tablet Android, pakai Chrome</h3>
+    <ol class="langkah">
+      <li><b>Buka aplikasinya.</b> Buka halaman ini di Chrome, lalu ketuk “Buka” pada aplikasi yang dipilih.</li>
+      <li><b>Ketuk titik tiga</b> <svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v.01M12 12v.01M12 19v.01" stroke-width="4"/></svg> di pojok kanan atas.</li>
+      <li><b>Pilih “Tambahkan ke layar utama”</b> atau “Instal aplikasi”. Di Edge, namanya “Tambahkan ke ponsel”.</li>
+      <li><b>Ketuk “Instal” atau “Tambahkan”.</b> Mulai sekarang, buka aplikasinya dari ikon itu.</li>
+    </ol>
+  </div>
+  <p class="ingat"><b>Pasang dulu, baru mulai bermain.</b> Bintang dan hafalan anak tersimpan di perangkat. Di iPhone dan iPad, catatan di Safari tidak ikut pindah ke ikon.</p>
+</section>
+
+<section class="band" id="aplikasi">
+  <h2>Isi dan cara memakai</h2>
+  <p class="lebar">Tidak harus dipasang semua. Mulailah dari satu atau dua yang paling dibutuhkan anak.</p>
+  <div id="daftar"></div>
+</section>
+
+<section class="band ortu" id="ortu">
+  <h2>Yang perlu diketahui orang tua</h2>
+  <div class="dua">
+    <div><h3>Tetap perlu didampingi</h3><p>Aplikasi tidak bisa menilai bacaan dan tajwid anak. Setoran hafalan tetap disimak orang tua atau guru mengaji. Kalau ada bacaan yang berbeda dengan ajaran di sekolah atau di rumah, ikuti guru anak.</p></div>
+    <div><h3>Catatan anak ada di perangkat</h3><p>Nama, bintang, hafalan, dan rekaman suara tidak dikirim ke siapa pun. Akibatnya, catatan tidak pindah ke perangkat lain, dan bisa hilang kalau ikon aplikasi atau data browser dihapus.</p></div>
+    <div><h3>Satu perangkat, satu catatan</h3><p>Dua anak yang memakai perangkat yang sama akan berbagi bintang dan hafalan di aplikasi yang sama.</p></div>
+    <div><h3>Bisa dipakai tanpa internet</h3><p>Buka setiap aplikasi sekali dengan internet sampai selesai dimuat. Khusus Taman Juz Amma, suaranya diunduh dari halaman Orang tua.</p></div>
+  </div>
+</section>
+
+<section class="band" id="masalah">
+  <h2>Kalau ada kendala</h2>
+  <details open><summary>Suaranya tidak keluar</summary><p>Matikan mode senyap di HP atau iPad, lalu naikkan volumenya. Di beberapa HP, mode senyap ikut mematikan suara aplikasi.</p></details>
+  <details><summary>Tidak ada pilihan “Tambah ke Layar Utama”</summary><p>Biasanya karena halamannya terbuka di dalam WhatsApp, Instagram, atau Facebook. Salin tautannya, lalu buka di Safari (iPhone dan iPad) atau Chrome (Android).</p></details>
+  <details><summary>Bintang anak tiba-tiba kosong</summary><p>Periksa apakah aplikasinya dibuka dari ikon di layar utama, bukan dari browser. Keduanya bisa punya catatan yang berbeda.</p></details>
+  <details><summary>Tampilannya masih versi lama</summary><p>Tutup aplikasinya, sambungkan internet, lalu buka lagi. Pembaruan masuk sendiri dan catatan anak tetap ada.</p></details>
+  <details><summary>Rekam suara tidak bisa</summary><p>Izinkan mikrofon saat perangkat bertanya. Kalau sudah terlanjur ditolak, nyalakan lagi izinnya di pengaturan browser atau perangkat.</p></details>
+</section>
+</main>
+
+<footer class="band">
+  <h2>Sumber</h2>
+  <p>Setiap aplikasi mencantumkan sumbernya di halaman orang tua. Rekaman ayat: Syekh Ali Al-Hudhaify, King Fahd Glorious Qur’an Printing Complex. Doa sholat: Muhammad Jumah untuk <a href="https://opendua.org">OpenDua</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, dipotong per bagian. Kata dan Asmaul Husna: <a href="https://huggingface.co/datasets/quranhive/quran_word_by_word_audio">QuranHive</a>, CC BY 4.0, hening dipotong dan volume disamakan. Bunyi huruf: santri Pondok Tahfidz Yanbu’ul Qur’an Menawan, Kudus (dataset Reinjin), AFL 3.0. Terjemahan ayat: Kementerian Agama RI. Huruf: Andika dan Grandstander, SIL OFL.</p>
+</footer>
+<div id="info" role="status"></div>
+<script src="data.js"></script>
+<script src="halaman.js"></script>
+</body>
+</html>

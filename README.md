@@ -128,3 +128,13 @@ https://alifmungil-lab.github.io/bintang-belajar/sholat/ (tambahkan ke Layar Uta
 - Suara Al-Fatihah, Al-Kautsar, Al-Ikhlas, dan An-Nas: Syekh Ali Al-Hudhaify, King Fahd Glorious Qur'an Printing Complex (gratis untuk pemakaian umum), dari dataset Hugging Face `fawazahmed0/quran-audio`. Suara doa dan dzikir (`audio/od-*.mp3`): Recitation by Muhammad Jumah for OpenDua (opendua.org), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), dipotong per bagian; hanya potongan yang lafalnya sama. Niat, salam, dan doa untuk kedua orang tua belum punya rekaman.
 - `data.js` (bacaan, sumber, langkah), `gambar.js` (semua gambar SVG), `suara.js` (rekaman dan pemutar), `audio.js` (daftar rekaman qari berlisensi), `sholat.js` (layar). Naikkan versi cache di `sw.js` setiap ada perubahan.
 - Teks ayat dari Tanzil (CC BY 3.0) tidak boleh diubah. Huruf Arab: Amiri Quran (SIL OFL).
+
+## Halaman kumpulan aplikasi islami
+
+Halaman untuk dibagikan ke keluarga lain, di folder `islami/`:
+https://alifmungil-lab.github.io/bintang-belajar/islami/
+
+- Berisi 9 aplikasi (sholat, doa, juzamma, mengaji, asmaul, nabi, sejarah, adab, ramadan), cara memasang di iPhone, iPad, dan Android, cara memakai, dan bantuan kalau ada kendala.
+- Tautan langsung ke satu aplikasi: tambahkan `#folder`, misalnya `islami/#sholat`.
+- `data.js` (isi), `halaman.js` (tampilan dan tombol bagikan), `gambar/` (tangkapan layar). Kalau isi sebuah aplikasi berubah, perbarui barisnya di `data.js`.
+- Jangan menaut ke Bintang Belajar atau halaman orang tuanya dari sini.
