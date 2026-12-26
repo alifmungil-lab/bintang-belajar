@@ -23,9 +23,9 @@ const QC={};
 const muatQari=f=>QC[f]??=fetch('audio/'+f).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b)).catch(()=>{delete QC[f];return null});
 // iPad hanya mengizinkan suara setelah sentuhan pertama
 addEventListener('pointerdown',()=>{if(!AUD.src){AUD.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';AUD.play().catch(()=>{})}},{once:true});
-// sumber suara satu potongan: 'rek' | 'qari' | 'mesin' | null
-function sumberSuara(id,i){if(REK.has(id+'-'+i))return 'rek';if(QARI[id]&&QARI[id].p[i])return 'qari';if(S.mesin&&!BACAAN[id].q&&suaraArab())return 'mesin';return null}
-const adaSuara=id=>BACAAN[id].p.every((_,i)=>sumberSuara(id,i));
+// sumber suara satu potongan: 'rek' | 'qari' | 'mesin' | null. Rekaman qari tanpa “sayyidina”, jadi tidak dipakai saat pilihan itu menyala.
+function sumberSuara(id,i){if(REK.has(id+'-'+i))return 'rek';if(QARI[id]&&QARI[id].p[i]&&!(S.sayyid&&BACAAN[id].p[i][0].includes('{s}')))return 'qari';if(S.mesin&&!BACAAN[id].q&&suaraArab())return 'mesin';return null}
+const adaSuara=(id,a=0,z=BACAAN[id].p.length-1)=>{for(let i=a;i<=z;i++)if(!sumberSuara(id,i))return false;return true};
 async function putar(id,i){const s=sumberSuara(id,i);if(!s)return false;
  if(s==='rek'){const r=await db('readonly',st=>st.get(id+'-'+i)).catch(()=>null);if(!r)return false;const u=URL.createObjectURL(new Blob([r.b],{type:r.t}));const ok=await mainkan(u,S.lambat);URL.revokeObjectURL(u);return ok}
  if(s==='qari'){const u=await muatQari(QARI[id].p[i]);return u?mainkan(u,S.lambat):false}
