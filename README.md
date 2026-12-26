@@ -106,3 +106,14 @@ https://alifmungil-lab.github.io/bintang-belajar/robot/ (tambahkan ke Layar Utam
 - Bintang: sampai bendera, semua kristal terkumpul, dan program hemat. Bantuan tiga tahap tanpa hukuman.
 - Labirin Hari Ini, Cari Kutu (memperbaiki program), Tebak Langkah, Buat Labirin, misi harian, 48 stiker robot, hiasan robot, dan halaman orang tua.
 - `mesin.js` (penjalan program dan pencari jalan), `data.js` (labirin, stiker, misi), `gambar.js` (semua gambar SVG), `musik.js` (7 lagu ciptaan sendiri), `main.js` (layar). Naikkan versi cache di `sw.js` setiap ada perubahan.
+
+## Lentera Sholat (hafalan bacaan sholat, wudhu, dan doa)
+
+Aplikasi belajar sholat di folder `sholat/`:
+https://alifmungil-lab.github.io/bintang-belajar/sholat/ (tambahkan ke Layar Utama sebagai ikon terpisah).
+
+- Panduan wudhu (11 langkah), sholat lima waktu lengkap per rakaat (iftitah "Allahu akbar kabira", Subuh tanpa qunut), dan dzikir serta doa setelah sholat dengan doa untuk kedua orang tua.
+- 26 bacaan dihafal bertahap: dengar dan tirukan, susun, isi yang hilang, baca tanpa melihat, lalu setor ke Ayah atau Ibu. Bacaan yang hafal dijadwalkan ulang setelah 1, 3, 7, 14, dan 30 hari.
+- Ayah atau Ibu bisa merekam suaranya sendiri per potongan. Rekaman hanya tersimpan di perangkat (IndexedDB), tidak dikirim ke mana pun.
+- `data.js` (bacaan, sumber, langkah), `gambar.js` (semua gambar SVG), `suara.js` (rekaman dan pemutar), `audio.js` (daftar rekaman qari berlisensi), `sholat.js` (layar). Naikkan versi cache di `sw.js` setiap ada perubahan.
+- Teks ayat dari Tanzil (CC BY 3.0) tidak boleh diubah. Huruf Arab: Amiri Quran (SIL OFL).
