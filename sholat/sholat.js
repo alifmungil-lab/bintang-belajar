@@ -33,7 +33,7 @@ function kepala(judul,back){$('#head').innerHTML=`${back?'<button class="pill" i
 // ---------- beranda ----------
 function pilihTokoh(){modal(`<h2>Siapa yang belajar sholat?</h2><p>Pilih gambar yang akan menemanimu.</p><div class="tokoh"><button data-k="peci">${pose('takbir','peci')}Pakai peci</button><button data-k="mukena">${pose('takbir','mukena')}Pakai mukena</button></div>`);
  on('[data-k]',b=>{S.k=b.dataset.k;save();tutup();layar()})}
-function beranda(){kepala('Lentera Sholat');const h=misi(),u=perluUlang().length,m=MISI.filter(x=>h.p[x[0]]).length;
+function beranda(){kepala('Ayo Sholat');const h=misi(),u=perluUlang().length,m=MISI.filter(x=>h.p[x[0]]).length;
  const pintu=[['wudhu','Wudhu',wudhu('wajah',K()),`${WUDHU.length} langkah dan doanya`],['sholat','Sholat',pose('rukuk',K()),'Gerakan dan bacaannya'],['hafal','Hafalan',lentera(3),`${banyakHafal()} dari ${HAFAL.length} lentera menyala`],['doa','Doa setelah sholat',pose('doa',K(),'60 20 180 200'),'Dzikir dan doa orang tua']];
  app.innerHTML=`<div class="home">${masjid()}<div class="tali" aria-hidden="true">${HAFAL.map((id,i)=>`<span style="--i:${i}">${lentera(nyala(id))}</span>`).join('')}</div>
  <div class="pintu">${pintu.map(([k,n,g,s])=>`<button data-p="${k}"><span class="lk">${g}</span><b>${n}</b><small>${s}</small></button>`).join('')}</div>

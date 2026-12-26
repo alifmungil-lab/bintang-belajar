@@ -18,12 +18,17 @@ function stopSuara(){NO++;AUD.pause();if('speechSynthesis' in window)speechSynth
 function mainkan(url,lambat){return new Promise(ok=>{selesai=ok;AUD.src=url;AUD.playbackRate=lambat?.8:1;AUD.onended=()=>{selesai=null;ok(true)};AUD.onerror=()=>{selesai=null;ok(false)};AUD.play().catch(()=>{selesai=null;ok(false)})})}
 const suaraArab=()=>('speechSynthesis' in window)&&speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('ar'));
 function ucap(teks,lambat){return new Promise(ok=>{const v=suaraArab();if(!v)return ok(false);selesai=ok;const u=new SpeechSynthesisUtterance(teks);u.lang=v.lang;u.voice=v;u.rate=lambat?.55:.75;u.onend=()=>{selesai=null;ok(true)};u.onerror=()=>{selesai=null;ok(false)};speechSynthesis.speak(u)})}
+// diambil utuh dulu supaya di iPad tetap bisa diputar tanpa internet
+const QC={};
+const muatQari=f=>QC[f]??=fetch('audio/'+f).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b)).catch(()=>{delete QC[f];return null});
+// iPad hanya mengizinkan suara setelah sentuhan pertama
+addEventListener('pointerdown',()=>{if(!AUD.src){AUD.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';AUD.play().catch(()=>{})}},{once:true});
 // sumber suara satu potongan: 'rek' | 'qari' | 'mesin' | null
 function sumberSuara(id,i){if(REK.has(id+'-'+i))return 'rek';if(QARI[id]&&QARI[id].p[i])return 'qari';if(S.mesin&&!BACAAN[id].q&&suaraArab())return 'mesin';return null}
 const adaSuara=id=>BACAAN[id].p.every((_,i)=>sumberSuara(id,i));
 async function putar(id,i){const s=sumberSuara(id,i);if(!s)return false;
  if(s==='rek'){const r=await db('readonly',st=>st.get(id+'-'+i)).catch(()=>null);if(!r)return false;const u=URL.createObjectURL(new Blob([r.b],{type:r.t}));const ok=await mainkan(u,S.lambat);URL.revokeObjectURL(u);return ok}
- if(s==='qari')return mainkan('audio/'+QARI[id].p[i],S.lambat);
+ if(s==='qari'){const u=await muatQari(QARI[id].p[i]);return u?mainkan(u,S.lambat):false}
  return ucap(isi(id)[i][0],S.lambat)}
 // putar beberapa potongan berurutan; tiap(i) dipanggil saat potongan mulai
 async function putarSemua(id,dari,sampai,kali,tiap){stopSuara();const n=NO;for(let u=0;u<kali;u++)for(let i=dari;i<=sampai;i++){if(n!==NO)return;tiap(i);const ok=await putar(id,i);if(n!==NO)return;if(!ok){tiap(-1);return}await new Promise(r=>setTimeout(r,250))}if(n===NO)tiap(-1)}
