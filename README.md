@@ -67,6 +67,16 @@ https://alifmungil-lab.github.io/bintang-belajar/musik/ (tambahkan ke Layar Utam
 - Misi harian, 48 stiker, kostum, dan halaman orang tua dengan penyetel ketukan untuk speaker Bluetooth.
 - `musik.js` (mesin suara dan lagu), `gambar.js` (hewan, alat musik, panggung, gerak), `data.js` (pola pukulan, tarian, not angka, stiker, misi), `irama.js`, `tari.js`, `bengkel.js`, `latih.js` (piano dan telinga), `studio.js` (layar lain). Naikkan versi cache di `sw.js` setiap ada perubahan.
 
+## Ramadanku (bulan puasa)
+
+Teman belajar puasa untuk anak di folder `ramadan/`:
+https://alifmungil-lab.github.io/bintang-belajar/ramadan/ (tambahkan ke Layar Utama sebagai ikon terpisah).
+
+- Agenda harian berupa 10 lentera (sahur, sholat, mengaji, misi kebaikan, doa berbuka, tarawih) dengan hitung mundur ke imsak dan berbuka.
+- Target puasa bertahap (Dzuhur, Ashar, Maghrib), 30 stiker, jadwal imsakiyah Jakarta, tips, 4 doa, 4 permainan, hiasan kampung, dan piagam Idulfitri.
+- Sebelum Ramadan aplikasi menampilkan hitung mundur dan persiapan. Halaman orang tua punya contoh hari puasa, pengaturan tanggal, panduan kesehatan, dan daftar sumber.
+- `data.js` (jadwal per tanggal 8 Februari sampai 10 Maret 2027, tips, doa, soal, sumber), `gambar.js` (lentera, stiker, kampung), `musik.js` (5 lagu ciptaan sendiri), `ramadan.js` (layar). Untuk tahun berikutnya ganti jadwal di `data.js` dan tanggal di `ramadan.js`. Naikkan versi cache di `sw.js` setiap ada perubahan.
+
 ## Dapur Cilik (memasak)
 
 Permainan memasak untuk belajar pecahan, berat, desimal, dan teks resep di folder `dapur/`:
