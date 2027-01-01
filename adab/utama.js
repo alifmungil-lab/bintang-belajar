@@ -25,7 +25,7 @@ const bt=(i,j)=>S.ks[i+'-'+j]||0,banyak=i=>CERITA[i].filter((_,j)=>bt(i,j)).leng
 const tot=()=>Object.keys(S.ks).length,totB=()=>Object.values(S.ks).reduce((a,b)=>a+b,0),gelar=(n=tot())=>[...GELAR].reverse().find(p=>n>=p[0])[1];
 const stat=()=>S.hist[hari()]=Object.assign({cerita:0,main:0,nyata:0},S.hist[hari()]);
 function nilai(k,ok){const a=S.kem[k]=S.kem[k]||[0,0];a[1]++;if(ok)a[0]++}
-function misi(){const d=hari();if(!S.har||S.har.d!==d){const n=bibit(d);S.har={d,ids:['cerita',['kata','susun','pilah'][n%3],['nyata','tepat','dalil'][(n>>4)%3]],p:{},ok:{},peti:false};save()}return S.har}
+function misi(){const d=hari();if(!S.har||S.har.d!==d||S.har.ids.some(x=>!x)){const n=bibit(d);S.har={d,ids:['cerita',['kata','susun','pilah'][n%3],['nyata','tepat','dalil'][(n>>>4)%3]],p:{},ok:{},peti:false};save()}return S.har}
 function catat(id){const h=misi();if(!h.ids.includes(id))return;const m=MISI.find(x=>x.id===id),old=h.p[id]||0;h.p[id]=Math.min(m.n,old+1);if(old<m.n&&h.p[id]>=m.n)setTimeout(()=>toast('Misi selesai! '+m.t),400)}
 const siapAmbil=()=>{const h=misi();return h.ids.filter(id=>!h.ok[id]&&(h.p[id]||0)>=MISI.find(m=>m.id===id).n).length+(h.ids.every(id=>h.ok[id])&&!h.peti?1:0)};
 

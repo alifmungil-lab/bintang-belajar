@@ -32,7 +32,7 @@ const tamat=i=>banyak(i)===NK,tot=()=>Object.keys(S.ks).length,totB=()=>Object.v
 const pangkat=(n=tot())=>[...PANGKAT].reverse().find(p=>n>=p[0])[1];
 const stat=()=>S.hist[hari()]=S.hist[hari()]||{kasus:0,baca:0,main:0};
 function nilai(k,ok){const a=S.kem[k]=S.kem[k]||[0,0];a[1]++;if(ok)a[0]++}
-function misi(){const d=hari();if(!S.har||S.har.d!==d){const n=bibit(d);S.har={d,ids:['kasus',['siapa','sandi','pilah'][n%3],['petunjuk','tiga','kata'][(n>>4)%3]],p:{},ok:{},peti:false};save()}return S.har}
+function misi(){const d=hari();if(!S.har||S.har.d!==d||S.har.ids.some(x=>!x)){const n=bibit(d);S.har={d,ids:['kasus',['siapa','sandi','pilah'][n%3],['petunjuk','tiga','kata'][(n>>>4)%3]],p:{},ok:{},peti:false};save()}return S.har}
 function catat(id,n=1){const h=misi(),m=MISI.find(x=>x.id===id);if(!h.ids.includes(id))return;const old=h.p[id]||0;h.p[id]=Math.min(m.n,old+n);if(old<m.n&&h.p[id]>=m.n)setTimeout(()=>toast('Misi selesai! '+m.t),id==='kata'?4600:300)}
 const siapAmbil=()=>{const h=misi();return h.ids.filter(id=>!h.ok[id]&&(h.p[id]||0)>=MISI.find(m=>m.id===id).n).length+(h.ids.every(id=>h.ok[id])&&!h.peti?1:0)};
 

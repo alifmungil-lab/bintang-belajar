@@ -27,7 +27,7 @@ const sudah=id=>S.ks[id]||0,nBab=i=>BABAK[i].k.filter(k=>sudah(k.id)).length,nTo
 const gelar=()=>GELAR.filter(g=>nTot()>=g[0]).pop()[1],lanjut=()=>SEMUA.find(k=>!sudah(k.id));
 const stat=()=>S.hist[hari()]=S.hist[hari()]||{k:0,ok:0,no:0};
 function nilai(ok){stat()[ok?'ok':'no']++;if(ok)catat('benar');save()}
-function misi(){const d=hari();if(!S.har||S.har.d!==d){let n=7;for(const c of d)n=(n*31+c.charCodeAt(0))>>>0;S.har={d,ids:[nTot()<SEMUA.length?'kisah':'kuis',['benar','dengar'][n%2],['siapa','kuis','kata'][(n>>3)%3]].filter((x,i,a)=>a.indexOf(x)===i),p:{},ok:{}};save()}return S.har}
+function misi(){const d=hari();if(!S.har||S.har.d!==d||S.har.ids.some(x=>!x)){let n=7;for(const c of d)n=(n*31+c.charCodeAt(0))>>>0;S.har={d,ids:[nTot()<SEMUA.length?'kisah':'kuis',['benar','dengar'][n%2],['siapa','kuis','kata'][(n>>>3)%3]].filter((x,i,a)=>a.indexOf(x)===i),p:{},ok:{}};save()}return S.har}
 function catat(id,n=1){const h=misi(),m=MISI.find(x=>x.id===id);if(!h.ids.includes(id))return;const l=h.p[id]||0;h.p[id]=Math.min(m.n,l+n);if(l<m.n&&h.p[id]>=m.n)setTimeout(()=>toast('Misi selesai: '+m.t),id==='kata'?5100:400)}
 const siapAmbil=()=>{const h=misi();return h.ids.filter(id=>!h.ok[id]&&(h.p[id]||0)>=MISI.find(m=>m.id===id).n).length};
 function cahaya(n){S.cahaya+=n;const k=$('#kn');if(k)k.textContent=S.cahaya}

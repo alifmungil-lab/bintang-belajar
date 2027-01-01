@@ -26,8 +26,8 @@ const stat=()=>S.hist[hari()]=S.hist[hari()]||{ok:0,no:0,jl:0};
 function nilai(k,ok){stat()[ok?'ok':'no']++;const v=S.tkj[k]=S.tkj[k]||[0,0];v[ok?0:1]++;if(ok)catat('benar');save()}
 
 // ---------- misi harian ----------
-function misi(){const d=hari();if(!S.har||S.har.d!==d){let n=0;for(const c of d)n=(n*31+c.charCodeAt(0))>>>0;const belum=TMPT.filter(p=>!S.cap[p.id]),L=belum.length?belum:TMPT;
-  S.har={d,tj:L[n%L.length].id,ids:['tujuan',['benar','naik','main'][(n>>3)%3],['siaga','kilat','dengar'][(n>>5)%3]],p:{},ok:{},peti:false};save()}return S.har}
+function misi(){const d=hari();if(!S.har||S.har.d!==d||S.har.ids.some(x=>!x)){let n=0;for(const c of d)n=(n*31+c.charCodeAt(0))>>>0;const belum=TMPT.filter(p=>!S.cap[p.id]),L=belum.length?belum:TMPT;
+  S.har={d,tj:L[n%L.length].id,ids:['tujuan',['benar','naik','main'][(n>>>3)%3],['siaga','kilat','dengar'][(n>>>5)%3]],p:{},ok:{},peti:false};save()}return S.har}
 const tMisi=m=>m.id==='tujuan'?`Naik transportasi umum ke ${NMT(TP[misi().tj])}`:m.t;
 function catat(id,n=1){const h=misi(),m=MISI.find(x=>x.id===id);if(!h.ids.includes(id))return;const old=h.p[id]||0;h.p[id]=Math.min(m.n,old+n);if(old<m.n&&h.p[id]>=m.n)toast('Misi selesai! '+tMisi(m))}
 const siapAmbil=()=>{const h=misi();return h.ids.filter(id=>!h.ok[id]&&(h.p[id]||0)>=MISI.find(m=>m.id===id).n).length+(h.ids.every(i=>h.ok[i])&&!h.peti?1:0)};
