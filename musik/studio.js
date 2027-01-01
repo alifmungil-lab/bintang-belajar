@@ -30,7 +30,7 @@ const PEMAINBAND=[{s:'beruang',b:'#1c8fa8',a:'gitar'},{s:'kelinci',b:'#ffb81f',a
 function band(n){const m=acak(temanBand()).slice(0,n).map(q=>q.o),g=['tekuk','jalan','samping','tumit'];return [...m,...PEMAINBAND].slice(0,n).map((o,i)=>({...o,g:o.a?g[i%4]+',ayun':o.g}))}
 
 // ---------- misi harian ----------
-function misi(){const d=hari();if(!S.har||S.har.d!==d){const n=bibit(d);S.har={d,ids:[['irama','pas'][n%2],['tari','susun','tebak'][(n>>2)%3],['lagu','piano','telinga'][(n>>4)%3]],p:{},ok:{},peti:false};save()}return S.har}
+function misi(){const d=hari();if(!S.har||S.har.d!==d||S.har.ids.some(x=>!x)){const n=bibit(d);S.har={d,ids:[['irama','pas'][n%2],['tari','susun','tebak'][(n>>>2)%3],['lagu','piano','telinga'][(n>>>4)%3]],p:{},ok:{},peti:false};save()}return S.har}
 function catat(id,n=1){const h=misi(),m=MISI.find(x=>x.id===id);if(!h.ids.includes(id))return;const old=h.p[id]||0;h.p[id]=Math.min(m.n,old+n);save();if(old<m.n&&h.p[id]>=m.n)toast('Misi selesai! '+m.t)}
 const siapAmbil=()=>{const h=misi();return h.ids.filter(id=>!h.ok[id]&&(h.p[id]||0)>=MISI.find(m=>m.id===id).n).length+(h.ids.every(id=>h.ok[id])&&!h.peti?1:0)};
 

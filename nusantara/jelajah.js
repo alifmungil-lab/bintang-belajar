@@ -31,9 +31,9 @@ const stat=()=>S.hist[hari()]=S.hist[hari()]||{ok:0,no:0,st:0};
 function nilai(j,ok){const h=stat();h[ok?'ok':'no']++;const v=S.tkj[j]=S.tkj[j]||[0,0];v[ok?0:1]++;if(ok)catat('benar');save()}
 
 // ---------- misi harian ----------
-function misi(){const d=hari();if(!S.har||S.har.d!==d){let n=0;for(const c of d)n=(n*31+c.charCodeAt(0))>>>0;
-    const penuh=nStik()>=PROV.length*4,a=penuh?['benar','kartu']:[['stiker','main'][n%2],['benar','cap'][(n>>2)%2]];
-    S.har={d,ids:[...a,penuh?'asal':['kartu','asal','dengar'][(n>>4)%3]],p:{},ok:{},peti:false};save()}return S.har}
+function misi(){const d=hari();if(!S.har||S.har.d!==d||S.har.ids.some(x=>!x)){let n=0;for(const c of d)n=(n*31+c.charCodeAt(0))>>>0;
+    const penuh=nStik()>=PROV.length*4,a=penuh?['benar','kartu']:[['stiker','main'][n%2],['benar','cap'][(n>>>2)%2]];
+    S.har={d,ids:[...a,penuh?'asal':['kartu','asal','dengar'][(n>>>4)%3]],p:{},ok:{},peti:false};save()}return S.har}
 function catat(id,n=1){const h=misi(),m=MISI.find(x=>x.id===id);if(!h.ids.includes(id))return;const old=h.p[id]||0;h.p[id]=Math.min(m.n,old+n);if(old<m.n&&h.p[id]>=m.n)toast('Misi selesai! '+m.t)}
 const siapAmbil=()=>{const h=misi();return h.ids.filter(id=>!h.ok[id]&&(h.p[id]||0)>=MISI.find(m=>m.id===id).n).length};
 
