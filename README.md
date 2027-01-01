@@ -138,3 +138,12 @@ https://alifmungil-lab.github.io/bintang-belajar/islami/
 - Tautan langsung ke satu aplikasi: tambahkan `#folder`, misalnya `islami/#sholat`.
 - `data.js` (isi), `halaman.js` (tampilan dan tombol bagikan), `gambar/` (tangkapan layar). Kalau isi sebuah aplikasi berubah, perbarui barisnya di `data.js`.
 - Jangan menaut ke Bintang Belajar atau halaman orang tuanya dari sini.
+
+## Halaman kumpulan game
+
+Satu halaman untuk membuka semua game, di folder `game/`:
+https://alifmungil-lab.github.io/bintang-belajar/game/
+
+- Berisi 18 game selain aplikasi islami. Ketuk ikon untuk langsung bermain. Halamannya bisa dipasang sebagai satu ikon untuk semua game (cakupan `manifest.json` adalah seluruh situs).
+- Tambah game: satu baris di `data.js`, tangkapan layar 800×600 di `gambar/<folder>.webp`, ubah angka 18 di `index.html`, lalu naikkan versi cache di `sw.js`.
+- Huruf diambil dari `islami/huruf/`. Jangan menaut ke Bintang Belajar, halaman orang tuanya, atau English Fun dari sini.

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Game Belajar Anak SD</title>
+<meta name="description" content="18 game gratis untuk berhitung, membaca, sains, budaya, dan seni. Lengkap dengan cara memasang di HP dan tablet.">
+<meta property="og:title" content="Game Belajar Anak SD">
+<meta property="og:description" content="18 game gratis untuk berhitung, membaca, sains, budaya, dan seni.">
+<meta property="og:image" content="https://alifmungil-lab.github.io/bintang-belajar/game/icon-512.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1f4fd1">
+<meta name="apple-mobile-web-app-title" content="Game Belajar">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+<header class="band atas">
+  <div class="judul">
+    <div><h1>Mau main apa hari ini?</h1>
+    <p class="intro">18 game belajar untuk anak SD. Ketuk gambarnya untuk langsung bermain.</p>
+    <p class="aksi"><a class="tbl utama" href="#pasang">Cara memasang</a><button class="tbl" id="bagi" type="button">Bagikan halaman ini</button></p></div>
+    <svg class="dadu" viewBox="0 0 260 190" aria-hidden="true"><g transform="rotate(-10 90 105)"><rect x="30" y="52" width="112" height="112" rx="24" fill="#c9d6fb"/><rect x="30" y="44" width="112" height="112" rx="24" fill="#fff"/><g fill="#1b2559"><circle cx="58" cy="72" r="10"/><circle cx="114" cy="72" r="10"/><circle cx="86" cy="100" r="10"/><circle cx="58" cy="128" r="10"/><circle cx="114" cy="128" r="10"/></g></g><path d="M176 166c0-34 18-44 18-74h28c0 30 18 40 18 74z" fill="#ffc62e"/><path d="M208 92h14c0 30 18 40 18 74h-22c0-34-10-44-10-74z" fill="#f0a800"/><circle cx="208" cy="66" r="30" fill="#ffc62e"/><path d="M208 36a30 30 0 0 1 0 60c14-14 14-46 0-60z" fill="#f0a800"/><rect x="166" y="158" width="84" height="18" rx="9" fill="#ffc62e"/></svg>
+  </div>
+  <nav id="papan" aria-label="Pilih game"></nav>
+</header>
+
+<main>
+<section class="band" id="pasang">
+  <h2>Pasang satu ikon untuk semua game</h2>
+  <p class="lebar">Tidak perlu App Store atau Play Store. Cukup pasang halaman ini, lalu buka semua game dari ikon “Game Belajar”.</p>
+  <div class="tab" role="group" aria-label="Jenis perangkat"><button type="button" id="t-ios" aria-pressed="true">iPhone dan iPad</button><button type="button" id="t-and" aria-pressed="false">Android</button></div>
+  <div id="p-ios" class="panel">
+    <ol class="langkah">
+      <li><b>Buka halaman ini di Safari.</b></li>
+      <li><b>Ketuk tombol Bagikan</b> <svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></svg> Kalau tidak kelihatan, ketuk tombol titik tiga dulu.</li>
+      <li><b>Pilih “Tambah ke Layar Utama”.</b> Kalau ada pilihan “Buka sebagai App Web”, biarkan menyala.</li>
+      <li><b>Ketuk “Tambah”.</b> Untuk kembali dari sebuah game ke halaman ini, geser dari tepi kiri layar.</li>
+    </ol>
+  </div>
+  <div id="p-and" class="panel" hidden>
+    <ol class="langkah">
+      <li><b>Buka halaman ini di Chrome</b> atau Edge.</li>
+      <li><b>Ketuk tombol menu</b> <svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v.01M12 12v.01M12 19v.01" stroke-width="4"/></svg></li>
+      <li><b>Pilih “Tambahkan ke layar utama”</b> atau “Instal aplikasi”. Di Edge, namanya “Tambahkan ke ponsel”.</li>
+      <li><b>Ketuk “Instal” atau “Tambahkan”.</b> Untuk kembali dari sebuah game ke halaman ini, pakai tombol Kembali.</li>
+    </ol>
+  </div>
+  <p class="ingat"><b>Sudah punya ikon game sendiri-sendiri?</b> Tetap buka game itu dari ikon lamanya. Di iPhone dan iPad, koin dan stiker yang sudah terkumpul tidak ikut pindah ke ikon baru.</p>
+</section>
+
+<section class="band" id="game">
+  <h2>Kenali setiap game</h2>
+  <p class="lebar">Tidak perlu dimainkan semua sekaligus. Mulailah dari satu yang paling disukai anak.</p>
+  <div id="daftar"></div>
+</section>
+
+<section class="band" id="ortu">
+  <h2>Yang perlu diketahui orang tua</h2>
+  <details open><summary>Apakah gratis dan aman?</summary><p>Semua game gratis, tanpa iklan, tanpa obrolan, dan tanpa membuat akun. Nama, koin, stiker, dan karya anak hanya tersimpan di perangkat.</p></details>
+  <details><summary>Koin dan stiker anak tiba-tiba kosong</summary><p>Periksa apakah game dibuka dari ikon dan browser yang sama seperti biasanya. Catatan juga bisa hilang kalau ikon atau data browser dihapus. Dua anak yang memakai perangkat yang sama akan berbagi catatan.</p></details>
+  <details><summary>Suaranya tidak keluar</summary><p>Matikan mode senyap, naikkan volume, lalu sentuh layar sekali. Musik baru mulai setelah layar disentuh.</p></details>
+  <details><summary>Bisa dimainkan tanpa internet?</summary><p>Bisa, setelah setiap game dibuka sekali dengan internet sampai selesai dimuat.</p></details>
+  <details><summary>Tidak ada pilihan “Tambah ke Layar Utama”</summary><p>Biasanya karena halamannya terbuka di dalam WhatsApp, Instagram, atau Facebook. Salin tautannya, lalu buka di Safari (iPhone dan iPad) atau Chrome (Android).</p></details>
+  <details><summary>Tampilannya masih versi lama</summary><p>Tutup gamenya, sambungkan internet, lalu buka lagi. Koin dan stiker anak tetap ada.</p></details>
+</section>
+</main>
+<div id="info" role="status"></div>
+<script src="data.js"></script>
+<script src="halaman.js"></script>
+</body>
+</html>
